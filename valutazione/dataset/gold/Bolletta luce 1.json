@@ -1,0 +1,14 @@
+{
+  "documento": "Bolletta luce 1",
+  "gruppo": "bolletta",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2026-10-26",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "entro il"
+    }
+  ]
+}

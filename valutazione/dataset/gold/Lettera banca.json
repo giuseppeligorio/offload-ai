@@ -1,0 +1,21 @@
+{
+  "documento": "Lettera banca",
+  "gruppo": "lettera",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "RELATIVA",
+      "ancora": "ricevimento",
+      "offset": {
+        "valore": 60,
+        "unita": "giorni",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "disdetta",
+      "testo": "recedere senza spese"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "documento": "Borsa di studio",
+  "gruppo": "lettera",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-01-29",
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "accettazione"
+    }
+  ]
+}

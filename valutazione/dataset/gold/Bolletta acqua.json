@@ -1,0 +1,21 @@
+{
+  "documento": "Bolletta acqua",
+  "gruppo": "bolletta",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-01-31",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "la prima"
+    },
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-03-31",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "la seconda"
+    }
+  ]
+}

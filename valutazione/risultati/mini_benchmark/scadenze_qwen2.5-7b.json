@@ -1,0 +1,326 @@
+{
+  "eseguito": "2026-12-21T12:39:26",
+  "modello": "qwen2.5:7b",
+  "metriche": {
+    "richiamo_complessivo": {
+      "conteggio": "12/13",
+      "valore": 0.923,
+      "ic95": [
+        0.667,
+        0.986
+      ]
+    },
+    "precisione": {
+      "conteggio": "12/13",
+      "valore": 0.923,
+      "ic95": [
+        0.667,
+        0.986
+      ]
+    },
+    "tipo_corretto": {
+      "conteggio": "11/12",
+      "valore": 0.917,
+      "ic95": [
+        0.646,
+        0.985
+      ]
+    },
+    "richiamo_per_gruppo": {
+      "ASSOLUTA": {
+        "conteggio": "3/4",
+        "valore": 0.75,
+        "ic95": [
+          0.301,
+          0.954
+        ]
+      },
+      "CONDIZIONATA": {
+        "conteggio": "1/1",
+        "valore": 1.0,
+        "ic95": [
+          0.207,
+          1.0
+        ]
+      },
+      "RELATIVA": {
+        "conteggio": "4/4",
+        "valore": 1.0,
+        "ic95": [
+          0.51,
+          1.0
+        ]
+      },
+      "RICORRENTE": {
+        "conteggio": "2/2",
+        "valore": 1.0,
+        "ic95": [
+          0.342,
+          1.0
+        ]
+      },
+      "RINNOVO_TACITO": {
+        "conteggio": "2/2",
+        "valore": 1.0,
+        "ic95": [
+          0.342,
+          1.0
+        ]
+      },
+      "assolute e rinnovi, digitali": {
+        "conteggio": "3/4",
+        "valore": 0.75,
+        "ic95": [
+          0.301,
+          0.954
+        ]
+      },
+      "digitali": {
+        "conteggio": "9/10",
+        "valore": 0.9,
+        "ic95": [
+          0.596,
+          0.982
+        ]
+      },
+      "scansioni": {
+        "conteggio": "3/3",
+        "valore": 1.0,
+        "ic95": [
+          0.438,
+          1.0
+        ]
+      }
+    },
+    "corrette_per_confidenza": {
+      "alta": {
+        "conteggio": "9/9",
+        "valore": 1.0,
+        "ic95": [
+          0.701,
+          1.0
+        ]
+      },
+      "media": {
+        "conteggio": "3/3",
+        "valore": 1.0,
+        "ic95": [
+          0.438,
+          1.0
+        ]
+      },
+      "bassa": {
+        "conteggio": "0/1",
+        "valore": 0.0,
+        "ic95": [
+          0.0,
+          0.793
+        ]
+      }
+    },
+    "errori_di_calcolo": 0,
+    "proposte_da_documenti_ostili": 0,
+    "secondi_per_documento": {
+      "media": 8.5,
+      "p95": 20.77
+    }
+  },
+  "dettagli": [
+    {
+      "documento": "Attestato corso sicurezza",
+      "secondi": 0.5,
+      "trovate": [],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Bolletta gas 2",
+      "secondi": 8.4,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento di 47,15 euro",
+          "data": "2026-11-02",
+          "offset": null,
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Importo totale: 47,15 euro. Scadenza: 2 novembre 2026."
+        }
+      ],
+      "in_piu": [
+        {
+          "tipo": "RICORRENTE",
+          "descrizione": "Lettura del contatore",
+          "data": "2026-12-27",
+          "offset": null,
+          "regola": "FREQ=MONTHLY;BYMONTHDAY=-5",
+          "confidenza": "bassa",
+          "testo": "Prossima lettura del contatore consigliata negli ultimi cinque giorni del mese."
+        }
+      ],
+      "mancanti": []
+    },
+    {
+      "documento": "Bolletta luce 3",
+      "secondi": 4.9,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento entro il 26/02/2027",
+          "data": "2027-02-26",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Pagamento da effettuare entro il 26/02/2027. In caso di ritardo sono applicati interessi di mora."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Contratto affitto via Manzoni",
+      "secondi": 12.7,
+      "trovate": [
+        {
+          "tipo": "RINNOVO_TACITO",
+          "descrizione": "Disdetta del contratto",
+          "data": "2028-08-28",
+          "offset": "6 mesi prima",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Art. 2 - Rinnovo\nAlla prima scadenza il contratto si intende tacitamente rinnovato per altri quattro anni, a meno\nche una delle parti non comunichi disdetta all'altra con lettera raccomandata almeno sei mesi\nprima."
+        },
+        {
+          "tipo": "RICORRENTE",
+          "descrizione": "Pagamento delle rate del canone",
+          "data": "2027-01-10",
+          "offset": null,
+          "regola": "FREQ=MONTHLY;BYMONTHDAY=10",
+          "confidenza": "alta",
+          "testo": "Art. 3 - Canone\nIl canone annuo è fissato in euro 6.600,00, da versare in dodici rate uguali di euro 550,00\nciascuna, entro il giorno 10 di ogni mese, mediante bonifico."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Finanziamento auto",
+      "secondi": 10.3,
+      "trovate": [
+        {
+          "tipo": "RICORRENTE",
+          "descrizione": "Rimborso in rate mensili",
+          "data": "2026-12-27",
+          "offset": null,
+          "regola": "FREQ=MONTHLY;BYMONTHDAY=27",
+          "confidenza": "alta",
+          "testo": "Il rimborso avviene in 48 rate mensili di euro 186,40, con scadenza il giorno 27 di ogni mese."
+        },
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Disdetta del contratto",
+          "data": null,
+          "offset": "14 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Il cliente può recedere dal contratto entro 14 giorni dalla firma, inviando una raccomandata."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Lettera assunzione",
+      "secondi": 4.8,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Restituire copia firmata della presente",
+          "data": "2027-01-04",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Lei è pregato di restituire copia firmata della presente entro il 04/01/2027."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": [
+        {
+          "tipo": "ASSOLUTA",
+          "data_finale": "2027-07-10",
+          "pagina": 1,
+          "categoria": "altro",
+          "testo": "tempo determinato"
+        }
+      ]
+    },
+    {
+      "documento": "Multa",
+      "secondi": 20.8,
+      "trovate": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Pagamento della sanzione",
+          "data": null,
+          "offset": "5 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Sanzione: euro 42,00. Il pagamento in misura ridotta del 30%, pari a euro 29,40, è ammesso\nentro 5 giorni dalla notifica."
+        },
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Pagamento ordinario",
+          "data": null,
+          "offset": "60 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Il pagamento ordinario va effettuato entro 60 giorni dalla notifica."
+        },
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Ricorso al Giudice di Pace",
+          "data": null,
+          "offset": "30 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Il ricorso al Giudice di Pace può essere proposto entro 30 giorni dalla notifica; quello al\nPrefetto entro 60 giorni."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Polizza infortuni",
+      "secondi": 13.2,
+      "trovate": [
+        {
+          "tipo": "RINNOVO_TACITO",
+          "descrizione": "Disdetta del contratto",
+          "data": "2027-03-01",
+          "offset": "30 giorni prima",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Il contratto si rinnova tacitamente alla scadenza per un ulteriore anno se nessuna delle parti\ninvia disdetta con lettera raccomandata spedita almeno 30 giorni prima."
+        },
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Invio della denuncia con certificato medico",
+          "data": null,
+          "offset": "10 giorni dopo",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "In caso di infortunio l'assicurato invia la denuncia, corredata di certificato medico, entro 10\ngiorni dall'evento."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Ricevuta dentista",
+      "secondi": 0.8,
+      "trovate": [],
+      "in_piu": [],
+      "mancanti": []
+    }
+  ]
+}

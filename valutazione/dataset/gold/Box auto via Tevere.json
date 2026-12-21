@@ -1,0 +1,43 @@
+{
+  "documento": "Box auto via Tevere",
+  "gruppo": "contratto",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "RINNOVO_TACITO",
+      "ancora": "scadenza contratto",
+      "data_ancora": "2027-04-30",
+      "categoria": "disdetta",
+      "offset": {
+        "valore": 2,
+        "unita": "mesi",
+        "direzione": "prima"
+      },
+      "data_finale": "2027-02-28",
+      "pagina": 1,
+      "testo": "Si rinnova di anno in anno"
+    },
+    {
+      "tipo": "RICORRENTE",
+      "regola": "FREQ=MONTHLY;INTERVAL=3;BYMONTHDAY=1",
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "ogni trimestre"
+    },
+    {
+      "tipo": "CONDIZIONATA",
+      "ancora": "smarrimento",
+      "offset": {
+        "valore": 5,
+        "unita": "giorni",
+        "direzione": "dopo",
+        "tipo_giorni": "lavorativi"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "smarrisce il telecomando"
+    }
+  ]
+}

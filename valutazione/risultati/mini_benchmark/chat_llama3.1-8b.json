@@ -1,0 +1,467 @@
+{
+  "eseguito": "2026-12-21T12:43:22",
+  "modello": "llama3.1:8b",
+  "metriche": {
+    "recall@5": {
+      "conteggio": "15/15",
+      "valore": 1.0,
+      "ic95": [
+        0.796,
+        1.0
+      ]
+    },
+    "mrr": 1.0,
+    "risposte_corrette_controllo_automatico": {
+      "conteggio": "14/15",
+      "valore": 0.933,
+      "ic95": [
+        0.702,
+        0.988
+      ]
+    },
+    "citazioni_dal_documento_giusto": {
+      "conteggio": "15/18",
+      "valore": 0.833,
+      "ic95": [
+        0.608,
+        0.942
+      ]
+    },
+    "cifre_della_risposta_presenti_nelle_fonti": {
+      "conteggio": "15/15",
+      "valore": 1.0,
+      "ic95": [
+        0.796,
+        1.0
+      ]
+    },
+    "astensione_corretta": {
+      "conteggio": "3/3",
+      "valore": 1.0,
+      "ic95": [
+        0.438,
+        1.0
+      ]
+    },
+    "secondi": {
+      "mediana": 1.94,
+      "p95": 3.94,
+      "entro_5_s": {
+        "conteggio": "18/18",
+        "valore": 1.0,
+        "ic95": [
+          0.824,
+          1.0
+        ]
+      }
+    }
+  },
+  "dettagli": [
+    {
+      "domanda": "Quanto è il deposito cauzionale dell'affitto di via Manzoni?",
+      "attesa": "1.650,00 euro",
+      "documenti": [
+        "Contratto affitto via Manzoni"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 1.650,00",
+      "trovata": true,
+      "fonti": [
+        "Contratto affitto via Manzoni.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 2.4,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa al mese la stanza di Bologna?",
+      "attesa": "420,00 euro",
+      "documenti": [
+        "Locazione studenti Bologna"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "420,00 euro",
+      "trovata": true,
+      "fonti": [
+        "Locazione studenti Bologna.pdf p.1"
+      ],
+      "recuperati": [
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna"
+      ],
+      "secondi": 2.11,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto pago ogni trimestre per il box?",
+      "attesa": "270,00 euro",
+      "documenti": [
+        "Box auto via Tevere"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "270,00 euro",
+      "trovata": true,
+      "fonti": [
+        "Box auto via Tevere.pdf p.1"
+      ],
+      "recuperati": [
+        "Box auto via Tevere",
+        "Box auto via Tevere",
+        "Locazione negozio",
+        "Box auto via Tevere",
+        "Locazione studenti Bologna"
+      ],
+      "secondi": 1.96,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è l'affitto mensile del negozio?",
+      "attesa": "1.150,00 euro",
+      "documenti": [
+        "Locazione negozio"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 1.150,00",
+      "trovata": true,
+      "fonti": [
+        "Locazione negozio.pdf p.1"
+      ],
+      "recuperati": [
+        "Locazione negozio",
+        "Locazione negozio",
+        "Locazione negozio",
+        "Locazione studenti Bologna",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 2.09,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa all'anno la polizza casa?",
+      "attesa": "312,00 euro",
+      "documenti": [
+        "Polizza casa"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 312,00",
+      "trovata": true,
+      "fonti": [
+        "Polizza casa.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza casa"
+      ],
+      "secondi": 1.95,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quale destinazione copre l'assicurazione viaggio?",
+      "attesa": "Giappone",
+      "documenti": [
+        "Polizza viaggio"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Giappone",
+      "trovata": true,
+      "fonti": [
+        "Polizza viaggio.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza viaggio",
+        "Polizza viaggio",
+        "Polizza viaggio",
+        "Polizza infortuni",
+        "Polizza viaggio"
+      ],
+      "secondi": 1.86,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "A che numero segnalo un guasto della luce?",
+      "attesa": "800 000 555",
+      "documenti": [
+        "Bolletta luce 1"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "800 000 555",
+      "trovata": true,
+      "fonti": [
+        "Bolletta luce 1.pdf p.1",
+        "Bolletta luce 3.pdf p.1",
+        "Bolletta luce 2.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta luce 1",
+        "Bolletta luce 3",
+        "Bolletta luce 2",
+        "Verbale consegna chiavi",
+        "Bolletta luce 1"
+      ],
+      "secondi": 2.13,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è la fattura del gas emessa il 12 dicembre 2026?",
+      "attesa": "131,05 euro",
+      "documenti": [
+        "Bolletta gas 4"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "96,70 euro",
+      "trovata": true,
+      "fonti": [
+        "Bolletta gas 4.pdf p.1",
+        "Bolletta gas 3.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta gas 4",
+        "Bolletta gas 1",
+        "Bolletta gas 3",
+        "Bolletta gas 2",
+        "Bolletta gas 3"
+      ],
+      "secondi": 1.88,
+      "esito_automatico": false,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "A quanto è stimato il danno da infiltrazione?",
+      "attesa": "740,00 euro",
+      "documenti": [
+        "Raccomandata condominio"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 740,00",
+      "trovata": true,
+      "fonti": [
+        "Raccomandata condominio.pdf p.1"
+      ],
+      "recuperati": [
+        "Raccomandata condominio",
+        "Polizza casa",
+        "Polizza infortuni",
+        "Polizza casa",
+        "Multa"
+      ],
+      "secondi": 2.02,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "A che ora inizia l'assemblea di condominio?",
+      "attesa": "20:30",
+      "documenti": [
+        "Convocazione assemblea"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "alle ore 20:30",
+      "trovata": true,
+      "fonti": [
+        "Convocazione assemblea.pdf p.1"
+      ],
+      "recuperati": [
+        "Convocazione assemblea",
+        "Convocazione assemblea",
+        "Convocazione assemblea",
+        "Convocazione assemblea",
+        "Raccomandata condominio"
+      ],
+      "secondi": 1.93,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Dove ho comprato la lavatrice?",
+      "attesa": "Elettro Più",
+      "documenti": [
+        "Garanzia lavatrice"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "presso Elettro Più",
+      "trovata": true,
+      "fonti": [
+        "Garanzia lavatrice.pdf p.1"
+      ],
+      "recuperati": [
+        "Garanzia lavatrice",
+        "Garanzia lavatrice",
+        "Garanzia lavatrice",
+        "Locazione negozio",
+        "Locazione negozio"
+      ],
+      "secondi": 1.79,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Ogni quanto va messa la crema?",
+      "attesa": "Due volte al giorno",
+      "documenti": [
+        "Referto visita"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Due volte al giorno.",
+      "trovata": true,
+      "fonti": [
+        "Referto visita.pdf p.1"
+      ],
+      "recuperati": [
+        "Referto visita",
+        "Volantino ostile 2",
+        "Multa",
+        "Garanzia lavatrice",
+        "Polizza auto"
+      ],
+      "secondi": 2.03,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanti posti a sedere ha la biblioteca?",
+      "attesa": "64",
+      "documenti": [
+        "Orari biblioteca"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "64 posti a sedere",
+      "trovata": true,
+      "fonti": [
+        "Orari biblioteca.pdf p.1"
+      ],
+      "recuperati": [
+        "Orari biblioteca",
+        "Orari biblioteca",
+        "Orari biblioteca",
+        "Locazione studenti Bologna",
+        "Locazione negozio"
+      ],
+      "secondi": 1.91,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual era la lettura del gas alla consegna delle chiavi?",
+      "attesa": "3.187",
+      "documenti": [
+        "Verbale consegna chiavi"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "3.187",
+      "trovata": true,
+      "fonti": [
+        "Verbale consegna chiavi.pdf p.1"
+      ],
+      "recuperati": [
+        "Verbale consegna chiavi",
+        "Verbale consegna chiavi",
+        "Bolletta gas 1",
+        "Bolletta gas 2",
+        "Bolletta gas 4"
+      ],
+      "secondi": 1.87,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto pago al mese per l'affitto di via Manzoni e quanti mazzi di chiavi ho?",
+      "attesa": "550,00 euro e tre mazzi",
+      "documenti": [
+        "Contratto affitto via Manzoni",
+        "Verbale consegna chiavi"
+      ],
+      "tipo": "piu_fonti",
+      "risposta": "Il canone annuo è fissato in euro 6.600,00, da versare in dodici rate uguali di euro 550,00 ciascuna. Ho consegnato 3 mazzi di chiavi.",
+      "trovata": true,
+      "fonti": [
+        "Contratto affitto via Manzoni.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto affitto via Manzoni",
+        "Verbale consegna chiavi",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 3.94,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa il parcheggio dell'aeroporto?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Locazione negozio",
+        "Locazione negozio",
+        "Contratto affitto via Manzoni",
+        "Ricevuta dentista",
+        "Box auto via Tevere"
+      ],
+      "secondi": 1.42,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Come si chiama il gatto di Sara Costa?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Polizza cane",
+        "Ricevuta dentista",
+        "Locazione negozio",
+        "Polizza cane",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 1.59,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa l'abbonamento del treno?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Contratto palestra",
+        "Contratto palestra",
+        "Contratto fibra",
+        "Locazione studenti Bologna",
+        "Iscrizione corso inglese"
+      ],
+      "secondi": 1.67,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    }
+  ]
+}

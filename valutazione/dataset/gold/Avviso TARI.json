@@ -1,0 +1,35 @@
+{
+  "documento": "Avviso TARI",
+  "gruppo": "bolletta",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-05-16",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "Prima rata"
+    },
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-09-16",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "Seconda rata"
+    },
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-12-02",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "Saldo"
+    },
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-06-30",
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "riduzione"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "documento": "Locazione negozio",
+  "gruppo": "contratto",
+  "scansione": "buona",
+  "scadenze": [
+    {
+      "tipo": "RINNOVO_TACITO",
+      "ancora": "scadenza contratto",
+      "data_ancora": "2027-06-30",
+      "categoria": "disdetta",
+      "offset": {
+        "valore": 12,
+        "unita": "mesi",
+        "direzione": "prima"
+      },
+      "data_finale": "2026-06-30",
+      "pagina": 1,
+      "testo": "rinnovo tacito"
+    },
+    {
+      "tipo": "CONDIZIONATA",
+      "ancora": "scadenza della rata",
+      "offset": {
+        "valore": 20,
+        "unita": "giorni",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "altro",
+      "testo": "decorsi 20 giorni"
+    }
+  ]
+}

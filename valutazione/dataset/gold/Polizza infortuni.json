@@ -1,0 +1,35 @@
+{
+  "documento": "Polizza infortuni",
+  "gruppo": "polizza",
+  "scansione": "buona",
+  "scadenze": [
+    {
+      "tipo": "RINNOVO_TACITO",
+      "ancora": "scadenza contratto",
+      "data_ancora": "2027-03-31",
+      "categoria": "disdetta",
+      "offset": {
+        "valore": 30,
+        "unita": "giorni",
+        "direzione": "prima"
+      },
+      "data_finale": "2027-03-01",
+      "pagina": 1,
+      "testo": "si rinnova tacitamente"
+    },
+    {
+      "tipo": "CONDIZIONATA",
+      "ancora": "infortunio",
+      "offset": {
+        "valore": 10,
+        "unita": "giorni",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "invia la denuncia"
+    }
+  ]
+}

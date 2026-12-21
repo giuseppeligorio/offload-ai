@@ -1,0 +1,35 @@
+{
+  "documento": "Polizza auto",
+  "gruppo": "polizza",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2026-12-20",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "seconda rata"
+    },
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-06-20",
+      "pagina": 1,
+      "categoria": "altro",
+      "testo": "validità"
+    },
+    {
+      "tipo": "CONDIZIONATA",
+      "ancora": "incidente",
+      "offset": {
+        "valore": 3,
+        "unita": "giorni",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "denuncia di sinistro"
+    }
+  ]
+}

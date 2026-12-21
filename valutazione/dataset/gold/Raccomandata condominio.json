@@ -1,0 +1,21 @@
+{
+  "documento": "Raccomandata condominio",
+  "gruppo": "lettera",
+  "scansione": "media",
+  "scadenze": [
+    {
+      "tipo": "RELATIVA",
+      "ancora": "ricezione",
+      "offset": {
+        "valore": 30,
+        "unita": "giorni",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "osservazioni"
+    }
+  ]
+}

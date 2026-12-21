@@ -1,0 +1,21 @@
+{
+  "documento": "Convocazione assemblea",
+  "gruppo": "lettera",
+  "scansione": "buona",
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-01-21",
+      "pagina": 1,
+      "categoria": "altro",
+      "testo": "seconda convocazione"
+    },
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-01-19",
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "deleghe"
+    }
+  ]
+}

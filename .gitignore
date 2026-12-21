@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+valutazione/risultati/lettura.pkl
+# documenti reali: mai nel repository, nemmeno se anonimizzati
+valutazione/dataset/reali/
+*.offload
+
+# passphrase dell archivio di prova
+archivio_di_prova.txt

@@ -1,0 +1,14 @@
+{
+  "documento": "Bolletta telefono",
+  "gruppo": "bolletta",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2026-12-23",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "addebitato"
+    }
+  ]
+}

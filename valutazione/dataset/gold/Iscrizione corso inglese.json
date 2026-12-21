@@ -1,0 +1,28 @@
+{
+  "documento": "Iscrizione corso inglese",
+  "gruppo": "contratto",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-01-25",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "Saldo"
+    },
+    {
+      "tipo": "CONDIZIONATA",
+      "ancora": "inizio del corso",
+      "offset": {
+        "valore": 7,
+        "unita": "giorni",
+        "direzione": "prima",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "disdetta",
+      "testo": "rinuncia"
+    }
+  ]
+}

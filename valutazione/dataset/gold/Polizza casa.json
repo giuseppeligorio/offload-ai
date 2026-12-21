@@ -1,0 +1,42 @@
+{
+  "documento": "Polizza casa",
+  "gruppo": "polizza",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "RINNOVO_TACITO",
+      "ancora": "scadenza contratto",
+      "data_ancora": "2027-12-31",
+      "categoria": "disdetta",
+      "offset": {
+        "valore": 60,
+        "unita": "giorni",
+        "direzione": "prima"
+      },
+      "data_finale": "2027-11-01",
+      "pagina": 1,
+      "testo": "prorogata tacitamente"
+    },
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-01-15",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "premio annuo"
+    },
+    {
+      "tipo": "CONDIZIONATA",
+      "ancora": "conoscenza del sinistro",
+      "offset": {
+        "valore": 3,
+        "unita": "giorni",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "avviso scritto"
+    }
+  ]
+}

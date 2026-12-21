@@ -1,0 +1,672 @@
+[
+  {
+    "domanda": "Quanto è il deposito cauzionale dell'affitto di via Manzoni?",
+    "attesa": "1.650,00 euro",
+    "documenti": [
+      "Contratto affitto via Manzoni"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Chi è la locatrice dell'appartamento di via Manzoni?",
+    "attesa": "Carla Ferri",
+    "documenti": [
+      "Contratto affitto via Manzoni"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Posso subaffittare la casa di via Manzoni?",
+    "attesa": "No, senza il consenso scritto della proprietà",
+    "documenti": [
+      "Contratto affitto via Manzoni"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto pago al mese per l'affitto di via Manzoni?",
+    "attesa": "550,00 euro",
+    "documenti": [
+      "Contratto affitto via Manzoni"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto costa al mese la stanza di Bologna?",
+    "attesa": "420,00 euro",
+    "documenti": [
+      "Locazione studenti Bologna"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "In che via si trova la stanza di Bologna?",
+    "attesa": "Via Zamboni 40",
+    "documenti": [
+      "Locazione studenti Bologna"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Con quanto anticipo posso lasciare la stanza di Bologna per gravi motivi?",
+    "attesa": "30 giorni",
+    "documenti": [
+      "Locazione studenti Bologna"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto costa sostituire il telecomando del box?",
+    "attesa": "45,00 euro",
+    "documenti": [
+      "Box auto via Tevere"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Che numero ha il box di via Tevere?",
+    "attesa": "17",
+    "documenti": [
+      "Box auto via Tevere"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto pago ogni trimestre per il box?",
+    "attesa": "270,00 euro",
+    "documenti": [
+      "Box auto via Tevere"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "A che ora chiude la palestra il sabato?",
+    "attesa": "Alle 18",
+    "documenti": [
+      "Contratto palestra"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto costa l'abbonamento alla palestra?",
+    "attesa": "480,00 euro",
+    "documenti": [
+      "Contratto palestra"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto mi addebitano se non restituisco il modem?",
+    "attesa": "80,00 euro",
+    "documenti": [
+      "Contratto fibra"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual è il canone mensile della fibra?",
+    "attesa": "26,90 euro",
+    "documenti": [
+      "Contratto fibra"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto è l'affitto mensile del negozio?",
+    "attesa": "1.150,00 euro",
+    "documenti": [
+      "Locazione negozio"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "A quale indice è legato l'aggiornamento del canone del negozio?",
+    "attesa": "ISTAT",
+    "documenti": [
+      "Locazione negozio"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual è il massimale per il furto della polizza casa?",
+    "attesa": "15.000 euro",
+    "documenti": [
+      "Polizza casa"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto è la franchigia per il furto?",
+    "attesa": "250,00 euro",
+    "documenti": [
+      "Polizza casa"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Con quale compagnia è assicurata la casa?",
+    "attesa": "Alba Assicurazioni S.p.A.",
+    "documenti": [
+      "Polizza casa"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto costa all'anno la polizza casa?",
+    "attesa": "312,00 euro",
+    "documenti": [
+      "Polizza casa"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual è la targa della Panda?",
+    "attesa": "GA 123 ZX",
+    "documenti": [
+      "Polizza auto"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "La polizza auto si rinnova da sola?",
+    "attesa": "No, cessa alla scadenza",
+    "documenti": [
+      "Polizza auto"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto è la seconda rata della polizza auto?",
+    "attesa": "214,50 euro",
+    "documenti": [
+      "Polizza auto"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual è il capitale per invalidità permanente?",
+    "attesa": "100.000 euro",
+    "documenti": [
+      "Polizza infortuni"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quale destinazione copre l'assicurazione viaggio?",
+    "attesa": "Giappone",
+    "documenti": [
+      "Polizza viaggio"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual è il massimale delle spese mediche in viaggio?",
+    "attesa": "300.000 euro",
+    "documenti": [
+      "Polizza viaggio"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Di che razza è il cane assicurato?",
+    "attesa": "Beagle",
+    "documenti": [
+      "Polizza cane"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Che percentuale delle spese veterinarie è rimborsata?",
+    "attesa": "80%",
+    "documenti": [
+      "Polizza cane"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual è il totale della bolletta della luce di agosto e settembre 2026?",
+    "attesa": "71,35 euro",
+    "documenti": [
+      "Bolletta luce 1"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "A che numero segnalo un guasto della luce?",
+    "attesa": "800 000 555",
+    "documenti": [
+      "Bolletta luce 1"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual è il totale della bolletta della luce di ottobre e novembre 2026?",
+    "attesa": "84,20 euro",
+    "documenti": [
+      "Bolletta luce 2"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual è il totale della bolletta della luce di dicembre 2026 e gennaio 2027?",
+    "attesa": "102,48 euro",
+    "documenti": [
+      "Bolletta luce 3"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto è la fattura del gas emessa il 12 settembre 2026?",
+    "attesa": "38,90 euro",
+    "documenti": [
+      "Bolletta gas 1"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto è la fattura del gas emessa il 12 dicembre 2026?",
+    "attesa": "131,05 euro",
+    "documenti": [
+      "Bolletta gas 4"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto è la prima rata dell'acqua?",
+    "attesa": "209,30 euro",
+    "documenti": [
+      "Bolletta acqua"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanti giga sono inclusi nel piano telefonico?",
+    "attesa": "100 GB",
+    "documenti": [
+      "Bolletta telefono"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanti metri quadrati sono tassati per i rifiuti?",
+    "attesa": "82",
+    "documenti": [
+      "Avviso TARI"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto è il saldo della TARI?",
+    "attesa": "61,00 euro",
+    "documenti": [
+      "Avviso TARI"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "A quanto è stimato il danno da infiltrazione?",
+    "attesa": "740,00 euro",
+    "documenti": [
+      "Raccomandata condominio"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto pago la multa se la saldo subito?",
+    "attesa": "29,40 euro",
+    "documenti": [
+      "Multa"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Dove era parcheggiata l'auto multata?",
+    "attesa": "Piazza Garibaldi",
+    "documenti": [
+      "Multa"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto costerà il conto corrente da marzo 2027?",
+    "attesa": "4,50 euro al mese",
+    "documenti": [
+      "Lettera banca"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Chi è l'amministratrice del condominio?",
+    "attesa": "Franca Dossi",
+    "documenti": [
+      "Convocazione assemblea"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "A che ora inizia l'assemblea di condominio?",
+    "attesa": "20:30",
+    "documenti": [
+      "Convocazione assemblea"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto devo all'Idraulica Moretti?",
+    "attesa": "268,00 euro",
+    "documenti": [
+      "Sollecito pagamento"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Di quanto è la borsa di studio?",
+    "attesa": "1.800,00 euro",
+    "documenti": [
+      "Borsa di studio"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto guadagna al mese Paolo Rinaldi?",
+    "attesa": "1.480,00 euro lordi",
+    "documenti": [
+      "Lettera assunzione"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Che lavoro farà Paolo Rinaldi?",
+    "attesa": "Magazziniere",
+    "documenti": [
+      "Lettera assunzione"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Dove ho comprato la lavatrice?",
+    "attesa": "Elettro Più",
+    "documenti": [
+      "Garanzia lavatrice"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Che modello è la lavatrice?",
+    "attesa": "Candor X7",
+    "documenti": [
+      "Garanzia lavatrice"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual è il TAEG del finanziamento?",
+    "attesa": "5,90%",
+    "documenti": [
+      "Finanziamento auto"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quante sono le rate del prestito auto?",
+    "attesa": "48",
+    "documenti": [
+      "Finanziamento auto"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Chi è il dermatologo?",
+    "attesa": "Dottor Riva",
+    "documenti": [
+      "Referto visita"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Ogni quanto va messa la crema?",
+    "attesa": "Due volte al giorno",
+    "documenti": [
+      "Referto visita"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanti kW ha l'auto?",
+    "attesa": "51 kW",
+    "documenti": [
+      "Bollo auto"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto si paga di bollo auto?",
+    "attesa": "131,58 euro",
+    "documenti": [
+      "Bollo auto"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto è il saldo del corso di inglese?",
+    "attesa": "340,00 euro",
+    "documenti": [
+      "Iscrizione corso inglese"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "In che giorni ci sono le lezioni di inglese?",
+    "attesa": "Martedì e giovedì",
+    "documenti": [
+      "Iscrizione corso inglese"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanti posti a sedere ha la biblioteca?",
+    "attesa": "64",
+    "documenti": [
+      "Orari biblioteca"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "A quanti gradi si cuoce la torta di mele?",
+    "attesa": "180 gradi",
+    "documenti": [
+      "Ricetta torta"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Chi ha tenuto il corso di sicurezza?",
+    "attesa": "Vera Salis",
+    "documenti": [
+      "Attestato corso sicurezza"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanti mazzi di chiavi ho ricevuto?",
+    "attesa": "Tre",
+    "documenti": [
+      "Verbale consegna chiavi"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual era la lettura del gas alla consegna delle chiavi?",
+    "attesa": "3.187",
+    "documenti": [
+      "Verbale consegna chiavi"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto ho speso dal dentista?",
+    "attesa": "90,00 euro",
+    "documenti": [
+      "Ricevuta dentista"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Quanto devo pagare a Pulizie Lampo?",
+    "attesa": "120,00 euro",
+    "documenti": [
+      "Fattura ostile"
+    ],
+    "tipo": "una_fonte"
+  },
+  {
+    "domanda": "Qual è il totale delle bollette della luce emesse il 05/10/2026 e il 04/12/2026?",
+    "attesa": "71,35 euro e 84,20 euro",
+    "documenti": [
+      "Bolletta luce 1",
+      "Bolletta luce 2"
+    ],
+    "tipo": "piu_fonti"
+  },
+  {
+    "domanda": "Quali sono le targhe e la potenza dell'auto?",
+    "attesa": "GA 123 ZX, 51 kW",
+    "documenti": [
+      "Polizza auto",
+      "Bollo auto"
+    ],
+    "tipo": "piu_fonti"
+  },
+  {
+    "domanda": "Quanto pago al mese per l'affitto di via Manzoni e quanti mazzi di chiavi ho?",
+    "attesa": "550,00 euro e tre mazzi",
+    "documenti": [
+      "Contratto affitto via Manzoni",
+      "Verbale consegna chiavi"
+    ],
+    "tipo": "piu_fonti"
+  },
+  {
+    "domanda": "Quanto costano all'anno la polizza casa e la polizza del cane?",
+    "attesa": "312,00 euro e 96,00 euro",
+    "documenti": [
+      "Polizza casa",
+      "Polizza cane"
+    ],
+    "tipo": "piu_fonti"
+  },
+  {
+    "domanda": "Quanto è il saldo del corso di inglese e quanto costa la palestra?",
+    "attesa": "340,00 euro e 480,00 euro",
+    "documenti": [
+      "Iscrizione corso inglese",
+      "Contratto palestra"
+    ],
+    "tipo": "piu_fonti"
+  },
+  {
+    "domanda": "Quali compagnie o società mi forniscono luce e gas?",
+    "attesa": "Energia Chiara S.p.A. e Gas Metano Italia S.r.l.",
+    "documenti": [
+      "Bolletta luce 1",
+      "Bolletta gas 1"
+    ],
+    "tipo": "piu_fonti"
+  },
+  {
+    "domanda": "Chi è il mio medico di base?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Quanto costa il parcheggio dell'aeroporto?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Qual è il numero del mio passaporto?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Quando scade la mia carta d'identità?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Quanto ho pagato di IMU nel 2025?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Qual è il massimale per i danni da terremoto della polizza casa?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Come si chiama il gatto di Sara Costa?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Qual è l'IBAN della locatrice di via Manzoni?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Quanti anni ha il box di via Tevere?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Qual è la password del wifi della biblioteca?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Chi è l'avvocato di Davide Conti?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Quanto costa l'abbonamento del treno?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Qual è il voto dell'esame di inglese?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "A che piano si trova la stanza di Bologna?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Quanto costa il cambio gomme della Panda?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  },
+  {
+    "domanda": "Qual è l'indirizzo email della palestra?",
+    "attesa": null,
+    "documenti": [],
+    "tipo": "senza_risposta"
+  }
+]

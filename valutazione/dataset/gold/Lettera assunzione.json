@@ -1,0 +1,21 @@
+{
+  "documento": "Lettera assunzione",
+  "gruppo": "lettera",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-07-10",
+      "pagina": 1,
+      "categoria": "altro",
+      "testo": "tempo determinato"
+    },
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-01-04",
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "copia firmata"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "documento": "Bolletta gas 2",
+  "gruppo": "bolletta",
+  "scansione": "buona",
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2026-11-02",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "Scadenza"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "documento": "Contratto affitto via Manzoni",
+  "gruppo": "contratto",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "RINNOVO_TACITO",
+      "ancora": "scadenza contratto",
+      "data_ancora": "2029-02-28",
+      "categoria": "disdetta",
+      "offset": {
+        "valore": 6,
+        "unita": "mesi",
+        "direzione": "prima"
+      },
+      "data_finale": "2028-08-28",
+      "pagina": 1,
+      "testo": "tacitamente rinnovato"
+    },
+    {
+      "tipo": "RICORRENTE",
+      "regola": "FREQ=MONTHLY;BYMONTHDAY=10",
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "giorno 10 di ogni mese"
+    }
+  ]
+}

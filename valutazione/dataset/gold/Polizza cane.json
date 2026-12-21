@@ -1,0 +1,28 @@
+{
+  "documento": "Polizza cane",
+  "gruppo": "polizza",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "RINNOVO_TACITO",
+      "ancora": "scadenza contratto",
+      "data_ancora": "2028-02-09",
+      "categoria": "disdetta",
+      "offset": {
+        "valore": 15,
+        "unita": "giorni",
+        "direzione": "prima"
+      },
+      "data_finale": "2028-01-25",
+      "pagina": 1,
+      "testo": "si rinnova automaticamente"
+    },
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-02-09",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "premio"
+    }
+  ]
+}

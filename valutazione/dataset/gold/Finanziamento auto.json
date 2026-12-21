@@ -1,0 +1,29 @@
+{
+  "documento": "Finanziamento auto",
+  "gruppo": "contratto",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "RICORRENTE",
+      "regola": "FREQ=MONTHLY;BYMONTHDAY=27",
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "giorno 27 di ogni mese"
+    },
+    {
+      "tipo": "RELATIVA",
+      "ancora": "firma",
+      "offset": {
+        "valore": 14,
+        "unita": "giorni",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "disdetta",
+      "testo": "recedere"
+    }
+  ]
+}

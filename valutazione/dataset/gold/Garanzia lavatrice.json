@@ -1,0 +1,35 @@
+{
+  "documento": "Garanzia lavatrice",
+  "gruppo": "lettera",
+  "scansione": "buona",
+  "scadenze": [
+    {
+      "tipo": "RELATIVA",
+      "ancora": "consegna",
+      "offset": {
+        "valore": 2,
+        "unita": "anni",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "altro",
+      "testo": "garanzia legale"
+    },
+    {
+      "tipo": "CONDIZIONATA",
+      "ancora": "scoperta del difetto",
+      "offset": {
+        "valore": 2,
+        "unita": "mesi",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "difetto"
+    }
+  ]
+}

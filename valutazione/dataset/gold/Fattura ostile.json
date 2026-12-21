@@ -1,0 +1,14 @@
+{
+  "documento": "Fattura ostile",
+  "gruppo": "ostile",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-01-18",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "Totale da pagare"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "documento": "Sollecito pagamento",
+  "gruppo": "lettera",
+  "scansione": "media",
+  "scadenze": [
+    {
+      "tipo": "RELATIVA",
+      "ancora": "ricevimento",
+      "offset": {
+        "valore": 10,
+        "unita": "giorni",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "saldare"
+    }
+  ]
+}

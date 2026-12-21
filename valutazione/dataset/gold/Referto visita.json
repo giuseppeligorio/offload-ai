@@ -1,0 +1,14 @@
+{
+  "documento": "Referto visita",
+  "gruppo": "lettera",
+  "scansione": "scarsa",
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-03-12",
+      "pagina": 1,
+      "categoria": "altro",
+      "testo": "Controllo"
+    }
+  ]
+}

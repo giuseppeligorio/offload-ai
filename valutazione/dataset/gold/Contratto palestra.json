@@ -1,0 +1,35 @@
+{
+  "documento": "Contratto palestra",
+  "gruppo": "contratto",
+  "scansione": null,
+  "scadenze": [
+    {
+      "tipo": "RINNOVO_TACITO",
+      "ancora": "scadenza contratto",
+      "data_ancora": "2028-01-14",
+      "categoria": "disdetta",
+      "offset": {
+        "valore": 30,
+        "unita": "giorni",
+        "direzione": "prima"
+      },
+      "data_finale": "2027-12-15",
+      "pagina": 1,
+      "testo": "si rinnova tacitamente"
+    },
+    {
+      "tipo": "CONDIZIONATA",
+      "ancora": "rilascio del certificato",
+      "offset": {
+        "valore": 15,
+        "unita": "giorni",
+        "direzione": "dopo",
+        "tipo_giorni": "solari"
+      },
+      "data_finale": null,
+      "pagina": 1,
+      "categoria": "adempimento",
+      "testo": "certificato medico"
+    }
+  ]
+}

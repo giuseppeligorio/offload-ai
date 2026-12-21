@@ -1,0 +1,14 @@
+{
+  "documento": "Bollo auto",
+  "gruppo": "bolletta",
+  "scansione": "media",
+  "scadenze": [
+    {
+      "tipo": "ASSOLUTA",
+      "data_finale": "2027-01-31",
+      "pagina": 1,
+      "categoria": "pagamento",
+      "testo": "il termine"
+    }
+  ]
+}
