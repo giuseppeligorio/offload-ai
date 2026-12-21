@@ -4,6 +4,7 @@ import icalendar
 import numpy as np
 import pytest
 
+from offload.calcolatore_date import CalcolatoreDate
 from offload.gestore_scadenze import GestoreScadenze, OperazioneNonValida
 from offload.modelli import Paragrafo
 from offload.scadenze import SottoGrafoScadenze, domanda_ancora
@@ -156,3 +157,47 @@ def test_annullare_fatta_la_riporta_tra_le_prossime(gestore, archivio, crea_scad
     s = gestore.annulla_fatto(s.id, date(2027, 3, 18))
     assert (s.stato, s.data_calcolata) == ("confermata", date(2027, 3, 18))
     assert prima and [p.istante for p in archivio.promemoria(s.id)] == prima
+
+
+def test_le_ricorrenze_del_31_non_saltano_i_mesi_corti(crea_scadenza):
+    calc, da = CalcolatoreDate(), date(2027, 1, 1)
+    serie = lambda regola, origine=None: [str(g) for g in calc.occorrenze(crea_scadenza(tipo="RICORRENTE", regola_ricorrenza=regola, data=origine), da, mesi=5)]
+    assert serie("FREQ=MONTHLY;BYMONTHDAY=31") == ["2027-01-31", "2027-02-28", "2027-03-31", "2027-04-30", "2027-05-31"]
+    assert serie("FREQ=MONTHLY;BYMONTHDAY=30")[1] == "2027-02-28"
+    assert serie("FREQ=MONTHLY;INTERVAL=2", "2026-08-31") == ["2027-02-28", "2027-04-30"]
+    assert serie("FREQ=YEARLY", "2024-02-29") == ["2027-02-28"]
+    assert serie("FREQ=MONTHLY;BYMONTHDAY=5") == [f"2027-0{m}-05" for m in range(1, 6)]
+
+
+@pytest.mark.parametrize("valori", [{"minuti_blocco": 0}, {"minuti_blocco": None}, {"ora_promemoria": 25}, {"ora_promemoria": "9"},
+                                    {"silenzio_inizio": ""}, {"promemoria": {}}, {"silenzio_attivo": "no"}])
+def test_impostazioni_sbagliate_rifiutate_senza_salvarle(archivio, valori):
+    g = GestoreScadenze(archivio, SottoGrafoScadenze(None))
+    prima = g.impostazioni()
+    with pytest.raises(OperazioneNonValida):
+        g.aggiorna_impostazioni(valori)
+    assert g.impostazioni() == prima
+
+
+def test_data_impossibile_rifiutata_senza_salvarla(archivio, crea_scadenza):
+    g, s = GestoreScadenze(archivio, SottoGrafoScadenze(None)), crea_scadenza(data="2027-03-15", data_calcolata="2027-03-15")
+    archivio.salva_scadenza(s)
+    for dati in ({"data": "0001-01-01"}, {"data": "9999-12-31"}, {"descrizione": "  "}):
+        with pytest.raises(OperazioneNonValida):
+            g.modifica(s.id, dati)
+    assert archivio.scadenza(s.id) == s
+
+
+def test_cambiare_impostazioni_non_perde_i_promemoria_rimandati(archivio, crea_scadenza):
+    adesso = [datetime(2027, 3, 1, 10)]
+    g = GestoreScadenze(archivio, SottoGrafoScadenze(None), orologio=lambda: adesso[0])
+    s = crea_scadenza(categoria="pagamento", data="2027-03-04", data_calcolata="2027-03-04")
+    archivio.salva_scadenza(s)
+    g.conferma(s.id)
+    primo = archivio.registro.in_attesa(s.id)[0]
+    archivio.registro.posticipa(primo["id"], datetime(2027, 3, 2, 10, 5))
+    for ora in (10, 11, 11):  # anche più volte di seguito, senza doppioni
+        g.aggiorna_impostazioni({"ora_promemoria": ora})
+    istanti = [r["istante"] for r in archivio.registro.in_attesa(s.id)]
+    assert istanti.count("2027-03-02T10:05:00") == 1, istanti
+    assert len(istanti) == len(set(istanti))

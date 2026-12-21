@@ -57,6 +57,9 @@ class Registro:
                 [(p.id, scadenza_id, p.istante.isoformat(), p.data_evento.isoformat(), p.categoria.value, p.stato.value)
                  for p in promemoria])
 
+    def in_attesa(self, scadenza_id: str) -> list[dict]:
+        return [dict(r) for r in self._leggi("SELECT * FROM promemoria WHERE scadenza_id=? AND stato='dovuto'", (scadenza_id,))]
+
     def rimuovi(self, scadenza_id: str) -> None:
         with closing(self._apri()) as c, c:
             c.execute("DELETE FROM voci WHERE scadenza_id=?", (scadenza_id,))

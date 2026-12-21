@@ -15,7 +15,7 @@ from .domande import Scambio, SottoGrafoDomande, si_riferisce_a_prima
 from .llm import ModelloLocale, RispostaNonValida
 from .modelli import Categoria, Interpretazione, Paragrafo, Risposta, Scadenza, Spesa, StatoScadenza, TipoScadenza
 from .scadenze import SottoGrafoScadenze
-from .testo import MESI, importo_della_scadenza, in_euro, regola_da_testo, trova_date
+from .testo import MESI, date_impossibili, importo_della_scadenza, in_euro, regola_da_testo, trova_date
 
 
 class Intento(str, Enum):
@@ -39,6 +39,7 @@ _RIEMPITIVI = r"(?:\s+(?:ho|avr[oò]|ci sono|sono|previst[ei]|ancora|mi rest\w+|
 _SPESE = re.compile(rf"{_PAGARE}[^?]{{0,30}}\b{_QUESTO_MESE}|{_PAGARE}{_RIEMPITIVI}{_NOME_MESE}"
                     rf"|(?:{_QUESTO_MESE}|{_NOME_MESE.replace('?P<mese>', '?:')})[^?]{{0,40}}{_PAGARE}\s*\??\s*$", re.I)
 _MESE = re.compile(rf"{_NOME_MESE}(?:\s+(?P<anno>20\d\d))?", re.I)
+_ELENCO_MESE = re.compile(rf"\bscadenze\s+{_NOME_MESE}", re.I)
 _RIMANE = re.compile(r"\b(?:rest\w+|riman\w+|manc\w+|ancora|senza contare|esclus\w+|tranne|non conta\w+)\b", re.I)
 _SEGUITO_MESE = re.compile(rf"^\s*(?:e|ed|invece|e invece)\b[^?]{{0,12}}(?:{_QUESTO_MESE}|{_NOME_MESE.replace('?P<mese>', '?:')})[^?]{{0,8}}\??\s*$", re.I)
 _DOMANDA = re.compile(r"\?\s*$|^\s*(?:quant|qual|quand|chi|dove|come|cosa|che cosa|perch|entro quando|a quanto)", re.I)
@@ -55,7 +56,7 @@ class Router:
 
     @staticmethod
     def applica_regole(messaggio: str) -> Intento | None:
-        if _SCADENZA.search(messaggio) or _ELENCO.search(messaggio) or _SPESE.search(messaggio):
+        if _SCADENZA.search(messaggio) or _ELENCO.search(messaggio) or _ELENCO_MESE.search(messaggio) or _SPESE.search(messaggio):
             return Intento.SCADENZA
         if _SALUTO.search(messaggio):
             return Intento.ALTRO
@@ -127,7 +128,7 @@ class Assistente:
     def _scadenza(self, messaggio: str) -> Risposta:
         if _SPESE.search(messaggio) and not _SCADENZA.search(messaggio):
             return self._spese(messaggio, date.today())
-        if _ELENCO.search(messaggio) and not _SCADENZA.search(messaggio):
+        if (_ELENCO.search(messaggio) or _ELENCO_MESE.search(messaggio)) and not _SCADENZA.search(messaggio):
             return self._elenco(messaggio)
         self.domande.segnala("Preparo il promemoria")
         p = Paragrafo(documento_id="", ordine=0, testo=messaggio, numero_pagina=0)
@@ -137,6 +138,8 @@ class Assistente:
             bozze = [self.scadenze.costruisci(i, p, None, True) for i in trovate]
             return Risposta(trovata=True, scadenze=bozze, testo=(
                 "Ho preparato una bozza. La trovi in «Da rivedere»: diventa un promemoria solo quando la confermi."))
+        if sbagliate := date_impossibili(messaggio):
+            return Risposta(trovata=False, testo=f"La data {sbagliate[0]} non esiste. Controllala e riscrivi il promemoria.")
         simili = self._cerca_esistenti(messaggio)
         if simili:
             return Risposta(trovata=True, scadenze=simili, testo="Ho trovato queste scadenze che potrebbero interessarti.")
@@ -165,6 +168,15 @@ class Assistente:
 
     def _elenco(self, messaggio: str) -> Risposta:
         oggi, m = date.today(), messaggio.lower()
+        if (nome := _MESE.search(messaggio)) or re.search(r"mese prossimo|prossimo mese", m):
+            primo = self._primo_del_mese(messaggio, oggi)
+            if nome and not nome["anno"] and primo < oggi.replace(day=1):
+                primo += relativedelta(years=1)  # si chiedono le scadenze che devono arrivare
+            trovate = sorted((s.model_copy(update={"data_calcolata": g}) for s in self._attive() if s.data_calcolata
+                              for g in self._nel_mese(s, primo, primo + relativedelta(day=31))), key=lambda s: s.data_calcolata)
+            mese = f"{MESI[primo.month - 1]} {primo.year}"
+            return Risposta(trovata=bool(trovate), scadenze=trovate, interpretazione="Ho capito che vuoi vedere le tue scadenze.", testo=(
+                f"Per {mese} trovo {len(trovate)} scadenz{'a' if len(trovate) == 1 else 'e'}." if trovate else f"Non trovo scadenze per {mese}."))
         fine = (oggi + relativedelta(days=7) if "settimana" in m else
                 oggi + relativedelta(day=31) if "mese" in m else oggi + relativedelta(months=6))
         trovate = [s for s in self._attive() if s.data_calcolata and oggi <= s.data_calcolata <= fine]

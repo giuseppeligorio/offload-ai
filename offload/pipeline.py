@@ -18,7 +18,7 @@ from .archivio import ArchivioBloccato, FileManomesso, GestoreArchivio
 from .llm import ModelloLocale, ModelloNonDisponibile
 from .modelli import Documento, Paragrafo, StatoDocumento
 from .scadenze import SottoGrafoScadenze
-from .testo import trova_date
+from .testo import date_impossibili, trova_date
 
 log = logging.getLogger("offload")
 pymupdf.TOOLS.mupdf_display_errors(False)
@@ -108,6 +108,8 @@ class PipelineIngestione:
             self._descrivi(doc, paragrafi, len(pagine))
             doc.avvisi = avvisi + [f"Pagina {n}: contiene istruzioni rivolte a un'intelligenza artificiale. Le ho ignorate."
                                    for n in sorted({p.numero_pagina for p in paragrafi if self.scadenze.sospetto(p.testo)})]
+            doc.avvisi += [f"Pagina {p.numero_pagina}: la data {d} non esiste, quindi non l'ho usata. Controlla il documento."
+                           for p in paragrafi for d in date_impossibili(p.testo)]
             self._fase(documento_id, 3)
             scadenze = self.scadenze.estrai(doc, paragrafi, completa=completa)
             self.archivio.salva_elaborazione(doc, pagine, paragrafi, vettori, scadenze)

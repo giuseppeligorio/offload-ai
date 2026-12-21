@@ -4,11 +4,12 @@ from datetime import date
 from types import SimpleNamespace
 
 import pytest
+from dateutil.relativedelta import relativedelta
 
 from offload.calcolatore_date import CalcolatoreDate
 from offload.modelli import Evidenza
 from offload.router import Assistente, Intento, Router
-from offload.testo import importo_della_scadenza, in_euro
+from offload.testo import MESI, date_impossibili, importo_della_scadenza, in_euro
 
 OGGI = date(2026, 12, 21)
 
@@ -109,3 +110,21 @@ def test_mese_richiesto(testo, mese):
 def test_riferimento_alla_risposta_di_prima(testo, atteso):
     from offload.domande import si_riferisce_a_prima
     assert si_riferisce_a_prima(testo) is atteso
+
+
+def test_le_scadenze_di_un_mese_sono_solo_di_quel_mese(crea_scadenza):
+    oggi = date.today()
+    prossimo = oggi.replace(day=1) + relativedelta(months=1)
+    dentro, fuori = (crea_scadenza(data=g, data_calcolata=g) for g in (prossimo.replace(day=10), prossimo + relativedelta(months=1)))
+    mensile = crea_scadenza(tipo="RICORRENTE", regola_ricorrenza="FREQ=MONTHLY;BYMONTHDAY=31", data_calcolata=oggi + relativedelta(day=31), stato="confermata")
+    a = _assistente(dentro, fuori, mensile)
+    for domanda in (f"che scadenze ho a {MESI[prossimo.month - 1]}?", f"scadenze di {MESI[prossimo.month - 1]}", "quali scadenze ho il mese prossimo?"):
+        assert Router.applica_regole(domanda) == Intento.SCADENZA
+        r = a._elenco(domanda)
+        assert [s.data_calcolata for s in r.scadenze] == [prossimo.replace(day=10), prossimo + relativedelta(day=31)], domanda
+        assert f"{MESI[prossimo.month - 1]} {prossimo.year}" in r.testo
+
+
+def test_date_che_non_esistono():
+    assert date_impossibili("Entro il 30/02/2027, il 31 aprile 2027 e il 29/02/2028.") == ["30/02/2027", "31 aprile 2027"]
+    assert date_impossibili("Articolo 1.50.20, telefono 31-04-55, 45/12/2027") == []

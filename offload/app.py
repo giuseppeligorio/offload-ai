@@ -49,7 +49,7 @@ class NuovoAccesso(Accesso):
 
 
 class Testo(BaseModel):
-    testo: str = Field(min_length=1, max_length=5000)
+    testo: str = Field(min_length=1, max_length=5000, pattern=r"\S")
 
 
 class Giorno(BaseModel):
@@ -325,7 +325,11 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
 
     @app.get("/api/scadenze")
     def scadenze():
-        return [scheda(s) for s in archivio.scadenze()]
+        schede = []
+        for s in archivio.scadenze():
+            with contextlib.suppress(KeyError):  # il documento è stato eliminato proprio adesso
+                schede.append(scheda(s))
+        return schede
 
     @app.get("/api/scadenze/{id}")
     def una_scadenza(id: str):

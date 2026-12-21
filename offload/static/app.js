@@ -274,7 +274,10 @@ const decidi = (s, azione, dopo) => prova(async () => {
 });
 const giornoNelMese = iso => $(`#calendario [data-g="${iso}"]`);
 const conferma = s => prova(async () => { const r = await decidi(s, 'conferma', (copia, r) => Moto.vola(copia, giornoNelMese(r.data_calcolata)))(); if (r) annullabile(s, `Nel calendario: ${r.descrizione}, ${it(r.data_calcolata)}. Avvisi: ${quandoAvvisa(r)}.`); });
+const appenaFatte = new Set();
 const fatta = prova(async s => {
+  if (appenaFatte.has(s.id)) return;  // un doppio clic non deve saltare la rata dopo
+  appenaFatte.add(s.id); setTimeout(() => appenaFatte.delete(s.id), 1500);
   const r = await agisci(s, 'completa')(); if (!r) return;
   const testo = r.stato === 'completata' ? 'Segnata come fatta.' : `Fatta quella del ${it(s.data_calcolata)}. La prossima è il ${it(r.data_calcolata)}.`;
   avvisa(testo, { nome: 'Annulla', fai: prova(async () => { await api(`scadenze/${s.id}/annulla-fatto`, { metodo: 'POST', dati: { data: s.data_calcolata } }); await aggiorna(); }) }, 14000);
@@ -501,7 +504,7 @@ $('#apri-impostazioni').onclick = prova(async () => {
   const [avvio, lAvvio] = spunta('Avvisami anche quando Offload è chiuso. Un piccolo servizio parte al login e mostra le notifiche.', i.avvio_automatico);
   const [riservata, lRiservata] = spunta('Modalità riservata: nelle notifiche compare «Scadenza #12» invece del titolo.', i.modalita_riservata), [mattino, lMattino] = spunta('Riepilogo del mattino con le scadenze dei prossimi 7 giorni.', i.riepilogo_mattutino);
   const [silenzio, lSilenzio] = spunta('Ore di silenzio', i.silenzio_attivo), [da, lDa] = campo('Dalle', { type: 'time', value: i.silenzio_inizio }), [a, lA] = campo('Alle', { type: 'time', value: i.silenzio_fine });
-  const [blocco, lBlocco] = campo('Blocca dopo minuti di inattività', { type: 'number', min: 1, max: 240, value: i.minuti_blocco }), [ora, lOra] = campo('Ora dei promemoria', { type: 'number', min: 0, max: 23, value: i.ora_promemoria });
+  const [blocco, lBlocco] = campo('Blocca dopo minuti di inattività', { type: 'number', required: true, min: 1, max: 240, value: i.minuti_blocco }), [ora, lOra] = campo('Ora dei promemoria', { type: 'number', required: true, min: 0, max: 23, value: i.ora_promemoria });
   const giorni = Object.entries(CATEGORIE).map(([k, t]) => [k, ...campo(t, { value: i.promemoria[k].join(', '), pattern: '[0-9, ]*' })]);
   const f = el('form', { class: 'dentro' }, el('h3', {}, 'Impostazioni'), lAvvio, i.avvio_automatico && i.notifiche_negate && el('p', { class: 'attenzione' }, 'Il sistema non permette le notifiche con i pulsanti. Su Mac attivale in Impostazioni di Sistema > Notifiche > Python. Intanto ricevi avvisi semplici.'), lRiservata, lMattino, lSilenzio, el('div', { class: 'campi' }, lDa, lA, lOra, lBlocco), el('p', {}, 'Quanti giorni prima vuoi essere avvisato (separa con una virgola; 0 è il giorno stesso)'), el('div', { class: 'campi' }, giorni.map(g => g[2])),
     el('div', { class: 'azioni' }, el('button', { type: 'button', onclick: chiudi }, 'Annulla'), el('button', { class: 'primario' }, 'Salva')), el('h3', {}, 'I tuoi dati'), el('p', { class: 'tenue' }, `Modello: ${i.modello}. Cartella: ${i.cartella_dati}`),

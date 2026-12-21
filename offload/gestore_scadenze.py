@@ -11,7 +11,7 @@ import icalendar
 from dateutil.relativedelta import relativedelta
 
 from .archivio import GestoreArchivio
-from .calcolatore_date import CalcolatoreDate, e_lavorativo
+from .calcolatore_date import CalcolatoreDate, e_lavorativo, regola_completa
 from .modelli import (Categoria, Confidenza, Evidenza, Promemoria, Scadenza, StatoDocumento, StatoScadenza,
                       TipoScadenza)
 from .scadenze import SottoGrafoScadenze
@@ -28,6 +28,32 @@ class OperazioneNonValida(Exception):
     pass
 
 
+def _controlla_giorno(giorno: date | None) -> None:
+    if giorno and not 1900 <= giorno.year <= 2200:
+        raise OperazioneNonValida("Controlla l'anno della data: non sembra giusto.")
+
+
+def _controlla_impostazioni(valori: dict) -> None:
+    """Un valore sbagliato bloccherebbe promemoria ed elenco: si rifiuta prima di salvarlo."""
+    intero = lambda v, da, a: type(v) is int and da <= v <= a
+    orario = lambda v: isinstance(v, str) and re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", v)
+    si_no = lambda v: isinstance(v, bool)
+    regole = {
+        "ora_promemoria": (lambda v: intero(v, 0, 23), "L'ora dei promemoria va da 0 a 23."),
+        "minuti_blocco": (lambda v: intero(v, 1, 240), "I minuti di inattività vanno da 1 a 240."),
+        "silenzio_inizio": (orario, "Indica l'inizio delle ore di silenzio."),
+        "silenzio_fine": (orario, "Indica la fine delle ore di silenzio."),
+        "promemoria": (lambda v: isinstance(v, dict) and set(v) == set(PREDEFINITI) and all(
+            isinstance(g, list) and all(intero(x, 0, 365) for x in g) for g in v.values()),
+            "I giorni di anticipo sono numeri da 0 a 365, separati da una virgola."),
+        "silenzio_attivo": (si_no, "Valore non valido."), "riepilogo_mattutino": (si_no, "Valore non valido."),
+        "modalita_riservata": (si_no, "Valore non valido.")}
+    for chiave, valore in valori.items():
+        valido, messaggio = regole[chiave]
+        if not valido(valore):
+            raise OperazioneNonValida(messaggio)
+
+
 class GestoreScadenze:
     def __init__(self, archivio: GestoreArchivio, sottografo: SottoGrafoScadenze,
                  orologio: Callable[[], datetime] = datetime.now):
@@ -42,6 +68,7 @@ class GestoreScadenze:
         s = self._modificabile(scadenza_id)
         if s.ancora is None:
             raise OperazioneNonValida("Questa scadenza non ha bisogno di una data di partenza.")
+        _controlla_giorno(giorno)
         s.ancora.data = giorno
         self.sottografo.ricalcola(s, self.orologio().date())
         self.archivio.salva_scadenza(s)
@@ -56,7 +83,15 @@ class GestoreScadenze:
             # L'utente indica direttamente il giorno: da qui in poi è una data assoluta.
             dati = {**dati, "tipo": "ASSOLUTA", "ancora": None, "offset": None}
         nuova = Scadenza.model_validate(s.model_dump() | dati)
-        self.sottografo.ricalcola(nuova, self.orologio().date())
+        if not nuova.descrizione.strip():
+            raise OperazioneNonValida("Scrivi una descrizione.")
+        _controlla_giorno(nuova.data)
+        _controlla_giorno(nuova.ancora and nuova.ancora.data)
+        try:
+            self.sottografo.ricalcola(nuova, self.orologio().date())
+        except (OverflowError, ValueError) as errore:
+            raise OperazioneNonValida("Con questi valori la data non si può calcolare.") from errore
+        _controlla_giorno(nuova.data_calcolata)
         nuova.avvisi = [a for a in nuova.avvisi if a.startswith("Coerenza:")]
         if nuova.stato == StatoScadenza.CONFERMATA and not nuova.data_calcolata:
             raise OperazioneNonValida("Una scadenza confermata deve avere una data.")
@@ -155,21 +190,32 @@ class GestoreScadenze:
             return f"Scadenza #{int(s.id[:4], 16) % 1000}"
         return s.titolo_breve or s.descrizione
 
-    def _attiva(self, s: Scadenza) -> None:
-        promemoria = self.crea_promemoria(s)
-        self.archivio.imposta_promemoria(s, promemoria)
+    def _attiva(self, s: Scadenza, sospesi: list[Promemoria] | None = None) -> None:
+        nuovi = self.crea_promemoria(s)
+        promemoria = sorted([*nuovi, *(p for p in sospesi or [] if p.istante not in {n.istante for n in nuovi})],
+                            key=lambda p: (p.data_evento, p.istante))
+        self.archivio.imposta_promemoria(s, nuovi)  # i sospesi stanno solo nel registro: così si riconoscono anche dopo
         self.archivio.registro.imposta(s.id, s.data_calcolata, self.titolo_registro(s), promemoria)
+
+    def _rinnova(self, s: Scadenza) -> None:
+        """Ricrea i promemoria senza perdere quelli rimandati con «Ricordamelo domani» o fermi per le ore di silenzio."""
+        adesso, previsti = self.orologio(), {p.id: p.istante for p in self.archivio.promemoria(s.id)}
+        sospesi = [Promemoria(scadenza_id=s.id, istante=i, data_evento=r["data_evento"], categoria=s.categoria)
+                   for r in self.archivio.registro.in_attesa(s.id)
+                   if (i := datetime.fromisoformat(r["istante"])) <= adesso or previsti.get(r["id"]) != i]
+        self._attiva(s, sospesi)
 
     def aggiorna_impostazioni(self, valori: dict) -> dict:
         ignote = set(valori) - set(IMPOSTAZIONI)
         if ignote:
             raise OperazioneNonValida("Impostazione sconosciuta: " + ", ".join(sorted(ignote)))
+        _controlla_impostazioni(valori)
         self.archivio.salva_impostazioni(valori)
         self.sincronizza_sentinella()
         if {"promemoria", "ora_promemoria", "modalita_riservata"} & set(valori):
             for s in self.archivio.scadenze():
                 if s.stato == StatoScadenza.CONFERMATA:
-                    self._attiva(s)
+                    self._rinnova(s)
         return self.impostazioni()
 
     def sincronizza_sentinella(self) -> None:
@@ -189,7 +235,7 @@ class GestoreScadenze:
             if s.stato == StatoScadenza.CONFERMATA and s.tipo == TipoScadenza.RICORRENTE:
                 promemoria = self.archivio.promemoria(s.id)
                 if not promemoria or promemoria[-1].data_evento < limite:
-                    self._attiva(s)
+                    self._rinnova(s)
         self.sincronizza_sentinella()
 
     # --- bollette periodiche (RS-8.2) ---
@@ -249,7 +295,8 @@ class GestoreScadenze:
             ev.add("dtstart", s.data_calcolata)
             ev.add("dtend", s.data_calcolata + timedelta(days=1))
             if s.tipo == TipoScadenza.RICORRENTE:
-                ev.add("rrule", icalendar.vRecur.from_ical(s.regola_ricorrenza))
+                ev.add("rrule", icalendar.vRecur.from_ical(regola_completa(
+                    s.regola_ricorrenza, s.data or (s.ancora and s.ancora.data) or s.data_calcolata)))
             for g in imp["promemoria"][s.categoria.value]:
                 allarme = icalendar.Alarm()
                 allarme.add("action", "DISPLAY")

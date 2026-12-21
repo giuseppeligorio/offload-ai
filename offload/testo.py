@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from calendar import monthrange
 from datetime import date
 
 MESI = ("gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre").split()
@@ -49,6 +50,17 @@ def date_con_posizione(testo: str) -> list[tuple[date, int, int]]:
         except ValueError:
             continue
     return trovate
+
+
+def date_impossibili(testo: str) -> list[str]:
+    """Date scritte bene ma che non esistono, come 30/02/2027. I numeri che somigliano a una data non contano."""
+    trovate = []
+    for m in _RE_DATE.finditer(testo):
+        g, me, a = m["g"] or m["g2"] or m["g3"], m["m"] or m["m2"], m["a"] or m["a2"] or m["a3"]
+        mese = int(me) if me else MESI.index(m["m3"].lower()) + 1
+        if len(a) == 4 and g.isdigit() and 29 <= int(g) <= 31 and 1 <= mese <= 12 and int(a) and int(g) > monthrange(int(a), mese)[1]:
+            trovate.append(m[0])
+    return list(dict.fromkeys(trovate))
 
 
 def trova_date(testo: str) -> list[date]:

@@ -308,6 +308,8 @@ class SottoGrafoScadenze:
             i.data = i.data if i.data in date_testo else None
             try:
                 rrulestr(i.regola_ricorrenza or "")
+                if re.search(r"SECONDLY|MINUTELY|HOURLY", i.regola_ricorrenza.upper()):
+                    return None  # una scadenza non si ripete più volte al giorno
             except (ValueError, TypeError, KeyError):
                 return None
             return i

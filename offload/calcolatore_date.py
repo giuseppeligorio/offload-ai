@@ -61,6 +61,19 @@ def regola_in_parole(regola: str | None) -> str:
         return generica
 
 
+def regola_completa(regola: str, origine: date) -> str:
+    """Se il giorno non esiste in un mese vale l'ultimo del mese (RS-5.7): da sola la RRULE salterebbe quel mese."""
+    parti = dict(p.split("=", 1) for p in regola.upper().removeprefix("RRULE:").strip(";").split(";") if "=" in p)
+    frequenza, giorno, mese = parti.get("FREQ"), parti.get("BYMONTHDAY", str(origine.day)), parti.get("BYMONTH", str(origine.month))
+    if frequenza not in ("MONTHLY", "YEARLY") or not giorno.isdigit() or not 28 < int(giorno) <= 31 or not mese.isdigit() \
+            or parti.keys() & {"BYDAY", "BYSETPOS", "BYWEEKNO", "BYYEARDAY"}:
+        return regola
+    if frequenza == "YEARLY":
+        parti["BYMONTH"] = mese
+    parti["BYMONTHDAY"], parti["BYSETPOS"] = ",".join(map(str, range(28, int(giorno) + 1))), "-1"
+    return ";".join(f"{k}={v}" for k, v in parti.items())
+
+
 class CalcolatoreDate:
     def aggiungi_giorni_lavorativi(self, giorno: date, n: int) -> date:
         passo = 1 if n >= 0 else -1
@@ -104,7 +117,7 @@ class CalcolatoreDate:
         if not s.regola_ricorrenza:
             return []
         origine = s.data or (s.ancora.data if s.ancora else None) or da
-        regola = rrulestr(s.regola_ricorrenza, dtstart=datetime.combine(origine, time()))
+        regola = rrulestr(regola_completa(s.regola_ricorrenza, origine), dtstart=datetime.combine(origine, time()))
         fine = da + relativedelta(months=mesi) if mesi else da + relativedelta(years=5)
         date_serie: list[date] = []
         for istante in regola:
