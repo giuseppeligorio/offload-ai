@@ -51,4 +51,10 @@ Un primo confronto è stato scartato, perché A riceveva uno schema incompleto.
 ## Servizio di notifica (macOS)
 
 Processore 0,04%. Memoria 29 MB come footprint di macOS, 53 MB come RSS, che include le librerie condivise. L'obiettivo di 50 MB non dice quale misura usare.
-Pulsante «Fatto» verificato con una notifica vera. «Ricordamelo domani» e «Apri» non ancora.
+Pulsanti «Fatto», «Ricordamelo domani» e «Apri» verificati con notifiche vere su Mac. Windows e Linux ancora da provare.
+
+## Controllo su 8 documenti nuovi (`documenti_di_prova`)
+
+Scritti dopo la misura finale, con le attese fissate prima di provarli. Al primo tentativo: scadenze 11/12, proposte corrette 11/15, chat 14/15, astensione 2/2.
+L'errore («valido dal ... al ...» non riconosciuto come fine del contratto) è stato poi corretto: 12/12, proposte corrette 12/14.
+La misura completa sui 43 documenti è precedente a questa correzione. Dopo la correzione sono state ricontrollate solo le date di fine contratto dei 9 rinnovi, tutte giuste.

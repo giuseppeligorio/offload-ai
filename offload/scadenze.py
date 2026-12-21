@@ -30,7 +30,7 @@ _CANDIDATI = re.compile(
 _NUM = rf"(?P<n>\d{{1,3}}|{'|'.join(sorted(NUMERI, key=len, reverse=True))})(?:\s*\([^)]*\))?"
 _RE_DURATA = re.compile(rf"(?:durata|per(?: la durata di)?|di)[\s:][^.;]{{0,40}}?\b{_NUM}\s+(?P<u>ann[oi]|mes[ei])\b", re.I)
 _RE_FINE = re.compile(r"(?:scadenza(?: contratto| del contratto| della polizza| polizza)?|scade(?:rà)?|termina|terminerà"
-                      r"|termine|validità fino al|fino al|cesserà|cessa|al(?=\s+\d{1,2}[/ .\-]))\W+(?:il |al |in data |del |giorno )*$", re.I)
+                      r"|termine|validità fino al|fino al|cesserà|cessa)\W+(?:il |al |in data |del |giorno )*$", re.I)
 _RE_INIZIO = re.compile(r"(?:decorr\w*|a partire|a far data|inizio|effetto|dalle ore \d+|dal)\W+(?:dal |il |in data |del |giorno )*$", re.I)
 _RE_EMISSIONE = re.compile(r"(?:emess[ao]|emissione|data (?:fattura|bolletta|documento))\W+(?:il |del |in data )*$", re.I)
 _RE_RINNOVO = re.compile(r"rinnov\w*[^.]{0,60}(?:tacit|automatic)|(?:tacit|automatic)\w*[^.]{0,40}rinnov"
@@ -109,14 +109,20 @@ class Contesto:
         self.nota_fine = ""
         durata, dalle_24 = None, False
         for p in paragrafi:
-            for d, inizio, _ in date_con_posizione(p.testo):
+            precedente = None  # fine della data precedente, se introdotta da «dal»
+            for d, inizio, termine in date_con_posizione(p.testo):
                 prima = p.testo[max(0, inizio - 45):inizio].replace("\n", " ")
                 if self.emissione is None and _RE_EMISSIONE.search(prima):
                     self.emissione = d
                 elif self.fine is None and _RE_FINE.search(prima):
                     self.fine, self.nota_fine = d, f"Scadenza del contratto letta a pagina {p.numero_pagina}"
+                elif self.fine is None and precedente is not None \
+                        and re.fullmatch(r"\s*(?:e\s+)?(?:fino\s+)?al\s+(?:giorno\s+)?", p.testo[precedente:inizio]):
+                    self.fine, self.nota_fine = d, f"Scadenza del contratto letta a pagina {p.numero_pagina}"
                 elif self.inizio is None and _RE_INIZIO.search(prima):
                     self.inizio, dalle_24 = d, "ore 24" in prima.lower()
+                periodo = re.search(r"period|consum|fattur|lettur", prima, re.I)
+                precedente = termine if re.search(r"\bdal\s+$", prima) and not periodo else None
             if durata is None and re.search(r"durata|decorr", p.testo, re.I) and (m := _RE_DURATA.search(p.testo)):
                 n = int(m["n"]) if m["n"].isdigit() else NUMERI[m["n"].lower()]
                 durata = Durata(valore=n, unita=Unita.ANNI if m["u"].lower().startswith("ann") else Unita.MESI) if n else None

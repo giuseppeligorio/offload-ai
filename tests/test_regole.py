@@ -40,3 +40,16 @@ def test_promemoria_letto_dal_codice():
 @pytest.mark.parametrize("testo, atteso", [("Buongiorno, come va?", Intento.ALTRO), ("Ciao, quanto pago di affitto?", Intento.DOMANDA)])
 def test_saluti(testo, atteso):
     assert Router.applica_regole(testo) == atteso
+
+
+@pytest.mark.parametrize("testo, atteso", [
+    ("L'abbonamento è valido dal 10/02/2026 al 09/02/2027 e costa euro 410,00.", "2027-02-09"),
+    ("Valido dal 1 marzo 2026 fino al\n28 febbraio 2027.", "2027-02-28"),
+    ("Bolletta, periodo dal 01/07/2026 al 31/12/2026.", "None"),
+    ("Consumi fatturati dal 01/07/2026 al 31/12/2026.", "None"),
+])
+def test_fine_contratto_dal_al(testo, atteso):
+    from offload.calcolatore_date import CalcolatoreDate
+    from offload.modelli import Paragrafo
+    from offload.scadenze import Contesto
+    assert str(Contesto([Paragrafo(documento_id="x", ordine=0, testo=testo, numero_pagina=1)], CalcolatoreDate()).fine) == atteso
