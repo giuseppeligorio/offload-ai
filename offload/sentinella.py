@@ -8,10 +8,9 @@ from __future__ import annotations
 
 import asyncio
 import os
+import socket
 import subprocess
 import sys
-import urllib.request
-import webbrowser
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
@@ -131,7 +130,8 @@ def apri(scadenza_id: str | None) -> None:
     base = f"http://127.0.0.1:{PORTA}"
     destinazione = f"{base}/#scadenza={scadenza_id}" if scadenza_id else f"{base}/#scadenze"
     try:
-        urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"{base}/api/stato", timeout=1).close()
+        socket.create_connection(("127.0.0.1", PORTA), timeout=1).close()
+        import webbrowser  # caricato solo al clic, per tenere bassa la memoria
         webbrowser.open(destinazione)
     except OSError:
         subprocess.Popen([sys.executable, "-m", "offload", "--apri", destinazione], start_new_session=True,
@@ -188,5 +188,14 @@ async def esegui() -> None:
         await asyncio.sleep(INTERVALLO)
 
 
+def _ciclo_eventi():
+    """Su macOS i clic sui pulsanti arrivano solo se asyncio gira dentro il ciclo di eventi del sistema."""
+    if sys.platform != "darwin":
+        return None
+    from rubicon.objc.eventloop import RubiconEventLoop
+    return RubiconEventLoop
+
+
 if __name__ == "__main__":
-    asyncio.run(esegui())
+    with asyncio.Runner(loop_factory=_ciclo_eventi()) as esecutore:
+        esecutore.run(esegui())

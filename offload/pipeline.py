@@ -106,7 +106,8 @@ class PipelineIngestione:
             self._fase(documento_id, 2)
             vettori = self.modello.vettori([self.testo_indice(doc, p) for p in paragrafi])
             self._descrivi(doc, paragrafi, len(pagine))
-            doc.avvisi = avvisi
+            doc.avvisi = avvisi + [f"Pagina {n}: contiene istruzioni rivolte a un'intelligenza artificiale. Le ho ignorate."
+                                   for n in sorted({p.numero_pagina for p in paragrafi if self.scadenze.sospetto(p.testo)})]
             self._fase(documento_id, 3)
             scadenze = self.scadenze.estrai(doc, paragrafi, completa=completa)
             self.archivio.salva_elaborazione(doc, pagine, paragrafi, vettori, scadenze)

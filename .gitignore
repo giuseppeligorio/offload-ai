@@ -9,3 +9,5 @@ valutazione/dataset/reali/
 
 # passphrase dell archivio di prova
 archivio_di_prova.txt
+
+.claude/

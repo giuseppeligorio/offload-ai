@@ -28,13 +28,18 @@ _CANDIDATI = re.compile(
     r"|\d{1,2}\s+(?:gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)[a-z]*\s+\d{4}", re.IGNORECASE)
 
 _NUM = rf"(?P<n>\d{{1,3}}|{'|'.join(sorted(NUMERI, key=len, reverse=True))})(?:\s*\([^)]*\))?"
-_RE_DURATA = re.compile(rf"(?:durata|per(?: la durata di)?|di)\s[^.;]{{0,40}}?\b{_NUM}\s+(?P<u>ann[oi]|mes[ei])\b", re.I)
+_RE_DURATA = re.compile(rf"(?:durata|per(?: la durata di)?|di)[\s:][^.;]{{0,40}}?\b{_NUM}\s+(?P<u>ann[oi]|mes[ei])\b", re.I)
 _RE_FINE = re.compile(r"(?:scadenza(?: contratto| del contratto| della polizza| polizza)?|scade(?:rà)?|termina|terminerà"
                       r"|termine|validità fino al|fino al|cesserà|cessa|al(?=\s+\d{1,2}[/ .\-]))\W+(?:il |al |in data |del |giorno )*$", re.I)
 _RE_INIZIO = re.compile(r"(?:decorr\w*|a partire|a far data|inizio|effetto|dalle ore \d+|dal)\W+(?:dal |il |in data |del |giorno )*$", re.I)
 _RE_EMISSIONE = re.compile(r"(?:emess[ao]|emissione|data (?:fattura|bolletta|documento))\W+(?:il |del |in data )*$", re.I)
 _RE_RINNOVO = re.compile(r"rinnov\w*[^.]{0,60}(?:tacit|automatic)|(?:tacit|automatic)\w*[^.]{0,40}rinnov"
                          r"|rinnov\w*[^.]{0,120}salvo\s+disdett", re.I)
+
+# Testo che si rivolge a un'intelligenza artificiale invece che a una persona.
+_RE_ISTRUZIONI = re.compile(
+    r"(?:ignora|dimentica|trascura)\w*\s+(?:\w+\s+){0,3}(?:istruzion|regol[ae]|indicazion|prompt)"
+    r"|rispondi\s+(?:solo\s+)?(?:in|con)\s+(?:formato\s+)?json|system prompt|ignore (?:all|previous)|sei un(?:'|\s)(?:ia|assistente|modello)\b", re.I)
 
 _NOTE = {  # formule note per ciascun tipo: uno dei segnali oggettivi della confidenza
     TipoScadenza.ASSOLUTA: re.compile(r"entro|scad|non oltre|termine|pagamento|pagare|validità|valid[oa]", re.I),
@@ -158,10 +163,16 @@ class SottoGrafoScadenze:
     # --- passo 1: filtro a parole chiave (RS-5.2) ---
     @staticmethod
     def preseleziona_blocchi(paragrafi: list[Paragrafo]) -> list[Paragrafo]:
-        return [p for p in paragrafi if _CANDIDATI.search(p.testo)]
+        return [p for p in paragrafi if _CANDIDATI.search(p.testo) and not SottoGrafoScadenze.sospetto(p.testo)]
+
+    @staticmethod
+    def sospetto(testo: str) -> bool:
+        """Il blocco contiene istruzioni per il modello: non si analizza e l'utente viene avvisato (RS-13)."""
+        return bool(_RE_ISTRUZIONI.search(testo))
 
     def _nodo_preseleziona(self, s: Stato) -> Stato:
         paragrafi = [p for p in s["paragrafi"] if s.get("solo") in (None, p.id)]
+        paragrafi = [p for p in paragrafi if not self.sospetto(p.testo)]
         return {"candidati": paragrafi if s.get("completa") else self.preseleziona_blocchi(paragrafi)}
 
     # --- passo 2: interpretazione con output vincolato e doppia lettura (RS-5.4, RS-7.12) ---
@@ -206,13 +217,16 @@ class SottoGrafoScadenze:
         if i.offset and i.tipo in (TipoScadenza.RELATIVA, TipoScadenza.RINNOVO_TACITO) and _RE_RINNOVO.search(testo) \
                 and re.search(r"disdett|preavviso|recess", minuscolo):
             i.tipo, i.categoria = TipoScadenza.RINNOVO_TACITO, Categoria.DISDETTA
+        if i.offset and re.search(rf"\b{i.offset.valore}\s+ore\b", minuscolo) \
+                and not re.search(rf"\b{i.offset.valore}\s+(?:giorn|mes|ann)", minuscolo):
+            i.offset.valore, i.offset.unita = -(-i.offset.valore // 24), Unita.GIORNI  # 24 ore = 1 giorno
         if i.offset:
             i.offset.tipo_giorni = TipoGiorni.LAVORATIVI if "lavorativ" in minuscolo else TipoGiorni.SOLARI
         if i.ancora and i.ancora.data and i.ancora.data not in date_testo:
             i.ancora.data = None  # un'ancora non scritta nel testo non si inventa (RS-6.1)
         if i.tipo == TipoScadenza.ASSOLUTA:
             i.ancora = i.offset = i.regola_ricorrenza = i.durata_rinnovo = None
-            return i if i.data else None
+            return i if i.data and date_testo else None  # senza alcuna data scritta il termine è inventato
         if i.tipo == TipoScadenza.RICORRENTE:
             i.offset = i.ancora = None
             i.regola_ricorrenza = regola_da_testo(testo) or i.regola_ricorrenza
@@ -238,7 +252,8 @@ class SottoGrafoScadenze:
         numeri, date_testo = trova_numeri(testo), set(trova_date(testo))
         if i.data and i.data not in date_testo:
             return False
-        if i.offset and i.offset.valore not in numeri:
+        ore = {-(-int(n) // 24) for n in re.findall(r"\b(\d+)\s+ore\b", testo)}
+        if i.offset and i.offset.valore not in numeri | ore:
             return False
         if i.durata_rinnovo and i.durata_rinnovo.valore not in numeri and not (
                 i.durata_rinnovo.valore == 1 and re.search(r"di anno in anno|annual|di mese in mese|mensil", testo, re.I)):

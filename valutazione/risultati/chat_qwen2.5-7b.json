@@ -1,5 +1,5 @@
 {
-  "eseguito": "2026-12-21T12:56:27",
+  "eseguito": "2026-12-21T13:23:03",
   "modello": "qwen2.5:7b",
   "metriche": {
     "recall@5": {
@@ -44,8 +44,8 @@
       ]
     },
     "secondi": {
-      "mediana": 1.88,
-      "p95": 2.81,
+      "mediana": 1.51,
+      "p95": 2.45,
       "entro_5_s": {
         "conteggio": "87/87",
         "valore": 1.0,
@@ -76,7 +76,7 @@
         "Contratto affitto via Manzoni",
         "Contratto affitto via Manzoni"
       ],
-      "secondi": 2.25,
+      "secondi": 2.17,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -99,7 +99,7 @@
         "Contratto affitto via Manzoni",
         "Contratto affitto via Manzoni"
       ],
-      "secondi": 1.83,
+      "secondi": 1.8,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -122,7 +122,7 @@
         "Contratto affitto via Manzoni",
         "Contratto affitto via Manzoni"
       ],
-      "secondi": 1.66,
+      "secondi": 1.64,
       "esito_automatico": false,
       "voto_manuale_0_1_2": null
     },
@@ -145,7 +145,7 @@
         "Contratto affitto via Manzoni",
         "Contratto affitto via Manzoni"
       ],
-      "secondi": 3.46,
+      "secondi": 3.14,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -168,7 +168,7 @@
         "Locazione studenti Bologna",
         "Locazione studenti Bologna"
       ],
-      "secondi": 1.54,
+      "secondi": 1.45,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -191,7 +191,7 @@
         "Locazione studenti Bologna",
         "Locazione studenti Bologna"
       ],
-      "secondi": 1.52,
+      "secondi": 1.51,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -235,7 +235,7 @@
         "Contratto fibra",
         "Locazione negozio"
       ],
-      "secondi": 1.45,
+      "secondi": 1.46,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -258,7 +258,7 @@
         "Box auto via Tevere",
         "Bolletta luce 1"
       ],
-      "secondi": 1.13,
+      "secondi": 1.14,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -281,7 +281,7 @@
         "Box auto via Tevere",
         "Locazione studenti Bologna"
       ],
-      "secondi": 1.58,
+      "secondi": 1.55,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -304,7 +304,7 @@
         "Contratto palestra",
         "Orari biblioteca"
       ],
-      "secondi": 1.3,
+      "secondi": 1.27,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -350,7 +350,7 @@
         "Bolletta telefono",
         "Raccomandata condominio"
       ],
-      "secondi": 2.18,
+      "secondi": 1.78,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -373,7 +373,7 @@
         "Locazione negozio",
         "Contratto fibra"
       ],
-      "secondi": 2.3,
+      "secondi": 2.24,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -396,7 +396,7 @@
         "Locazione studenti Bologna",
         "Contratto affitto via Manzoni"
       ],
-      "secondi": 2.15,
+      "secondi": 2.13,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -419,7 +419,7 @@
         "Locazione negozio",
         "Locazione negozio"
       ],
-      "secondi": 1.84,
+      "secondi": 1.09,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -442,7 +442,7 @@
         "Polizza viaggio",
         "Polizza casa"
       ],
-      "secondi": 2.24,
+      "secondi": 1.97,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -488,7 +488,7 @@
         "Polizza casa",
         "Polizza casa"
       ],
-      "secondi": 1.67,
+      "secondi": 1.63,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -511,7 +511,7 @@
         "Polizza casa",
         "Polizza casa"
       ],
-      "secondi": 2.04,
+      "secondi": 1.98,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -535,7 +535,7 @@
         "Avviso TARI",
         "Multa"
       ],
-      "secondi": 2.4,
+      "secondi": 2.14,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -558,7 +558,7 @@
         "Box auto via Tevere",
         "Polizza auto"
       ],
-      "secondi": 2.52,
+      "secondi": 0.87,
       "esito_automatico": false,
       "voto_manuale_0_1_2": null
     },
@@ -581,7 +581,7 @@
         "Polizza auto",
         "Bolletta acqua"
       ],
-      "secondi": 2.75,
+      "secondi": 1.14,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -604,7 +604,7 @@
         "Polizza casa",
         "Polizza casa"
       ],
-      "secondi": 2.83,
+      "secondi": 1.7,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -627,7 +627,7 @@
         "Polizza infortuni",
         "Polizza viaggio"
       ],
-      "secondi": 1.76,
+      "secondi": 1.18,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -650,7 +650,7 @@
         "Polizza cane",
         "Polizza casa"
       ],
-      "secondi": 2.05,
+      "secondi": 2.03,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -673,7 +673,7 @@
         "Polizza infortuni",
         "Polizza casa"
       ],
-      "secondi": 1.61,
+      "secondi": 1.58,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -696,7 +696,7 @@
         "Polizza viaggio",
         "Iscrizione corso inglese"
       ],
-      "secondi": 2.27,
+      "secondi": 0.98,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -719,7 +719,7 @@
         "Bolletta luce 2",
         "Bolletta luce 2"
       ],
-      "secondi": 2.2,
+      "secondi": 2.35,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -744,7 +744,7 @@
         "Verbale consegna chiavi",
         "Bolletta luce 1"
       ],
-      "secondi": 2.28,
+      "secondi": 2.26,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -768,7 +768,7 @@
         "Bolletta luce 1",
         "Bolletta luce 2"
       ],
-      "secondi": 2.46,
+      "secondi": 2.45,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -791,7 +791,7 @@
         "Bolletta gas 3",
         "Bolletta luce 1"
       ],
-      "secondi": 2.49,
+      "secondi": 1.15,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -815,7 +815,7 @@
         "Bolletta gas 4",
         "Bolletta gas 1"
       ],
-      "secondi": 2.13,
+      "secondi": 2.11,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -863,7 +863,7 @@
         "Bolletta acqua",
         "Polizza auto"
       ],
-      "secondi": 2.61,
+      "secondi": 1.25,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -886,7 +886,7 @@
         "Bolletta telefono",
         "Contratto fibra"
       ],
-      "secondi": 1.56,
+      "secondi": 0.96,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -909,7 +909,7 @@
         "Bollo auto",
         "Multa"
       ],
-      "secondi": 2.65,
+      "secondi": 1.04,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -932,7 +932,7 @@
         "Iscrizione corso inglese",
         "Bollo auto"
       ],
-      "secondi": 1.63,
+      "secondi": 1.1,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -955,7 +955,7 @@
         "Polizza casa",
         "Multa"
       ],
-      "secondi": 1.16,
+      "secondi": 2.5,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -978,7 +978,7 @@
         "Multa",
         "Avviso TARI"
       ],
-      "secondi": 2.26,
+      "secondi": 1.12,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1001,7 +1001,7 @@
         "Multa",
         "Bollo auto"
       ],
-      "secondi": 1.66,
+      "secondi": 1.58,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1024,7 +1024,7 @@
         "Bolletta acqua",
         "Avviso TARI"
       ],
-      "secondi": 2.76,
+      "secondi": 1.07,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1047,7 +1047,7 @@
         "Raccomandata condominio",
         "Raccomandata condominio"
       ],
-      "secondi": 1.89,
+      "secondi": 1.79,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1070,7 +1070,7 @@
         "Convocazione assemblea",
         "Raccomandata condominio"
       ],
-      "secondi": 1.45,
+      "secondi": 1.42,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1094,7 +1094,7 @@
         "Locazione negozio",
         "Bolletta gas 1"
       ],
-      "secondi": 2.81,
+      "secondi": 1.53,
       "esito_automatico": false,
       "voto_manuale_0_1_2": null
     },
@@ -1117,7 +1117,7 @@
         "Orari biblioteca",
         "Lettera assunzione"
       ],
-      "secondi": 1.88,
+      "secondi": 1.92,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1141,7 +1141,7 @@
         "Lettera assunzione",
         "Finanziamento auto"
       ],
-      "secondi": 2.41,
+      "secondi": 1.68,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1164,7 +1164,7 @@
         "Lettera assunzione",
         "Lettera assunzione"
       ],
-      "secondi": 1.67,
+      "secondi": 1.64,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1187,7 +1187,7 @@
         "Locazione negozio",
         "Locazione negozio"
       ],
-      "secondi": 1.04,
+      "secondi": 1.19,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1233,7 +1233,7 @@
         "Finanziamento auto",
         "Iscrizione corso inglese"
       ],
-      "secondi": 2.02,
+      "secondi": 1.51,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1256,7 +1256,7 @@
         "Finanziamento auto",
         "Bollo auto"
       ],
-      "secondi": 1.35,
+      "secondi": 1.34,
       "esito_automatico": false,
       "voto_manuale_0_1_2": null
     },
@@ -1279,7 +1279,7 @@
         "Informativa privacy",
         "Lettera assunzione"
       ],
-      "secondi": 2.08,
+      "secondi": 1.01,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1325,7 +1325,7 @@
         "Finanziamento auto",
         "Polizza auto"
       ],
-      "secondi": 2.0,
+      "secondi": 1.59,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1348,7 +1348,7 @@
         "Finanziamento auto",
         "Polizza auto"
       ],
-      "secondi": 1.46,
+      "secondi": 1.45,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1372,7 +1372,7 @@
         "Avviso TARI",
         "Borsa di studio"
       ],
-      "secondi": 2.21,
+      "secondi": 1.69,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1418,7 +1418,7 @@
         "Locazione studenti Bologna",
         "Locazione negozio"
       ],
-      "secondi": 0.9,
+      "secondi": 1.22,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1441,7 +1441,7 @@
         "Lettera assunzione",
         "Raccomandata condominio"
       ],
-      "secondi": 1.68,
+      "secondi": 1.01,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1464,7 +1464,7 @@
         "Iscrizione corso inglese",
         "Iscrizione corso inglese"
       ],
-      "secondi": 1.98,
+      "secondi": 1.99,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1485,7 +1485,7 @@
         "Ricevuta dentista",
         "Raccomandata condominio"
       ],
-      "secondi": 1.21,
+      "secondi": 0.85,
       "esito_automatico": false,
       "voto_manuale_0_1_2": null
     },
@@ -1508,7 +1508,7 @@
         "Bolletta gas 2",
         "Bolletta gas 4"
       ],
-      "secondi": 1.39,
+      "secondi": 1.4,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1531,7 +1531,7 @@
         "Bolletta telefono",
         "Locazione negozio"
       ],
-      "secondi": 1.95,
+      "secondi": 1.32,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1554,7 +1554,7 @@
         "Bolletta luce 3",
         "Bolletta luce 1"
       ],
-      "secondi": 2.29,
+      "secondi": 1.21,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1581,7 +1581,7 @@
         "Bolletta luce 2",
         "Bolletta luce 3"
       ],
-      "secondi": 4.5,
+      "secondi": 3.39,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1605,7 +1605,7 @@
         "Bollo auto",
         "Polizza auto"
       ],
-      "secondi": 2.08,
+      "secondi": 2.09,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1629,7 +1629,7 @@
         "Contratto affitto via Manzoni",
         "Contratto affitto via Manzoni"
       ],
-      "secondi": 2.12,
+      "secondi": 2.1,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1705,7 +1705,7 @@
         "Bolletta luce 3",
         "Bolletta luce 1"
       ],
-      "secondi": 2.59,
+      "secondi": 1.43,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1762,7 +1762,7 @@
         "Raccomandata condominio",
         "Contratto fibra"
       ],
-      "secondi": 1.7,
+      "secondi": 1.71,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1781,7 +1781,7 @@
         "Lettera assunzione",
         "Polizza auto"
       ],
-      "secondi": 2.05,
+      "secondi": 0.74,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1800,7 +1800,7 @@
         "Bolletta acqua",
         "Bolletta gas 1"
       ],
-      "secondi": 2.11,
+      "secondi": 0.75,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1819,7 +1819,7 @@
         "Polizza casa",
         "Polizza casa"
       ],
-      "secondi": 1.97,
+      "secondi": 1.26,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1838,7 +1838,7 @@
         "Polizza cane",
         "Contratto affitto via Manzoni"
       ],
-      "secondi": 1.38,
+      "secondi": 1.37,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1878,7 +1878,7 @@
         "Box auto via Tevere",
         "Locazione negozio"
       ],
-      "secondi": 2.16,
+      "secondi": 2.17,
       "esito_automatico": false,
       "voto_manuale_0_1_2": null
     },
@@ -1897,7 +1897,7 @@
         "Raccomandata condominio",
         "Locazione negozio"
       ],
-      "secondi": 0.95,
+      "secondi": 0.96,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -1992,7 +1992,7 @@
         "Multa",
         "Finanziamento auto"
       ],
-      "secondi": 1.87,
+      "secondi": 1.55,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     },
@@ -2011,7 +2011,7 @@
         "Contratto palestra",
         "Informativa privacy"
       ],
-      "secondi": 1.11,
+      "secondi": 1.12,
       "esito_automatico": true,
       "voto_manuale_0_1_2": null
     }

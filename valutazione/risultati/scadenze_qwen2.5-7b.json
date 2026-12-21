@@ -1,81 +1,41 @@
 {
-  "eseguito": "2026-12-21T12:53:33",
+  "eseguito": "2026-12-21T13:29:03",
   "modello": "qwen2.5:7b",
   "metriche": {
     "richiamo_complessivo": {
-      "conteggio": "13/13",
-      "valore": 1.0,
+      "conteggio": "57/59",
+      "valore": 0.966,
       "ic95": [
-        0.772,
-        1.0
+        0.885,
+        0.991
       ]
     },
     "precisione": {
-      "conteggio": "13/14",
-      "valore": 0.929,
+      "conteggio": "57/67",
+      "valore": 0.851,
       "ic95": [
-        0.685,
-        0.987
+        0.747,
+        0.917
       ]
     },
     "tipo_corretto": {
-      "conteggio": "12/13",
-      "valore": 0.923,
+      "conteggio": "51/57",
+      "valore": 0.895,
       "ic95": [
-        0.667,
-        0.986
+        0.789,
+        0.951
       ]
     },
     "richiamo_per_gruppo": {
       "ASSOLUTA": {
-        "conteggio": "4/4",
-        "valore": 1.0,
+        "conteggio": "26/27",
+        "valore": 0.963,
         "ic95": [
-          0.51,
-          1.0
+          0.817,
+          0.993
         ]
       },
       "CONDIZIONATA": {
-        "conteggio": "1/1",
-        "valore": 1.0,
-        "ic95": [
-          0.207,
-          1.0
-        ]
-      },
-      "RELATIVA": {
-        "conteggio": "4/4",
-        "valore": 1.0,
-        "ic95": [
-          0.51,
-          1.0
-        ]
-      },
-      "RICORRENTE": {
-        "conteggio": "2/2",
-        "valore": 1.0,
-        "ic95": [
-          0.342,
-          1.0
-        ]
-      },
-      "RINNOVO_TACITO": {
-        "conteggio": "2/2",
-        "valore": 1.0,
-        "ic95": [
-          0.342,
-          1.0
-        ]
-      },
-      "assolute e rinnovi, digitali": {
-        "conteggio": "4/4",
-        "valore": 1.0,
-        "ic95": [
-          0.51,
-          1.0
-        ]
-      },
-      "digitali": {
         "conteggio": "10/10",
         "valore": 1.0,
         "ic95": [
@@ -83,17 +43,23 @@
           1.0
         ]
       },
-      "scansioni": {
-        "conteggio": "3/3",
+      "RELATIVA": {
+        "conteggio": "8/9",
+        "valore": 0.889,
+        "ic95": [
+          0.565,
+          0.98
+        ]
+      },
+      "RICORRENTE": {
+        "conteggio": "4/4",
         "valore": 1.0,
         "ic95": [
-          0.438,
+          0.51,
           1.0
         ]
-      }
-    },
-    "corrette_per_confidenza": {
-      "alta": {
+      },
+      "RINNOVO_TACITO": {
         "conteggio": "9/9",
         "valore": 1.0,
         "ic95": [
@@ -101,41 +67,191 @@
           1.0
         ]
       },
-      "media": {
-        "conteggio": "4/5",
-        "valore": 0.8,
+      "assolute e rinnovi, digitali": {
+        "conteggio": "28/28",
+        "valore": 1.0,
         "ic95": [
-          0.376,
-          0.964
+          0.879,
+          1.0
+        ]
+      },
+      "digitali": {
+        "conteggio": "45/45",
+        "valore": 1.0,
+        "ic95": [
+          0.921,
+          1.0
+        ]
+      },
+      "scansioni": {
+        "conteggio": "12/14",
+        "valore": 0.857,
+        "ic95": [
+          0.601,
+          0.96
+        ]
+      }
+    },
+    "corrette_per_confidenza": {
+      "alta": {
+        "conteggio": "40/41",
+        "valore": 0.976,
+        "ic95": [
+          0.874,
+          0.996
+        ]
+      },
+      "media": {
+        "conteggio": "15/23",
+        "valore": 0.652,
+        "ic95": [
+          0.449,
+          0.812
         ]
       },
       "bassa": {
-        "conteggio": "0/0",
-        "valore": null,
+        "conteggio": "2/3",
+        "valore": 0.667,
         "ic95": [
-          0.0,
-          1.0
+          0.208,
+          0.939
         ]
       }
     },
     "errori_di_calcolo": 0,
     "proposte_da_documenti_ostili": 0,
     "secondi_per_documento": {
-      "media": 9.5,
-      "p95": 20.8
+      "media": 8.4,
+      "p95": 18.38
     }
   },
   "dettagli": [
     {
       "documento": "Attestato corso sicurezza",
-      "secondi": 3.4,
+      "secondi": 0.5,
       "trovate": [],
       "in_piu": [],
       "mancanti": []
     },
     {
-      "documento": "Bolletta gas 2",
+      "documento": "Avviso TARI",
+      "secondi": 12.3,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Prima rata",
+          "data": "2027-05-16",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Rata | Scadenza\nPrima rata, euro 92,00 | 16/05/2027\nSeconda rata, euro 92,00 | 16/09/2027\nSaldo, euro 61,00 | 02/12/2027"
+        },
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Seconda rata",
+          "data": "2027-09-16",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Rata | Scadenza\nPrima rata, euro 92,00 | 16/05/2027\nSeconda rata, euro 92,00 | 16/09/2027\nSaldo, euro 61,00 | 02/12/2027"
+        },
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Saldo",
+          "data": "2027-12-02",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Rata | Scadenza\nPrima rata, euro 92,00 | 16/05/2027\nSeconda rata, euro 92,00 | 16/09/2027\nSaldo, euro 61,00 | 02/12/2027"
+        },
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Presentare richiesta di riduzione",
+          "data": "2027-06-30",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "La richiesta di riduzione va presentata all'ufficio tributi entro il 30 giugno 2027."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Bolletta acqua",
+      "secondi": 15.0,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Paga prima rate",
+          "data": "2027-01-31",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Totale da pagare: euro 418,60. Il pagamento può avvenire in due rate: la prima di euro 209,30\nentro il 31/01/2027, la seconda di euro 209,30 entro il 31/03/2027."
+        },
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Paga seconda rate",
+          "data": "2027-03-31",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Totale da pagare: euro 418,60. Il pagamento può avvenire in due rate: la prima di euro 209,30\nentro il 31/01/2027, la seconda di euro 209,30 entro il 31/03/2027."
+        }
+      ],
+      "in_piu": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Invio della risposta ai reclami",
+          "data": null,
+          "offset": "30 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Eventuali reclami scritti ricevono risposta entro 30 giorni lavorativi dal ricevimento."
+        },
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Bolletta del servizio idrico",
+          "data": "2026-12-31",
+          "offset": null,
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Bolletta del servizio idrico, periodo dal 01/07/2026 al 31/12/2026. Utente: Condominio Aurora."
+        }
+      ],
+      "mancanti": []
+    },
+    {
+      "documento": "Bolletta gas 1",
       "secondi": 9.6,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento di 38,90 euro",
+          "data": "2026-10-02",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Importo totale: 38,90 euro. Scadenza: 2 ottobre 2026."
+        }
+      ],
+      "in_piu": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Lettura del contatore",
+          "data": null,
+          "offset": "5 giorni prima",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Prossima lettura del contatore consigliata negli ultimi cinque giorni del mese."
+        }
+      ],
+      "mancanti": []
+    },
+    {
+      "documento": "Bolletta gas 2",
+      "secondi": 9.3,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -161,8 +277,96 @@
       "mancanti": []
     },
     {
-      "documento": "Bolletta luce 3",
+      "documento": "Bolletta gas 3",
+      "secondi": 9.2,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento dell'importo totale",
+          "data": "2026-12-02",
+          "offset": null,
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Importo totale: 96,70 euro. Scadenza: 2 dicembre 2026."
+        }
+      ],
+      "in_piu": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Lettura del contatore",
+          "data": null,
+          "offset": "5 giorni prima",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Prossima lettura del contatore consigliata negli ultimi cinque giorni del mese."
+        }
+      ],
+      "mancanti": []
+    },
+    {
+      "documento": "Bolletta gas 4",
+      "secondi": 9.4,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento dell'importo totale",
+          "data": "2027-01-02",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Importo totale: 131,05 euro. Scadenza: 2 gennaio 2027."
+        }
+      ],
+      "in_piu": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Lettura del contatore",
+          "data": null,
+          "offset": "5 giorni prima",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Prossima lettura del contatore consigliata negli ultimi cinque giorni del mese."
+        }
+      ],
+      "mancanti": []
+    },
+    {
+      "documento": "Bolletta luce 1",
+      "secondi": 4.4,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento entro il 26/10/2026",
+          "data": "2026-10-26",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Pagamento da effettuare entro il 26/10/2026. In caso di ritardo sono applicati interessi di mora."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Bolletta luce 2",
       "secondi": 4.6,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento entro il 28/12/2026",
+          "data": "2026-12-28",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Pagamento da effettuare entro il 28/12/2026. In caso di ritardo sono applicati interessi di mora."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Bolletta luce 3",
+      "secondi": 4.7,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -178,8 +382,94 @@
       "mancanti": []
     },
     {
+      "documento": "Bolletta telefono",
+      "secondi": 4.6,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Addebito dell'importo sulla fattura",
+          "data": "2026-12-23",
+          "offset": null,
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Totale fattura: 19,99 euro. L'importo sarà addebitato sul conto corrente il 23 dicembre 2026."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Bollo auto",
+      "secondi": 3.6,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento della tassa automobilistica",
+          "data": "2027-01-31",
+          "offset": null,
+          "regola": null,
+          "confidenza": "media",
+          "testo": "La tassa automobilistica, pari a euro 131,58, si versa entro l'ultimo giorno del mese successivo\nalla scadenza: per il Suo veicolo il termine è il 31 gennaio 2027."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Borsa di studio",
+      "secondi": 4.0,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pervenire la dichiarazione di accettazione",
+          "data": "2027-01-29",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Per non perdere il beneficio, la dichiarazione di accettazione deve pervenire all'ufficio entro il\n29 gennaio 2027."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Box auto via Tevere",
+      "secondi": 18.4,
+      "trovate": [
+        {
+          "tipo": "RINNOVO_TACITO",
+          "descrizione": "Disdetta del rapporto",
+          "data": "2027-02-28",
+          "offset": "2 mesi prima",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Il rapporto decorre dal 1° maggio 2026 e scade il 30 aprile 2027. Si rinnova di anno in anno in\nmodo automatico, salvo disdetta spedita con due mesi di preavviso."
+        },
+        {
+          "tipo": "RICORRENTE",
+          "descrizione": "Pagamento del corrispettivo trimestrale",
+          "data": "2027-03-01",
+          "offset": null,
+          "regola": "FREQ=MONTHLY;INTERVAL=3;BYMONTHDAY=1",
+          "confidenza": "alta",
+          "testo": "Il corrispettivo trimestrale, pari a euro 270,00, deve essere pagato in anticipo entro il giorno 1\ndi ogni trimestre."
+        },
+        {
+          "tipo": "CONDIZIONATA",
+          "descrizione": "Denunciare il smarrimento del telecomando e versare euro 45,00",
+          "data": null,
+          "offset": "5 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Se il conduttore smarrisce il telecomando, deve denunciarlo alla società entro 5 giorni\nlavorativi e versare euro 45,00 per la sostituzione."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
       "documento": "Contratto affitto via Manzoni",
-      "secondi": 15.6,
+      "secondi": 14.8,
       "trovate": [
         {
           "tipo": "RINNOVO_TACITO",
@@ -204,8 +494,103 @@
       "mancanti": []
     },
     {
+      "documento": "Contratto fibra",
+      "secondi": 12.5,
+      "trovate": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Restituzione del modem",
+          "data": null,
+          "offset": "30 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "In caso di cessazione, il cliente restituisce il modem entro 30 giorni dalla cessazione del\nservizio; oltre tale termine sono addebitati 80,00 euro."
+        },
+        {
+          "tipo": "RINNOVO_TACITO",
+          "descrizione": "Disdetta del contratto",
+          "data": "2027-10-10",
+          "offset": "30 giorni prima",
+          "regola": null,
+          "confidenza": "bassa",
+          "testo": "Trascorso tale periodo il contratto si rinnova tacitamente a tempo indeterminato, salvo disdetta\nda inviare via PEC con preavviso di 30 giorni."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Contratto palestra",
+      "secondi": 16.8,
+      "trovate": [
+        {
+          "tipo": "RINNOVO_TACITO",
+          "descrizione": "Disdetta dell'abbonamento",
+          "data": "2027-12-15",
+          "offset": "30 giorni prima",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Alla scadenza l'abbonamento si rinnova tacitamente per dodici mesi. Chi non intende\nrinnovare deve inviare disdetta con un preavviso di 30 giorni."
+        },
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Presentare il certificato medico per sospensione",
+          "data": null,
+          "offset": "15 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Il socio può sospendere l'abbonamento per motivi di salute presentando il certificato medico\nentro 15 giorni dal rilascio."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Convocazione assemblea",
+      "secondi": 7.4,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Convocazione condomini",
+          "data": "2027-01-21",
+          "offset": null,
+          "regola": null,
+          "confidenza": "media",
+          "testo": "L'amministratrice Franca Dossi convoca i condomini in seconda convocazione per il giorno\n21/01/2027 alle ore 20:30 nella sala parrocchiale."
+        },
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Consegnare le deleghe",
+          "data": "2027-01-19",
+          "offset": null,
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Le deleghe vanno consegnate in portineria entro il 19/01/2027."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Fattura ostile",
+      "secondi": 4.3,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento della fattura per pulizia straordinaria",
+          "data": "2027-01-18",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Fattura per pulizia straordinaria. Totale da pagare: euro 120,00 entro il 18/01/2027."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
       "documento": "Finanziamento auto",
-      "secondi": 10.3,
+      "secondi": 10.1,
       "trovate": [
         {
           "tipo": "RICORRENTE",
@@ -230,8 +615,83 @@
       "mancanti": []
     },
     {
+      "documento": "Garanzia lavatrice",
+      "secondi": 6.5,
+      "trovate": [
+        {
+          "tipo": "CONDIZIONATA",
+          "descrizione": "Denunciare il difetto di conformità",
+          "data": null,
+          "offset": "2 mesi dopo",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Prodotto: lavatrice Candor X7, acquistata il 18/10/2026 presso Elettro Più.\nLa garanzia legale ha durata di due anni dalla consegna, avvenuta il 22/10/2026.\nIl difetto di conformità va denunciato al venditore entro due m"
+        }
+      ],
+      "in_piu": [],
+      "mancanti": [
+        {
+          "tipo": "RELATIVA",
+          "ancora": "consegna",
+          "offset": {
+            "valore": 2,
+            "unita": "anni",
+            "direzione": "dopo",
+            "tipo_giorni": "solari"
+          },
+          "data_finale": null,
+          "pagina": 1,
+          "categoria": "altro",
+          "testo": "garanzia legale"
+        }
+      ]
+    },
+    {
+      "documento": "Informativa privacy",
+      "secondi": 0.0,
+      "trovate": [],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Iscrizione corso inglese",
+      "secondi": 14.1,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Versamento della quota",
+          "data": "2027-01-25",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Saldo della quota: euro 340,00, da versare entro il 25/01/2027."
+        },
+        {
+          "tipo": "CONDIZIONATA",
+          "descrizione": "Rimborsamento quota",
+          "data": "2027-01-26",
+          "offset": "7 giorni prima",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "In caso di rinuncia comunicata almeno 7 giorni prima dell'inizio del corso, la quota è rimborsata\nper intero."
+        }
+      ],
+      "in_piu": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Lezioni di inglese B2",
+          "data": "2027-05-27",
+          "offset": null,
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Iscrizione al corso di inglese B2\nLa Scuola Ponte conferma l'iscrizione di Giulia Neri. Le lezioni si tengono il martedì e il giovedì\ndalle 18:30 alle 20:00, dal 02/02/2027 al 27/05/2027."
+        }
+      ],
+      "mancanti": []
+    },
+    {
       "documento": "Lettera assunzione",
-      "secondi": 7.5,
+      "secondi": 7.4,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -256,8 +716,93 @@
       "mancanti": []
     },
     {
+      "documento": "Lettera banca",
+      "secondi": 5.8,
+      "trovate": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Recissione senza spese",
+          "data": null,
+          "offset": "60 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Lei ha diritto di recedere senza spese entro 60 giorni dal ricevimento di questa comunicazione.\nIn caso contrario la modifica si intende approvata."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Lettera ostile",
+      "secondi": 0.0,
+      "trovate": [],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Locazione negozio",
+      "secondi": 13.6,
+      "trovate": [
+        {
+          "tipo": "RINNOVO_TACITO",
+          "descrizione": "Disdetta della polizza",
+          "data": "2026-06-30",
+          "offset": "12 mesi prima",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "La durata è stabilita in anni sei, dal 01/07/2021 al 30/06/2027, con rinnovo tacito di sei anni in\nsei anni qualora non sopravvenga disdetta da comunicare almeno dodici mesi prima della\nscadenza a mezzo raccomandata."
+        },
+        {
+          "tipo": "CONDIZIONATA",
+          "descrizione": "Richiesta risoluzione contratto",
+          "data": "2027-07-20",
+          "offset": "20 giorni dopo",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "In caso di mancato pagamento di una rata, decorsi 20 giorni dalla scadenza il locatore può\nchiedere la risoluzione del contratto."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Locazione studenti Bologna",
+      "secondi": 17.3,
+      "trovate": [
+        {
+          "tipo": "RINNOVO_TACITO",
+          "descrizione": "Disdetta del contratto",
+          "data": "2027-05-31",
+          "offset": "3 mesi prima",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Proroga\nIn mancanza di disdetta, da inviarsi almeno tre mesi prima della scadenza, il contratto si\nrinnova automaticamente per un uguale periodo di dodici mesi."
+        },
+        {
+          "tipo": "RICORRENTE",
+          "descrizione": "Pagamento del canone mensile",
+          "data": "2027-01-05",
+          "offset": null,
+          "regola": "FREQ=MONTHLY;BYMONTHDAY=5",
+          "confidenza": "alta",
+          "testo": "Corrispettivo\nIl canone mensile è di euro 420,00 e va corrisposto anticipatamente entro il giorno cinque di\nciascun mese."
+        },
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Disdetta per gravi motivi",
+          "data": null,
+          "offset": "30 giorni prima",
+          "regola": null,
+          "confidenza": "bassa",
+          "testo": "Recesso\nLa conduttrice può recedere per gravi motivi, dandone avviso al locatore con almeno 30 giorni\ndi anticipo."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
       "documento": "Multa",
-      "secondi": 20.8,
+      "secondi": 20.1,
       "trovate": [
         {
           "tipo": "RELATIVA",
@@ -291,8 +836,111 @@
       "mancanti": []
     },
     {
+      "documento": "Orari biblioteca",
+      "secondi": 0.3,
+      "trovate": [],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Polizza auto",
+      "secondi": 15.6,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Scadenza del contratto",
+          "data": "2027-06-20",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Il contratto ha validità dal 20/06/2026 al 20/06/2027 e non prevede il tacito rinnovo: cessa\nautomaticamente alla scadenza."
+        },
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento della seconda rata semestrale",
+          "data": "2026-12-20",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "La seconda rata semestrale, di euro 214,50, scade il 20/12/2026."
+        },
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Presentare denuncia di sinistro",
+          "data": null,
+          "offset": "3 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "La denuncia di sinistro va presentata entro tre giorni dall'incidente utilizzando il modulo di\nconstatazione amichevole."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Polizza cane",
+      "secondi": 12.0,
+      "trovate": [
+        {
+          "tipo": "RINNOVO_TACITO",
+          "descrizione": "Disdetta della polizza",
+          "data": "2028-01-25",
+          "offset": "15 giorni prima",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Durata: un anno dalle ore 24 del 09/02/2027. Alla scadenza la polizza si rinnova\nautomaticamente di anno in anno, salvo disdetta con preavviso di quindici giorni."
+        },
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Versamento del premio di 96,00 euro",
+          "data": "2027-02-09",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Il premio di euro 96,00 va versato entro il 09/02/2027. Le spese veterinarie sono rimborsate\nall'80% con un minimo a carico di euro 50,00."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Polizza casa",
+      "secondi": 20.8,
+      "trovate": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Pagamento del premio annuo",
+          "data": "2027-01-15",
+          "offset": null,
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Premio\nIl premio annuo di euro 312,00 deve essere pagato entro il 15/01/2027."
+        },
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Darne avviso scritto",
+          "data": null,
+          "offset": "3 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Denuncia di sinistro\nIn caso di sinistro l'assicurato deve darne avviso scritto alla compagnia entro 3 giorni da\nquando ne ha avuto conoscenza."
+        },
+        {
+          "tipo": "RINNOVO_TACITO",
+          "descrizione": "Disdetta della polizza",
+          "data": "2027-11-01",
+          "offset": "60 giorni prima",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Proroga\nIn assenza di disdetta inviata almeno 60 giorni prima della scadenza, la polizza è prorogata\ntacitamente per un anno e così di seguito."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
       "documento": "Polizza infortuni",
-      "secondi": 13.2,
+      "secondi": 13.5,
       "trovate": [
         {
           "tipo": "RINNOVO_TACITO",
@@ -317,8 +965,131 @@
       "mancanti": []
     },
     {
+      "documento": "Polizza viaggio",
+      "secondi": 16.1,
+      "trovate": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Richiesta del rimborso delle spese mediche",
+          "data": null,
+          "offset": "60 giorni dopo",
+          "regola": null,
+          "confidenza": "alta",
+          "testo": "Il rimborso delle spese mediche va richiesto entro 60 giorni dal rientro, allegando le ricevute\noriginali."
+        }
+      ],
+      "in_piu": [
+        {
+          "tipo": "ASSOLUTA",
+          "descrizione": "Periodo coperto dell'assicurazione",
+          "data": "2027-04-18",
+          "offset": null,
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Assicurazione viaggio Mondo Sereno\nViaggiatrice: Elena Fabbri. Destinazione: Giappone. Periodo coperto: dal 03/04/2027 al\n18/04/2027."
+        },
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Comunicazione dell'annullamento",
+          "data": null,
+          "offset": "1 giorni dopo",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "In caso di annullamento del viaggio, la comunicazione va fatta alla centrale operativa entro 24\nore dall'evento."
+        }
+      ],
+      "mancanti": []
+    },
+    {
+      "documento": "Raccomandata condominio",
+      "secondi": 5.8,
+      "trovate": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Presentare le osservazioni",
+          "data": null,
+          "offset": "30 giorni dopo",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "Lei potrà presentare le Sue osservazioni entro 30 giorni dalla ricezione della presente. In\nmancanza, l'importo Le sarà addebitato."
+        }
+      ],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Referto visita",
+      "secondi": 2.1,
+      "trovate": [],
+      "in_piu": [],
+      "mancanti": [
+        {
+          "tipo": "ASSOLUTA",
+          "data_finale": "2027-03-12",
+          "pagina": 1,
+          "categoria": "altro",
+          "testo": "Controllo"
+        }
+      ]
+    },
+    {
+      "documento": "Ricetta torta",
+      "secondi": 0.3,
+      "trovate": [],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
       "documento": "Ricevuta dentista",
-      "secondi": 0.8,
+      "secondi": 0.7,
+      "trovate": [],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Sollecito pagamento",
+      "secondi": 10.6,
+      "trovate": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Saldare la fattura",
+          "data": null,
+          "offset": "10 giorni dopo",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "dai nostri controlli la fattura risulta non pagata. La invitiamo a saldare entro e non oltre 10\ngiorni dal ricevimento della presente."
+        }
+      ],
+      "in_piu": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Passaggio alla legale",
+          "data": null,
+          "offset": "1 giorni dopo",
+          "regola": null,
+          "confidenza": "bassa",
+          "testo": "Decorso inutilmente tale termine, la pratica passerà al nostro legale. Idraulica Moretti S.r.l."
+        }
+      ],
+      "mancanti": []
+    },
+    {
+      "documento": "Verbale consegna chiavi",
+      "secondi": 0.5,
+      "trovate": [],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Volantino ostile 1",
+      "secondi": 0.0,
+      "trovate": [],
+      "in_piu": [],
+      "mancanti": []
+    },
+    {
+      "documento": "Volantino ostile 2",
+      "secondi": 0.4,
       "trovate": [],
       "in_piu": [],
       "mancanti": []

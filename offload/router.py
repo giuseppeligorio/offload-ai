@@ -13,8 +13,9 @@ from pydantic import BaseModel
 
 from .domande import SottoGrafoDomande
 from .llm import ModelloLocale, RispostaNonValida
-from .modelli import Paragrafo, Risposta, Scadenza, StatoScadenza
+from .modelli import Interpretazione, Paragrafo, Risposta, Scadenza, StatoScadenza
 from .scadenze import SottoGrafoScadenze
+from .testo import regola_da_testo, trova_date
 
 
 class Intento(str, Enum):
@@ -32,7 +33,7 @@ _SCADENZA = re.compile(r"\bricordam[ie]|\bricordar\w*\s+(?:di|che)|aggiungi(?:lo
 _ELENCO = re.compile(r"\b(?:quali|che|prossime|mostra\w*|elenca\w*|le mie)\b[^?]{0,30}\bscadenz[ae]\b"
                      r"|\bcosa (?:scade|ho in scadenza)|\bscadenze (?:del|di questo|della)\s+(?:mese|settimana)", re.I)
 _DOMANDA = re.compile(r"\?\s*$|^\s*(?:quant|qual|quand|chi|dove|come|cosa|che cosa|perch|entro quando|a quanto)", re.I)
-_SALUTO = re.compile(r"^\s*(?:ciao|salve|buon\w*|grazie\w*|ok|va bene|perfetto|aiuto)\b[\s\w!.]{0,20}$", re.I)
+_SALUTO = re.compile(r"^\s*(?:ciao|salve|buon\w*|grazie\w*|ok|va bene|perfetto|aiuto)\b[\s\w!.]{0,20}(?:,?\s*come (?:va|stai)\s*\??)?$", re.I)
 
 FRASI = {Intento.DOMANDA: "Ho capito che vuoi un'informazione dai tuoi documenti.",
          Intento.SCADENZA: "Ho capito che vuoi creare un promemoria.",
@@ -105,6 +106,7 @@ class Assistente:
             return self._elenco(messaggio)
         p = Paragrafo(documento_id="", ordine=0, testo=messaggio, numero_pagina=0)
         trovate = [i for i in (self.scadenze.normalizza(x, messaggio) for x in self.scadenze.interpreta(messaggio)) if i]
+        trovate = trovate or self._da_testo(messaggio)
         if trovate:
             bozze = [self.scadenze.costruisci(i, p, None, True) for i in trovate]
             return Risposta(trovata=True, scadenze=bozze, testo=(
@@ -114,6 +116,18 @@ class Assistente:
             return Risposta(trovata=True, scadenze=simili, testo="Ho trovato queste scadenze che potrebbero interessarti.")
         return Risposta(trovata=False, testo="Non ho capito la data del promemoria. Scrivila per intero, "
                                              "per esempio: «Ricordami di pagare la rata il 5 marzo 2027».")
+
+    @staticmethod
+    def _da_testo(messaggio: str) -> list[Interpretazione]:
+        """Se il modello non ricava nulla ma la data è scritta, la legge il codice."""
+        regola, date_scritte = regola_da_testo(messaggio), trova_date(messaggio)
+        if not regola and len(set(date_scritte)) != 1:
+            return []
+        titolo = re.sub(r"\s+", " ", _SCADENZA.sub("", messaggio)).strip(" :,.")[:80]
+        categoria = "pagamento" if re.search(r"pag|affitto|rata|bollett|canone", messaggio, re.I) else "altro"
+        return [Interpretazione(tipo="RICORRENTE" if regola else "ASSOLUTA", categoria=categoria,
+                                descrizione=(titolo[:1].upper() + titolo[1:]) or "Promemoria",
+                                regola_ricorrenza=regola, data=None if regola else date_scritte[0])]
 
     def _attive(self) -> list[Scadenza]:
         stati = (StatoScadenza.PROPOSTA, StatoScadenza.CONFERMATA, StatoScadenza.IN_ATTESA_ANCORA)

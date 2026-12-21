@@ -31,11 +31,32 @@ RICHIESTE_SCADENZA = [
 ]
 ALTRO = ["Ciao!", "Grazie mille", "Raccontami una barzelletta", "Buongiorno, come va?"]
 
+def _schema_piano(modello) -> dict:
+    """Risolve i riferimenti $ref: il formato degli strumenti li perde, e l'agente non vedrebbe i valori ammessi."""
+    schema = modello.model_json_schema()
+    definizioni = schema.pop("$defs", {})
+
+    def risolvi(x):
+        if isinstance(x, list):
+            return [risolvi(v) for v in x]
+        if not isinstance(x, dict):
+            return x
+        if "$ref" in x:
+            return risolvi(definizioni[x["$ref"].split("/")[-1]] | {k: v for k, v in x.items() if k != "$ref"})
+        if "anyOf" in x:  # campo facoltativo: resta il solo tipo utile
+            utili = [v for v in x["anyOf"] if v.get("type") != "null"]
+            if len(utili) == 1:
+                return risolvi(utili[0] | {k: v for k, v in x.items() if k not in ("anyOf", "default")})
+        return {k: risolvi(v) for k, v in x.items()}
+
+    return risolvi(schema)
+
+
 STRUMENTI = [
     {"type": "function", "function": {"name": "cerca_documenti", "description": "Cerca paragrafi nei documenti dell'utente",
      "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}}},
     {"type": "function", "function": {"name": "proponi_scadenza", "description": "Propone una scadenza o un promemoria all'utente",
-     "parameters": {k: v for k, v in Interpretazione.model_json_schema().items()}}},
+     "parameters": _schema_piano(Interpretazione)}},
 ]
 PROMPT_A = """Sei l'assistente personale di un utente per i suoi documenti. Hai due strumenti:
 - cerca_documenti: per rispondere a domande sui documenti. Usalo sempre prima di rispondere e cita documento e pagina. Se non trovi l'informazione scrivi esattamente "Non trovo questa informazione".
@@ -69,8 +90,9 @@ class VarianteA:
                         esito["proposta"] = Interpretazione.model_validate(argomenti)
                         esito["validi"] += 1
                         uscita = "Bozza creata, in attesa di conferma."
-                    except ValidationError:
-                        uscita = "Argomenti non validi."
+                    except ValidationError as errore:
+                        uscita = "Argomenti non validi: " + "; ".join(
+                            f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in errore.errors())
                 messaggi.append({"role": "tool", "tool_name": nome, "content": uscita})
         esito["intento"] = ("scadenza" if "proponi_scadenza" in esito["strumenti"] else
                             "domanda" if "cerca_documenti" in esito["strumenti"] else "altro")
