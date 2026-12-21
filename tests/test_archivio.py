@@ -151,3 +151,16 @@ def test_costo_derivazione_chiave(tmp_path):
         a.sblocca("sbagliata")
     assert time.perf_counter() - inizio >= 0.5
     assert PASSPHRASE.encode() not in _tutti_i_byte(tmp_path)
+
+
+def test_chat_di_un_archivio_precedente_raccolte_per_giorno(archivio):
+    from tests.conftest import PASSPHRASE
+    with archivio._conn() as db:
+        db.execute("DROP TABLE messaggi")
+        db.execute("CREATE TABLE messaggi(id INTEGER PRIMARY KEY AUTOINCREMENT, ruolo TEXT NOT NULL, testo TEXT NOT NULL, dati TEXT, istante TEXT NOT NULL)")
+        db.executemany("INSERT INTO messaggi(ruolo,testo,istante) VALUES(?,?,?)", [
+            ("utente", "a", "2026-12-19T10:00:00"), ("offload", "b", "2026-12-19T10:00:05"), ("utente", "c", "2026-12-20T09:00:00")])
+    archivio.blocca()
+    archivio.sblocca(PASSPHRASE)
+    assert [(c["prima"], c["domande"], c["inizio"][:10]) for c in archivio.conversazioni()] == [("c", 1, "2026-12-20"), ("a", 1, "2026-12-19")]
+    assert [m["testo"] for m in archivio.messaggi("giorno-2026-12-19")] == ["a", "b"] and len(archivio.messaggi()) == 3

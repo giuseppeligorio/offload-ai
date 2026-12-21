@@ -250,3 +250,25 @@ def test_domanda_che_si_riferisce_alla_risposta_di_prima(client, app, monkeypatc
         assert client.post("/api/chat", json={"testo": testo}).json()["trovata"]
     assert "<scambio>" not in visti[0][-1]["content"] and "<scambio>" not in visti[1][-1]["content"]
     assert "Domanda: Quanto consumo?" in visti[2][-1]["content"] and "scambio precedente" in visti[2][0]["content"]
+
+
+def test_ogni_avvio_apre_una_chat_pulita_e_conserva_le_vecchie(client, app, tmp_path, kdf_veloce):
+    carica(client, app, "Luce.pdf", pdf(BOLLETTA))
+    client.post("/api/chat", json={"testo": "Quanto devo pagare?"})
+    client.post("/api/chat", json={"testo": "Chi manda la bolletta?"})
+    client.post("/api/blocca")
+    client.post("/api/sblocca", json={"passphrase": PASSPHRASE})
+    assert len(client.get("/api/chat").json()) == 4 and client.get("/api/chat/cronologia").json() == []  # il blocco non è un avvio
+    app.state.archivio.blocca()
+
+    with TestClient(crea_app(tmp_path, ModelloFinto(), PortachiaviFinto()), base_url="http://127.0.0.1:8765") as c:
+        c.post("/api/sblocca", json={"passphrase": PASSPHRASE})
+        assert c.get("/api/chat").json() == []
+        [vecchia] = c.get("/api/chat/cronologia").json()
+        assert (vecchia["prima"], vecchia["domande"]) == ("Quanto devo pagare?", 2)
+        assert [m["testo"] for m in c.get(f"/api/chat/cronologia/{vecchia['id']}").json() if m["ruolo"] == "utente"] \
+            == ["Quanto devo pagare?", "Chi manda la bolletta?"]
+        assert c.get("/api/chat/cronologia/inesistente").status_code == 404
+        assert vecchia["id"] in [x["conversazione"] for x in c.post("/api/ricerca", json={"testo": "chi manda"}).json()["chat"]]
+        c.delete("/api/chat")
+        assert c.get("/api/chat/cronologia").json() == []

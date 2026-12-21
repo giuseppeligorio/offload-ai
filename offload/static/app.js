@@ -407,13 +407,18 @@ function pagineCitate(citazioni = []) {
   for (const c of citazioni) { const k = `${c.documento_id} ${c.evidenza.pagina}`; pagine.has(k) ? pagine.get(k).punti.push(c.evidenza.paragrafo_id) : pagine.set(k, { ...c, punti: [c.evidenza.paragrafo_id] }); }
   return [...pagine.values()];
 }
-function messaggio(ruolo, testo, r, nuovo) {
+// Una domanda o una risposta con le sue fonti: serve alla chat e alla cronologia.
+function bolla(ruolo, testo, r) {
   const corpo = el('p', { class: 'testo' }, testo);
   const nodo = el('div', { class: 'msg ' + ruolo }, r?.interpretazione && r.intento === 'scadenza' && el('p', { class: 'tenue' }, r.interpretazione), corpo,
     pagineCitate(r?.citazioni).map(c => el('button', { class: 'fonte', 'aria-label': `Apri la fonte: ${c.documento}, pagina ${c.evidenza.pagina}`, onclick: () => apriDocumento(c.documento_id, c.evidenza.pagina, c.punti) }, icona('foglio'), `${c.documento.replace(/\.pdf$/i, '')}, pagina ${c.evidenza.pagina}`)),
     r?.scadenze?.map(s => el('button', { class: 'fonte', onclick: () => apriScheda(s.id) }, icona('calendario'), `${s.descrizione}${s.data_calcolata ? ', ' + breve(s.data_calcolata) : ''}`)),
     r?.spese?.length ? el('div', { class: 'spese' }, r.spese.map(v => el('button', { onclick: () => apriScheda(v.scadenza_id) }, el('span', {}, v.descrizione, el('small', {}, [it(v.data), v.nota].filter(Boolean).join(', '))), el('strong', {}, v.importo ? `${v.importo} €` : 'importo non letto')))) : null,
     r?.alternative?.length ? el('div', { class: 'riga' }, el('button', { onclick: () => $('#ricerca').focus() }, r.alternative[0]), el('button', { onclick: () => $('#file').click() }, r.alternative[1])) : null);
+  return { nodo, corpo };
+}
+function messaggio(ruolo, testo, r, nuovo) {
+  const { nodo, corpo } = bolla(ruolo, testo, r);
   $('#messaggi').querySelector('.vuoto')?.remove(); $('#messaggi').append(nodo);
   $('#messaggi').scrollTop = $('#messaggi').scrollHeight;
   if (nuovo) ruolo === 'utente' ? Moto.sali(nodo, $('#modulo-chat')) : Moto.scrivi(corpo, [...nodo.children].slice([...nodo.children].indexOf(corpo) + 1));
@@ -425,6 +430,27 @@ async function caricaChat() {
   for (const x of m) messaggio(x.ruolo, x.testo, x.dati);
   $('#suggerite').replaceChildren(...[['Scadenze del mese', 'Quali scadenze ho questo mese?'], ['Spese del mese', 'Quali spese ho questo mese?']].map(([nome, t]) => el('button', { title: t, onclick: () => invia(t) }, nome)));
 }
+// Le chat degli avvii precedenti, in sola lettura.
+const quandoChat = iso => { const d = new Date(iso), n = Math.round((oggi() - giorno(isoLocale(d))) / 864e5); return `${n === 0 ? 'Oggi' : n === 1 ? 'Ieri' : it(isoLocale(d))}, ${d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`; };
+const apriCronologia = prova(async () => {
+  const l = await api('chat/cronologia');
+  apriFinestra(el('div', { class: 'dentro' }, el('h3', {}, 'Cronologia chat'),
+    l.length ? el('div', { class: 'vecchie' }, l.map(c => el('button', { onclick: () => apriVecchia(c.id) }, el('span', {}, c.prima), el('small', {}, `${quandoChat(c.inizio)}, ${c.domande === 1 ? '1 domanda' : c.domande + ' domande'}`))))
+      : el('p', { class: 'tenue' }, 'Qui trovi le chat precedenti. Quella di adesso ci arriva al prossimo avvio di Offload.'),
+    el('div', { class: 'azioni' }, l.length > 0 && el('button', { onclick: cancellaChat }, 'Cancella tutte'), el('button', { class: 'primario', onclick: chiudi }, 'Chiudi'))));
+  $('#finestra').scrollTop = 0;
+});
+const apriVecchia = prova(async (id, punto) => {
+  const m = await api('chat/cronologia/' + id), nodi = m.map(x => bolla(x.ruolo, x.testo, x.dati && { ...x.dati, alternative: [] }).nodo);
+  apriFinestra(el('div', { class: 'dentro' }, el('h3', {}, quandoChat(m[0].istante)), el('div', { class: 'vecchia' }, nodi),
+    el('div', { class: 'azioni' }, el('button', { onclick: apriCronologia }, 'Tutte le chat'), el('button', { class: 'primario', onclick: chiudi }, 'Chiudi'))));
+  const n = nodi[m.findIndex(x => x.id === punto)]; if (n) n.scrollIntoView({ block: 'center' }); else $('#finestra').scrollTop = 0;
+});
+function cancellaChat() {
+  apriFinestra(el('div', { class: 'dentro' }, el('h3', {}, 'Cancellare tutte le chat?'), el('p', {}, 'Spariscono la chat di adesso e tutta la cronologia. Documenti e scadenze restano. Non si può annullare.'),
+    el('div', { class: 'azioni' }, el('button', { onclick: chiudi }, 'Tieni le chat'), el('button', { class: 'pericolo', onclick: prova(async () => { await api('chat', { metodo: 'DELETE' }); chiudi(); await caricaChat(); avvisa('Chat cancellate.'); }) }, 'Cancella tutte'))));
+}
+$('#apri-cronologia').onclick = () => { chiudiMenu(); apriCronologia(); };
 function attesa() {
   // Le fasi arrivano dal server: dicono che cosa sta succedendo davvero.
   const testo = el('span', {}, 'Cerco nei documenti'), nodo = el('div', { class: 'msg offload attesa', role: 'status' }, el('i'), testo);
@@ -451,7 +477,7 @@ $('#ricerca').addEventListener('input', () => { clearTimeout(attesaRicerca); att
   const r = await api('ricerca', { metodo: 'POST', dati: { testo: q } }), chiudiBox = f => () => { box.hidden = true; f(); };
   const gruppo = (t, l) => l.length ? [el('p', { class: 'tenue' }, t), ...l] : [];
   const nodi = [...gruppo('Documenti', r.documenti.map(d => el('button', { onclick: chiudiBox(() => apriDocumento(d.id)) }, d.nome))), ...gruppo('Scadenze', r.scadenze.map(s => el('button', { onclick: chiudiBox(() => apriScheda(s.id)) }, s.descrizione + (s.data ? `, ${breve(s.data)}` : '')))),
-    ...gruppo('Nel testo', r.paragrafi.map(p => el('button', { onclick: chiudiBox(() => apriDocumento(p.documento_id, p.pagina, p.id)) }, `${p.documento}, pagina ${p.pagina}: ${p.estratto}`))), ...gruppo('Chat', r.chat.map(m => el('button', { onclick: chiudiBox(() => vai('chat')) }, m.estratto)))];
+    ...gruppo('Nel testo', r.paragrafi.map(p => el('button', { onclick: chiudiBox(() => apriDocumento(p.documento_id, p.pagina, p.id)) }, `${p.documento}, pagina ${p.pagina}: ${p.estratto}`))), ...gruppo('Chat', r.chat.map(m => el('button', { onclick: chiudiBox(() => m.conversazione ? apriVecchia(m.conversazione, m.id) : vai('chat')) }, m.estratto)))];
   box.replaceChildren(...(nodi.length ? nodi : [el('p', {}, 'Nessun risultato.')])); box.hidden = false;
 }), 200); });
 addEventListener('click', e => { if (!e.target.closest('#modulo-ricerca')) $('#risultati').hidden = true; if (!e.target.closest('.menu-app') || e.target.closest('#apri-impostazioni')) chiudiMenu(); });
@@ -469,7 +495,7 @@ $('#apri-impostazioni').onclick = prova(async () => {
   const giorni = Object.entries(CATEGORIE).map(([k, t]) => [k, ...campo(t, { value: i.promemoria[k].join(', '), pattern: '[0-9, ]*' })]);
   const f = el('form', { class: 'dentro' }, el('h3', {}, 'Impostazioni'), lAvvio, i.avvio_automatico && i.notifiche_negate && el('p', { class: 'attenzione' }, 'Il sistema non permette le notifiche con i pulsanti. Su Mac attivale in Impostazioni di Sistema > Notifiche > Python. Intanto ricevi avvisi semplici.'), lRiservata, lMattino, lSilenzio, el('div', { class: 'campi' }, lDa, lA, lOra, lBlocco), el('p', {}, 'Quanti giorni prima vuoi essere avvisato (separa con una virgola; 0 è il giorno stesso)'), el('div', { class: 'campi' }, giorni.map(g => g[2])),
     el('div', { class: 'azioni' }, el('button', { type: 'button', onclick: chiudi }, 'Annulla'), el('button', { class: 'primario' }, 'Salva')), el('h3', {}, 'I tuoi dati'), el('p', { class: 'tenue' }, `Modello: ${i.modello}. Cartella: ${i.cartella_dati}`),
-    el('div', { class: 'riga' }, el('button', { type: 'button', onclick: esportaTutto }, 'Esporta tutto'), el('button', { type: 'button', onclick: prova(async () => { await api('chat', { metodo: 'DELETE' }); await caricaChat(); avvisa('Chat svuotata.'); }) }, 'Svuota la chat'), i.portachiavi && el('button', { type: 'button', onclick: prova(async () => { await api('portachiavi', { metodo: 'DELETE' }); chiudi(); avvisa('Chiave tolta dal portachiavi.'); }) }, 'Togli la chiave dal portachiavi'), el('button', { type: 'button', class: 'pericolo', onclick: cancellaTutto }, 'Cancella tutti i dati')));
+    el('div', { class: 'riga' }, el('button', { type: 'button', onclick: esportaTutto }, 'Esporta tutto'), el('button', { type: 'button', onclick: cancellaChat }, 'Cancella le chat'), i.portachiavi && el('button', { type: 'button', onclick: prova(async () => { await api('portachiavi', { metodo: 'DELETE' }); chiudi(); avvisa('Chiave tolta dal portachiavi.'); }) }, 'Togli la chiave dal portachiavi'), el('button', { type: 'button', class: 'pericolo', onclick: cancellaTutto }, 'Cancella tutti i dati')));
   f.addEventListener('submit', prova(async e => {
     e.preventDefault(); const lista = t => [...new Set(t.split(',').map(x => x.trim()).filter(Boolean).map(Number))].filter(n => n <= 365).sort((x, y) => y - x);
     await api('impostazioni', { metodo: 'PUT', dati: { modalita_riservata: riservata.checked, riepilogo_mattutino: mattino.checked, silenzio_attivo: silenzio.checked, silenzio_inizio: da.value, silenzio_fine: a.value, ora_promemoria: Number(ora.value), minuti_blocco: Number(blocco.value), promemoria: Object.fromEntries(giorni.map(([k, n]) => [k, lista(n.value)])) } });
@@ -483,7 +509,7 @@ function esportaTutto() {
 }
 function cancellaTutto() {
   const c = el('input', { autocomplete: 'off', required: true });
-  apriFinestra(el('form', { class: 'dentro', onsubmit: prova(async e => { e.preventDefault(); await api('cancella-tutto', { metodo: 'POST', dati: { conferma: c.value } }); await mostraAccesso(); }) }, el('h3', {}, 'Cancellare tutti i dati?'), el('p', {}, `Verranno eliminati ${stato.documenti.length} documenti, ${stato.scadenze.length} scadenze, la chat e le impostazioni. Non si può annullare.`), el('label', { class: 'campo' }, 'Scrivi CANCELLA per confermare', c), el('div', { class: 'azioni' }, el('button', { type: 'button', onclick: chiudi }, 'Tieni i dati'), el('button', { class: 'pericolo' }, 'Cancella tutto'))));
+  apriFinestra(el('form', { class: 'dentro', onsubmit: prova(async e => { e.preventDefault(); await api('cancella-tutto', { metodo: 'POST', dati: { conferma: c.value } }); await mostraAccesso(); }) }, el('h3', {}, 'Cancellare tutti i dati?'), el('p', {}, `Verranno eliminati ${stato.documenti.length} documenti, ${stato.scadenze.length} scadenze, le chat e le impostazioni. Non si può annullare.`), el('label', { class: 'campo' }, 'Scrivi CANCELLA per confermare', c), el('div', { class: 'azioni' }, el('button', { type: 'button', onclick: chiudi }, 'Tieni i dati'), el('button', { class: 'pericolo' }, 'Cancella tutto'))));
 }
 
 // --- collegamenti dalle notifiche ---

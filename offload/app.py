@@ -8,6 +8,7 @@ import contextlib
 import hmac
 import secrets
 import time
+import uuid
 from datetime import date
 from pathlib import Path
 
@@ -99,6 +100,7 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
     gestore = GestoreScadenze(archivio, sotto_scadenze)
     assistente = Assistente(Router(modello), SottoGrafoDomande(archivio, modello), sotto_scadenze, archivio)
     pipeline.al_termine = lambda doc: gestore.suggerisci_ricorrenza(doc.id)
+    conversazione = uuid.uuid4().hex  # ogni avvio dell'app apre una chat pulita; bloccare e sbloccare non la chiude
     sessione = {"token": None, "attivita": time.monotonic(), "portachiavi": None}
 
     def blocca() -> None:
@@ -343,15 +345,25 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
 
     # --- chat e ricerca ---
     @app.get("/api/chat")
+    def chat_di_ora():
+        return archivio.messaggi(conversazione)
+
+    @app.get("/api/chat/cronologia")
     def cronologia():
-        return archivio.messaggi()
+        return [c for c in archivio.conversazioni() if c["id"] != conversazione]
+
+    @app.get("/api/chat/cronologia/{id}")
+    def vecchia_chat(id: str):
+        if not (trovati := archivio.messaggi(id)):
+            raise KeyError(id)
+        return trovati
 
     fase_chat = {"fase": ""}
     assistente.domande.segnala = lambda fase: fase_chat.update(fase=fase)
 
     def ultimo_scambio() -> Scambio | None:
         """L'ultima risposta data davvero: se l'ultima era «non trovo», vale quella prima."""
-        recenti = archivio.messaggi()[-4:]
+        recenti = archivio.messaggi(conversazione)[-4:]
         for domanda, risposta in reversed(list(zip(recenti, recenti[1:]))):
             if domanda["ruolo"] == "utente" and risposta["ruolo"] == "offload" and (risposta["dati"] or {}).get("trovata"):
                 return Scambio(domanda=domanda["testo"], risposta=Risposta.model_validate(risposta["dati"]))
@@ -369,8 +381,8 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
             if s.documento_id is None and s.stato in DA_RIVEDERE:
                 archivio.salva_scadenza(s)  # solo una bozza da rivedere, mai un evento
         esito = risposta.model_dump(mode="json")
-        archivio.aggiungi_messaggio("utente", dati.testo.strip())
-        archivio.aggiungi_messaggio("offload", risposta.testo, esito)
+        archivio.aggiungi_messaggio("utente", dati.testo.strip(), conversazione=conversazione)
+        archivio.aggiungi_messaggio("offload", risposta.testo, esito, conversazione)
         return esito
 
     @app.delete("/api/chat")
@@ -390,7 +402,8 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
                               for p in archivio.tutti_i_paragrafi() if q in p.testo.lower()][:12],
                 "scadenze": [{"id": s.id, "descrizione": s.descrizione, "stato": s.stato, "data": s.data_calcolata}
                              for s in archivio.scadenze() if q in s.descrizione.lower()][:8],
-                "chat": [{"id": m["id"], "estratto": estratto(m["testo"])} for m in archivio.messaggi() if q in m["testo"].lower()][:8]}
+                "chat": [{"id": m["id"], "estratto": estratto(m["testo"]), "conversazione": m["conversazione"] if m["conversazione"] != conversazione else None}
+                         for m in reversed(archivio.messaggi()) if q in m["testo"].lower()][:8]}
 
     # --- impostazioni, esportazione, cancellazione ---
     @app.get("/api/impostazioni")

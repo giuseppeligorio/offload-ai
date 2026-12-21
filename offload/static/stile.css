@@ -71,7 +71,8 @@ header{position:absolute;inset:0 0 auto;height:var(--barra);z-index:10;display:g
 .colonne{height:100%;display:grid;grid-template-columns:var(--sx) minmax(0,1fr) var(--dx)}
 .colonne>section{min-height:0;display:flex;flex-direction:column}
 #colonna-documenti,#colonna-scadenze{background:var(--lato)}
-.scorre{flex:1;min-height:0;overflow:auto;padding:calc(var(--barra) + 14px) var(--margine) 0;display:flex;flex-direction:column;gap:12px}
+/* relative: le etichette nascoste dei filtri restano dentro l'elenco e non allungano la pagina */
+.scorre{position:relative;flex:1;min-height:0;overflow:auto;padding:calc(var(--barra) + 14px) var(--margine) 0;display:flex;flex-direction:column;gap:12px}
 .scorre>*{flex:none}
 /* A destra scorre solo l'elenco: il calendario resta sempre al suo posto */
 .fissa #prossime{flex:1 1 0;min-height:112px;overflow:auto;margin-right:calc(var(--margine)*-1);padding-right:var(--margine)}
@@ -82,6 +83,9 @@ header{position:absolute;inset:0 0 auto;height:var(--barra);z-index:10;display:g
 #documenti li.errore .pallino{background:var(--bassa)}#documenti li.errore .nome{color:var(--testo)}
 #documenti .vuota,#prossime .vuota{color:var(--tenue);font-size:14px;padding:0}
 .nome{background:none!important;padding:0;text-align:left;font-weight:500;overflow-wrap:anywhere;line-height:1.35}.nome:disabled{opacity:1}
+/* Mentre si preme il nome non si rimpicciolisce: con un transform l'area cliccabile si ridurrebbe al solo nome e il clic andrebbe perso */
+#documenti .nome:active{transform:none}#documenti .nome:not(:disabled):active::after{background:var(--tocco)}
+#documenti li:has(.nome:not(:disabled)){cursor:pointer}
 .nome:not(:disabled)::after{content:"";position:absolute;inset:0 -8px;border-radius:10px;transition:background-color .2s}
 #documenti li button:not(.nome){position:relative;z-index:1}#documenti p+button{margin-top:6px;padding:5px 12px;font-size:14px}
 .menu{background:none;padding:0 6px;font-size:18px;line-height:24px;color:var(--tenue);opacity:0}
@@ -182,6 +186,8 @@ dialog{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-height:90
 dialog::backdrop{background:#0000004d;animation:velo .3s}@keyframes velo{from{opacity:0}}
 dialog.larga{width:min(1200px,95vw);height:90vh}
 .dentro{padding:24px;display:grid;gap:14px}.azioni{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}.azioni button{height:44px;padding:0 6px}.dentro>.link{justify-self:start}dialog:focus{outline:0}
+.vecchie{display:grid;gap:6px}.vecchie button{display:grid;gap:2px;text-align:left;padding:10px 14px;line-height:1.35;overflow-wrap:anywhere}.vecchie small{color:var(--tenue);font-size:13px}
+.vecchia{display:flex;flex-direction:column;gap:10px}
 @media(max-width:480px){.azioni{grid-auto-flow:row}}
 .lettore{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}.lettore>.riga{padding:14px 20px}
 .affiancati{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:0}.affiancati>div{overflow:auto;padding:20px}.affiancati>div:first-child{background:var(--lato)}
@@ -204,5 +210,7 @@ dialog.larga{width:min(1200px,95vw);height:90vh}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media(prefers-reduced-transparency:reduce){header,#rilascia{background:var(--fondo);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-contrast:more){:root{--linea:light-dark(#000000a0,#ffffffa0);--tenue:light-dark(#3a3a3c,#d1d1d6)}}
+/* A metà schermo l'elenco ha pochissimo spazio: i filtri restano sotto, così si vede almeno un documento */
+@media(max-width:940px) and (min-width:621px) and (max-height:820px){.filtri{order:1}}
 /* Finestra bassa: settimane un po' più strette, così sotto il calendario non si taglia nulla */
 @media (max-height:680px),(max-width:940px) and (min-width:621px){.giorni{grid-template-rows:22px repeat(6,28px)}.giorni>*{width:28px;height:28px}.giorni .tenue{height:22px}}

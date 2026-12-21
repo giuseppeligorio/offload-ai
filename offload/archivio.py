@@ -25,6 +25,9 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from .modelli import Documento, Paragrafo, Promemoria, Scadenza, StatoDocumento
 from .registro import Registro
 
+# I messaggi scritti prima della cronologia non hanno una conversazione: si raccolgono per giorno.
+_CONVERSAZIONE = "coalesce(conversazione, 'giorno-' || substr(istante, 1, 10))"
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documenti(id TEXT PRIMARY KEY, dati TEXT NOT NULL, chiave BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS pagine(
@@ -41,7 +44,7 @@ CREATE TABLE IF NOT EXISTS scadenze(
 CREATE TABLE IF NOT EXISTS promemoria(
   id TEXT PRIMARY KEY, scadenza_id TEXT NOT NULL REFERENCES scadenze(id) ON DELETE CASCADE, dati TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS messaggi(id INTEGER PRIMARY KEY AUTOINCREMENT, ruolo TEXT NOT NULL,
-  testo TEXT NOT NULL, dati TEXT, istante TEXT NOT NULL);
+  testo TEXT NOT NULL, dati TEXT, istante TEXT NOT NULL, conversazione TEXT);
 CREATE TABLE IF NOT EXISTS impostazioni(chiave TEXT PRIMARY KEY, valore TEXT NOT NULL);
 """
 
@@ -148,6 +151,8 @@ class GestoreArchivio:
             db.execute("PRAGMA journal_mode=WAL")
             db.execute("PRAGMA temp_store=MEMORY")
             db.executescript(SCHEMA)
+            if "conversazione" not in {r["name"] for r in db.execute("PRAGMA table_info(messaggi)")}:
+                db.execute("ALTER TABLE messaggi ADD COLUMN conversazione TEXT")  # archivi creati prima della cronologia
             db.commit()
             (self.cartella / "archivio.db").chmod(0o600)
             self._db = db
@@ -336,15 +341,24 @@ class GestoreArchivio:
         return sorted(trovati, key=lambda p: p.istante)
 
     # --- chat e impostazioni ---
-    def aggiungi_messaggio(self, ruolo: str, testo: str, dati: dict | None = None) -> None:
+    def aggiungi_messaggio(self, ruolo: str, testo: str, dati: dict | None = None, conversazione: str | None = None) -> None:
         with self._lucchetto, self._conn() as db:
-            db.execute("INSERT INTO messaggi(ruolo,testo,dati,istante) VALUES(?,?,?,?)",
-                       (ruolo, testo, json.dumps(dati) if dati else None, datetime.now().isoformat()))
+            db.execute("INSERT INTO messaggi(ruolo,testo,dati,istante,conversazione) VALUES(?,?,?,?,?)",
+                       (ruolo, testo, json.dumps(dati) if dati else None, datetime.now().isoformat(), conversazione))
 
-    def messaggi(self) -> list[dict]:
-        return [{"id": r["id"], "ruolo": r["ruolo"], "testo": r["testo"], "istante": r["istante"],
+    def messaggi(self, conversazione: str | None = None) -> list[dict]:
+        """Tutti i messaggi, o solo quelli di una conversazione."""
+        dove, valori = (f"WHERE {_CONVERSAZIONE}=?", (conversazione,)) if conversazione else ("", ())
+        return [{"id": r["id"], "ruolo": r["ruolo"], "testo": r["testo"], "istante": r["istante"], "conversazione": r["gruppo"],
                  "dati": json.loads(r["dati"]) if r["dati"] else None}
-                for r in self._leggi("SELECT * FROM messaggi ORDER BY id")]
+                for r in self._leggi(f"SELECT *, {_CONVERSAZIONE} AS gruppo FROM messaggi {dove} ORDER BY id", valori)]
+
+    def conversazioni(self) -> list[dict]:
+        """La cronologia, dalla più recente: quando è iniziata, la prima domanda e quante sono."""
+        return [dict(r) for r in self._leggi(
+            "SELECT g.id, g.inizio, g.domande, m.testo AS prima FROM "
+            f"(SELECT {_CONVERSAZIONE} AS id, min(istante) AS inizio, count(*) AS domande, min(id) AS primo FROM messaggi "
+            "WHERE ruolo='utente' GROUP BY 1) g JOIN messaggi m ON m.id=g.primo ORDER BY g.primo DESC")]
 
     def svuota_chat(self) -> None:
         with self._lucchetto, self._conn() as db:
