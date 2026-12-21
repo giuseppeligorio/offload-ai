@@ -115,7 +115,7 @@ class PipelineIngestione:
                 self.al_termine(doc)
         except ArchivioBloccato:
             raise  # allo sblocco il documento risulta interrotto e si può riprovare
-        except (ModelloNonDisponibile, FileManomesso, ValueError) as errore:
+        except (ModelloNonDisponibile, ocr.OCRNonDisponibile, FileManomesso, ValueError) as errore:
             self.archivio.segna_errore(documento_id, str(errore))
         except Exception as errore:
             self.archivio.segna_errore(documento_id, "Elaborazione non riuscita. Puoi riprovare o caricare di nuovo il file.")
@@ -167,7 +167,9 @@ class PipelineIngestione:
 
     @staticmethod
     def esegui_ocr(pagina) -> ocr.PaginaOCR:
-        px = pagina.get_pixmap(dpi=ocr.DPI, colorspace=pymupdf.csRGB)
+        # Le foto salvate in PDF possono avere pagine di oltre un metro: oltre LATO_MASSIMO non si legge meglio.
+        zoom = min(ocr.DPI / 72, ocr.LATO_MASSIMO / max(pagina.rect.width, pagina.rect.height))
+        px = pagina.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), colorspace=pymupdf.csRGB)
         # L'immagine resta in memoria; pytesseract usa e cancella i propri file temporanei.
         return ocr.esegui(Image.frombytes("RGB", (px.width, px.height), px.samples))
 

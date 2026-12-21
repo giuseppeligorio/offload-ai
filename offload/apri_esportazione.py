@@ -12,7 +12,7 @@ if __name__ == "__main__":
     if Path(sys.argv[2]).exists():
         sys.exit(f"{sys.argv[2]} esiste già: scegli un altro nome.")
     try:
-        Path(sys.argv[2]).write_bytes(apri_esportazione(Path(sys.argv[1]).read_bytes(), getpass.getpass("Passphrase: ")))
+        Path(sys.argv[2]).write_bytes(apri_esportazione(Path(sys.argv[1]).read_bytes(), getpass.getpass("Password: ")))
     except (PassphraseErrata, ValueError) as errore:
         sys.exit(str(errore))
     print("Fatto. Attenzione: il file .zip non è cifrato.")

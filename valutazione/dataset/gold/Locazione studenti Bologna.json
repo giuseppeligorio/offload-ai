@@ -24,20 +24,6 @@
       "pagina": 1,
       "categoria": "pagamento",
       "testo": "giorno cinque di ciascun mese"
-    },
-    {
-      "tipo": "CONDIZIONATA",
-      "ancora": "recesso",
-      "offset": {
-        "valore": 30,
-        "unita": "giorni",
-        "direzione": "prima",
-        "tipo_giorni": "solari"
-      },
-      "data_finale": null,
-      "pagina": 1,
-      "categoria": "disdetta",
-      "testo": "almeno 30 giorni di anticipo"
     }
   ]
 }

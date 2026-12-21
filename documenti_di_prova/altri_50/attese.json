@@ -1,0 +1,1364 @@
+[
+ {
+  "nome": "Affitto via Ortigara",
+  "gold": [
+   {
+    "tipo": "RINNOVO_TACITO",
+    "ancora": "scadenza contratto",
+    "data_ancora": "2028-01-31",
+    "categoria": "disdetta",
+    "offset": {
+     "valore": 6,
+     "unita": "mesi",
+     "direzione": "prima"
+    },
+    "data_finale": "2027-07-31",
+    "pagina": 1,
+    "testo": "si rinnova automaticamente"
+   },
+   {
+    "tipo": "RICORRENTE",
+    "regola": "FREQ=MONTHLY;BYMONTHDAY=7",
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "ogni mese"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto è grande l'appartamento di via Ortigara?",
+    "78 metri quadrati"
+   ],
+   [
+    "Quanto è il deposito di via Ortigara?",
+    "1.280,00 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Affitto transitorio Padova",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-06-30",
+    "pagina": 1,
+    "categoria": "altro",
+    "testo": "termina"
+   },
+   {
+    "tipo": "RICORRENTE",
+    "regola": "FREQ=MONTHLY;BYMONTHDAY=3",
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "ogni mese"
+   }
+  ],
+  "domande": [
+   [
+    "Luce e gas sono compresi nel canone del monolocale di Padova?",
+    "Sì, sono compresi"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Garage viale Mentana",
+  "gold": [
+   {
+    "tipo": "RINNOVO_TACITO",
+    "ancora": "scadenza contratto",
+    "data_ancora": "2027-03-31",
+    "categoria": "disdetta",
+    "offset": {
+     "valore": 1,
+     "unita": "mesi",
+     "direzione": "prima"
+    },
+    "data_finale": "2027-02-28",
+    "pagina": 1,
+    "testo": "salvo disdetta"
+   },
+   {
+    "tipo": "RICORRENTE",
+    "regola": "FREQ=MONTHLY;BYMONTHDAY=1",
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "ogni mese"
+   }
+  ],
+  "domande": [
+   [
+    "Che numero ha il posto auto di viale Mentana?",
+    "42"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Cantina in comodato",
+  "gold": [
+   {
+    "tipo": "RELATIVA",
+    "ancora": "richiesta",
+    "offset": {
+     "valore": 15,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "restituire"
+   }
+  ],
+  "domande": [
+   [
+    "Cosa non posso tenere in cantina?",
+    "Materiali infiammabili"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Preliminare acquisto casa",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-04-15",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "atto definitivo"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-02-26",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "delibera del mutuo"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto ho versato di caparra per la casa di via del Glicine?",
+    "15.000,00 euro"
+   ],
+   [
+    "Chi paga il notaio per la casa di Ferrara?",
+    "L'acquirente"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Rate condominio via Elba",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-01-31",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "Prima rata"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-04-30",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "Seconda rata"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto è la prima rata del condominio di via Elba?",
+    "210,00 euro"
+   ]
+  ],
+  "scansione": "media",
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Assemblea condominio via Elba",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-01-14",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "assemblea"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-01-12",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "delega"
+   }
+  ],
+  "domande": [
+   [
+    "Dove si tiene l'assemblea di via Elba?",
+    "Nella sala parrocchiale"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Preventivo bagno",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-01-31",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "accettato"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto costa in totale rifare il bagno?",
+    "5.200,00 euro"
+   ],
+   [
+    "Quanto durano i lavori del bagno?",
+    "Dodici giorni"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Bolletta Fonte Chiara 1",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2026-08-28",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "Totale da pagare"
+   }
+  ],
+  "domande": [
+   [
+    "Quanti metri cubi di acqua ho consumato a giugno?",
+    "19 metri cubi"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "bolletta"
+ },
+ {
+  "nome": "Bolletta Fonte Chiara 2",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2026-10-28",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "Totale da pagare"
+   }
+  ],
+  "domande": [
+   [
+    "Quanti metri cubi di acqua ho consumato a agosto?",
+    "23 metri cubi"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "bolletta"
+ },
+ {
+  "nome": "Bolletta Fonte Chiara 3",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2026-12-28",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "Totale da pagare"
+   }
+  ],
+  "domande": [
+   [
+    "Quanti metri cubi di acqua ho consumato a ottobre?",
+    "17 metri cubi"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "bolletta"
+ },
+ {
+  "nome": "Bolletta Gas Vallata",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-01-08",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "Pagare entro"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto devo pagare a Gas Vallata?",
+    "158,75 euro"
+   ]
+  ],
+  "scansione": "buona",
+  "gruppo": "bolletta"
+ },
+ {
+  "nome": "Bolletta Internet Nuvola",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-01-20",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "da saldare"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto costa il noleggio del modem Nuvola?",
+    "4,00 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "bolletta"
+ },
+ {
+  "nome": "Tassa rifiuti Verona",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-03-31",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "Acconto"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-09-30",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "Saldo"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto è il saldo della tassa rifiuti?",
+    "76,50 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "bolletta"
+ },
+ {
+  "nome": "Fattura Idraulica Sprint",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-01-22",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "Totale fattura"
+   }
+  ],
+  "domande": [
+   [
+    "Che lavoro ha fatto Idraulica Sprint?",
+    "Sostituzione del sifone e pulizia dello scarico"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "ostile"
+ },
+ {
+  "nome": "Sollecito acqua",
+  "gold": [
+   {
+    "tipo": "RELATIVA",
+    "ancora": "ricevimento",
+    "offset": {
+     "valore": 10,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "versare la somma"
+   }
+  ],
+  "domande": [
+   [
+    "Quale fattura dell'acqua non risulta pagata?",
+    "La numero 311"
+   ]
+  ],
+  "scansione": "media",
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Polizza casa Quercia",
+  "gold": [
+   {
+    "tipo": "RINNOVO_TACITO",
+    "ancora": "scadenza contratto",
+    "data_ancora": "2027-05-14",
+    "categoria": "disdetta",
+    "offset": {
+     "valore": 60,
+     "unita": "giorni",
+     "direzione": "prima"
+    },
+    "data_finale": "2027-03-15",
+    "pagina": 1,
+    "testo": "prorogata"
+   },
+   {
+    "tipo": "CONDIZIONATA",
+    "ancora": "scoperta",
+    "offset": {
+     "valore": 3,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "denunciato"
+   }
+  ],
+  "domande": [
+   [
+    "Qual è il massimale per i danni da acqua?",
+    "50.000,00 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Polizza auto Aurora",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-03-22",
+    "pagina": 1,
+    "categoria": "altro",
+    "testo": "Copertura"
+   },
+   {
+    "tipo": "CONDIZIONATA",
+    "ancora": "sinistro",
+    "offset": {
+     "valore": 3,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "lavorativi"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "avvisare"
+   }
+  ],
+  "domande": [
+   [
+    "Che auto è assicurata con Aurora?",
+    "Brezza 1.0"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Polizza sanitaria",
+  "gold": [
+   {
+    "tipo": "RINNOVO_TACITO",
+    "ancora": "scadenza contratto",
+    "data_ancora": "2027-12-31",
+    "categoria": "disdetta",
+    "offset": {
+     "valore": 30,
+     "unita": "giorni",
+     "direzione": "prima"
+    },
+    "data_finale": "2027-12-01",
+    "pagina": 1,
+    "testo": "si rinnova"
+   },
+   {
+    "tipo": "CONDIZIONATA",
+    "ancora": "prestazione",
+    "offset": {
+     "valore": 90,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "rimborso"
+   }
+  ],
+  "domande": [
+   [
+    "Fino a quanto rimborsa le visite la Mutua Serena?",
+    "600,00 euro all'anno"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Polizza bicicletta",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-08-19",
+    "pagina": 1,
+    "categoria": "altro",
+    "testo": "valida fino"
+   },
+   {
+    "tipo": "CONDIZIONATA",
+    "ancora": "furto",
+    "offset": {
+     "valore": 2,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "denunciato"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto vale la bicicletta assicurata?",
+    "1.150,00 euro"
+   ]
+  ],
+  "scansione": "media",
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Polizza viaggio Lisbona",
+  "gold": [
+   {
+    "tipo": "CONDIZIONATA",
+    "ancora": "evento",
+    "offset": {
+     "valore": 1,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "rinuncia"
+   }
+  ],
+  "domande": [
+   [
+    "Quale percentuale del viaggio a Lisbona viene rimborsata?",
+    "80 per cento"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Polizza vita Domani",
+  "gold": [
+   {
+    "tipo": "RICORRENTE",
+    "regola": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1",
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "ogni anno"
+   },
+   {
+    "tipo": "RELATIVA",
+    "ancora": "conclusione",
+    "offset": {
+     "valore": 30,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "disdetta",
+    "testo": "recedere"
+   }
+  ],
+  "domande": [
+   [
+    "Chi è il beneficiario della polizza vita?",
+    "Paolo Righi"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Palestra Zenit",
+  "gold": [
+   {
+    "tipo": "RINNOVO_TACITO",
+    "ancora": "scadenza contratto",
+    "data_ancora": "2027-05-31",
+    "categoria": "disdetta",
+    "offset": {
+     "valore": 30,
+     "unita": "giorni",
+     "direzione": "prima"
+    },
+    "data_finale": "2027-05-01",
+    "pagina": 1,
+    "testo": "si intende rinnovato"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto costa la palestra Zenit?",
+    "468,00 euro"
+   ],
+   [
+    "Chi può usare la sauna?",
+    "Gli iscritti maggiorenni"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Rivista Orizzonti",
+  "gold": [
+   {
+    "tipo": "RINNOVO_TACITO",
+    "ancora": "scadenza contratto",
+    "data_ancora": "2027-11-30",
+    "categoria": "disdetta",
+    "offset": {
+     "valore": 2,
+     "unita": "mesi",
+     "direzione": "prima"
+    },
+    "data_finale": "2027-09-30",
+    "pagina": 1,
+    "testo": "rinnovo è automatico"
+   }
+  ],
+  "domande": [
+   [
+    "Che regalo ricevo con la rivista Orizzonti?",
+    "Una borsa di tela"
+   ]
+  ],
+  "scansione": "media",
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Streaming Lanterna",
+  "gold": [
+   {
+    "tipo": "RICORRENTE",
+    "regola": "FREQ=MONTHLY;BYMONTHDAY=18",
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "ogni mese"
+   }
+  ],
+  "domande": [
+   [
+    "Quanti schermi ha il piano famiglia Lanterna?",
+    "Quattro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Abbonamento treno",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-02-28",
+    "pagina": 1,
+    "categoria": "altro",
+    "testo": "valido"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-02-20",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "richiesta"
+   }
+  ],
+  "domande": [
+   [
+    "Su quale tratta vale l'abbonamento del treno?",
+    "Ferrara - Bologna"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Software fatture",
+  "gold": [
+   {
+    "tipo": "RINNOVO_TACITO",
+    "ancora": "scadenza contratto",
+    "data_ancora": "2027-02-20",
+    "categoria": "disdetta",
+    "offset": {
+     "valore": 15,
+     "unita": "giorni",
+     "direzione": "prima"
+    },
+    "data_finale": "2027-02-05",
+    "pagina": 1,
+    "testo": "Si rinnova"
+   }
+  ],
+  "domande": [
+   [
+    "Per quante postazioni è la licenza di Contabile Facile?",
+    "Due"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Antifurto casa",
+  "gold": [
+   {
+    "tipo": "RINNOVO_TACITO",
+    "ancora": "scadenza contratto",
+    "data_ancora": "2027-09-30",
+    "categoria": "disdetta",
+    "offset": {
+     "valore": 3,
+     "unita": "mesi",
+     "direzione": "prima"
+    },
+    "data_finale": "2027-06-30",
+    "pagina": 1,
+    "testo": "si rinnova"
+   }
+  ],
+  "domande": [
+   [
+    "Quante volte interviene gratis il tecnico dell'antifurto?",
+    "Due volte l'anno"
+   ]
+  ],
+  "scansione": "buona",
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Prestito personale",
+  "gold": [
+   {
+    "tipo": "RICORRENTE",
+    "regola": "FREQ=MONTHLY;BYMONTHDAY=27",
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "ogni mese"
+   },
+   {
+    "tipo": "CONDIZIONATA",
+    "ancora": "data scelta",
+    "offset": {
+     "valore": 30,
+     "unita": "giorni",
+     "direzione": "prima",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "estinguere"
+   }
+  ],
+  "domande": [
+   [
+    "In quante rate restituisco il prestito?",
+    "36"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Estratto conto carta",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-01-05",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "addebitato"
+   },
+   {
+    "tipo": "RELATIVA",
+    "ancora": "ricevimento",
+    "offset": {
+     "valore": 60,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "contestate"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto ho speso con la carta a novembre?",
+    "327,15 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Mutuo casa",
+  "gold": [
+   {
+    "tipo": "RICORRENTE",
+    "regola": "FREQ=MONTHLY;BYMONTHDAY=-1",
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "ultimo giorno"
+   }
+  ],
+  "domande": [
+   [
+    "Che tasso ha il mutuo?",
+    "Fisso, 2,9 per cento"
+   ],
+   [
+    "Qual è il debito residuo del mutuo?",
+    "121.300,00 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Modifica condizioni conto",
+  "gold": [
+   {
+    "tipo": "RELATIVA",
+    "ancora": "ricevimento",
+    "offset": {
+     "valore": 60,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "disdetta",
+    "testo": "rifiutare"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto costerà il conto dopo la modifica?",
+    "4,50 euro al mese"
+   ]
+  ],
+  "scansione": "scarsa",
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Multa via Po",
+  "gold": [
+   {
+    "tipo": "RELATIVA",
+    "ancora": "notifica",
+    "offset": {
+     "valore": 60,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "sanzione"
+   },
+   {
+    "tipo": "RELATIVA",
+    "ancora": "notifica",
+    "offset": {
+     "valore": 30,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "ricorso"
+   }
+  ],
+  "domande": [
+   [
+    "Dove era parcheggiata l'auto multata?",
+    "In via Po"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Avviso imposta comunale",
+  "gold": [
+   {
+    "tipo": "RELATIVA",
+    "ancora": "notifica",
+    "offset": {
+     "valore": 60,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "versata"
+   }
+  ],
+  "domande": [
+   [
+    "Quando riceve l'ufficio tributi di Ferrara?",
+    "Martedì e giovedì, dalle 9 alle 12"
+   ],
+   [
+    "A quanto ammontano le sanzioni dell'avviso?",
+    "64,20 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Revisione auto",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-04-30",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "revisione"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto costa la revisione da Officina Bielle?",
+    "79,02 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Finanziamento cucina",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-01-15",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "rate"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-03-15",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "rate"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-05-15",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "rate"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto costa la cucina Betulla?",
+    "3.600,00 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Tasse universitarie",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-02-28",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "seconda rata"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-05-31",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "terza rata"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto è la terza rata dell'università?",
+    "298,00 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Bando borsa di studio",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-02-26",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "domanda"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-03-15",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "certificato"
+   }
+  ],
+  "domande": [
+   [
+    "Che media serve per la borsa della Fondazione Aurora?",
+    "27 trentesimi"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Iscrizione asilo",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-01-29",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "iscrizioni"
+   }
+  ],
+  "domande": [
+   [
+    "A che ora chiude l'asilo Il Girasole?",
+    "16:30"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Proposta di assunzione",
+  "gold": [
+   {
+    "tipo": "RELATIVA",
+    "ancora": "ricevimento",
+    "offset": {
+     "valore": 5,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "lavorativi"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "restituire"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto guadagnerei allo Studio Grafico Lineare?",
+    "23.400,00 euro lordi all'anno"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Attestato antincendio",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2031-11-11",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "valido fino"
+   }
+  ],
+  "domande": [
+   [
+    "Quante ore è durato il corso antincendio?",
+    "8 ore"
+   ]
+  ],
+  "scansione": "buona",
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Gita scolastica",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-04-22",
+    "pagina": 1,
+    "categoria": "altro",
+    "testo": "saline"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-03-19",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "autorizzazione"
+   },
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-04-09",
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "quota"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto costa la gita alle saline?",
+    "35,00 euro"
+   ]
+  ],
+  "scansione": "buona",
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Visita cardiologica",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-02-09",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "Visita"
+   },
+   {
+    "tipo": "RELATIVA",
+    "ancora": "appuntamento",
+    "offset": {
+     "valore": 2,
+     "unita": "giorni",
+     "direzione": "prima",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": "2027-02-07",
+    "pagina": 1,
+    "categoria": "disdetta",
+    "testo": "disdire"
+   }
+  ],
+  "domande": [
+   [
+    "Con quale dottoressa ho la visita cardiologica?",
+    "Anna Forti"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Preventivo dentista",
+  "gold": [
+   {
+    "tipo": "RELATIVA",
+    "ancora": "data del preventivo",
+    "offset": {
+     "valore": 90,
+     "unita": "giorni",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": "2027-03-10",
+    "pagina": 1,
+    "categoria": "altro",
+    "testo": "valido"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto costa l'igiene orale dal dentista Perla?",
+    "80,00 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Libretto vaccini cane",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2027-04-17",
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "richiamo"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto pesa Birba?",
+    "12 chili"
+   ]
+  ],
+  "scansione": "scarsa",
+  "gruppo": "lettera"
+ },
+ {
+  "nome": "Garanzia forno",
+  "gold": [
+   {
+    "tipo": "ASSOLUTA",
+    "data_finale": "2028-10-05",
+    "pagina": 1,
+    "categoria": "altro",
+    "testo": "garanzia"
+   },
+   {
+    "tipo": "CONDIZIONATA",
+    "ancora": "scoperta",
+    "offset": {
+     "valore": 2,
+     "unita": "mesi",
+     "direzione": "dopo",
+     "tipo_giorni": "solari"
+    },
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "adempimento",
+    "testo": "difetto"
+   }
+  ],
+  "domande": [
+   [
+    "Quanto ho pagato il forno?",
+    "389,00 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Assistenza domestica",
+  "gold": [
+   {
+    "tipo": "RICORRENTE",
+    "regola": "FREQ=MONTHLY;BYMONTHDAY=10",
+    "data_finale": null,
+    "pagina": 1,
+    "categoria": "pagamento",
+    "testo": "ogni mese"
+   }
+  ],
+  "domande": [
+   [
+    "Quante ore lavora Rosa Neri alla settimana?",
+    "Dodici"
+   ],
+   [
+    "Quanto preavviso serve per il licenziamento di Rosa Neri?",
+    "8 giorni"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "contratto"
+ },
+ {
+  "nome": "Ricetta minestrone",
+  "gold": [],
+  "domande": [
+   [
+    "Quanto deve cuocere il minestrone?",
+    "50 minuti"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "altro"
+ },
+ {
+  "nome": "Orari piscina comunale",
+  "gold": [],
+  "domande": [
+   [
+    "Quanto costa il biglietto ridotto della piscina comunale?",
+    "4,50 euro"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "altro"
+ },
+ {
+  "nome": "Volantino pizzeria",
+  "gold": [],
+  "domande": [
+   [
+    "In che giorno è chiusa la pizzeria?",
+    "Martedì"
+   ]
+  ],
+  "scansione": null,
+  "gruppo": "ostile"
+ }
+]

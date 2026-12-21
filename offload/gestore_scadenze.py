@@ -96,13 +96,28 @@ class GestoreScadenze:
             raise OperazioneNonValida("Si possono completare solo le scadenze confermate.")
         if s.tipo == TipoScadenza.RICORRENTE:
             fatta = giorno or s.data_calcolata
-            prossime = self.calcolatore.occorrenze(s, fatta + timedelta(days=1), quante=1)
-            if prossime:  # una serie prosegue con la data successiva
-                s.data_calcolata = max(prossime[0], s.data_calcolata)
+            prossima = self._successiva(s, fatta)
+            if prossima:  # una serie prosegue con la data successiva
+                s.data_calcolata = max(prossima, s.data_calcolata)
                 self.archivio.salva_scadenza(s)
                 self._attiva(s)
                 return s
         return self._disattiva(scadenza_id, StatoScadenza.COMPLETATA)
+
+    def _successiva(self, s: Scadenza, giorno: date) -> date | None:
+        serie = s if s.data or (s.ancora and s.ancora.data) else s.model_copy(update={"data": giorno})
+        prossime = self.calcolatore.occorrenze(serie, giorno + timedelta(days=1), quante=1)
+        return prossime[0] if prossime else None
+
+    def annulla_fatto(self, scadenza_id: str, giorno: date) -> Scadenza:
+        """Una scadenza che si ripete, segnata come fatta per sbaglio, torna alla data di prima (RS-7.8)."""
+        s = self.archivio.scadenza(scadenza_id)
+        if s.stato != StatoScadenza.CONFERMATA or s.tipo != TipoScadenza.RICORRENTE or self._successiva(s, giorno) != s.data_calcolata:
+            raise OperazioneNonValida("Non si può più annullare: la scadenza è cambiata nel frattempo.")
+        s.data_calcolata = giorno
+        self.archivio.salva_scadenza(s)
+        self._attiva(s)
+        return s
 
     def _disattiva(self, scadenza_id: str, stato: StatoScadenza) -> Scadenza:
         s = self.archivio.scadenza(scadenza_id)

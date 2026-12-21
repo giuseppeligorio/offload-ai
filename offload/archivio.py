@@ -141,7 +141,7 @@ class GestoreArchivio:
                 db.execute("SELECT count(*) FROM sqlite_master").fetchone()
             except sqlcipher3.DatabaseError as errore:
                 db.close()
-                raise PassphraseErrata("La passphrase non è corretta") from errore
+                raise PassphraseErrata("La password non è corretta") from errore
             db.row_factory = sqlcipher3.Row
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("PRAGMA secure_delete=ON")
@@ -410,4 +410,4 @@ def apri_esportazione(dati: bytes, passphrase: str) -> bytes:
     try:
         return AESGCM(_argon(passphrase, dati[16:32], giri, memoria)).decrypt(dati[32:44], dati[44:], dati[:44])
     except InvalidTag as errore:
-        raise PassphraseErrata("Passphrase errata o file modificato") from errore
+        raise PassphraseErrata("Password errata o file modificato") from errore

@@ -10,6 +10,7 @@ from dateutil.relativedelta import relativedelta
 from dateutil.rrule import rrulestr
 
 from .modelli import Direzione, Durata, Offset, Scadenza, TipoGiorni, TipoScadenza, Unita
+from .testo import senza_giorno
 
 
 @lru_cache(maxsize=64)
@@ -28,6 +29,36 @@ def _it(giorno: date) -> str:
 def _quantita(valore: int, unita: Unita) -> str:
     singolari = {Unita.GIORNI: "giorno", Unita.MESI: "mese", Unita.ANNI: "anno"}
     return f"{valore} {singolari[unita] if valore == 1 else unita.value}"
+
+
+_OGNI = {"DAILY": ("ogni giorno", "ogni {} giorni"), "WEEKLY": ("ogni settimana", "ogni {} settimane"),
+         "MONTHLY": ("ogni mese", "ogni {} mesi"), "YEARLY": ("ogni anno", "ogni {} anni")}
+_GIORNI = {"MO": "lunedì", "TU": "martedì", "WE": "mercoledì", "TH": "giovedì", "FR": "venerdì", "SA": "sabato", "SU": "domenica"}
+_MESI = ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre",
+         "novembre", "dicembre")
+
+
+def regola_in_parole(regola: str | None) -> str:
+    """«FREQ=MONTHLY;BYMONTHDAY=5» diventa «Si ripete ogni mese, il giorno 5»: le sigle non si mostrano mai."""
+    generica = "Si ripete, come scritto nel documento"
+    try:
+        parti = dict(p.split("=", 1) for p in (regola or "").upper().removeprefix("RRULE:").strip(";").split(";"))
+        una, tante = _OGNI[parti.pop("FREQ")]
+        ogni = int(parti.pop("INTERVAL", 1))
+        frase = "Si ripete " + (una if ogni == 1 else tante.format(ogni))
+        giorno, mese, settimana = parti.pop("BYMONTHDAY", None), parti.pop("BYMONTH", None), parti.pop("BYDAY", None)
+        if parti:
+            return generica
+        if settimana:
+            frase += ", di " + " e ".join(_GIORNI[g] for g in settimana.split(","))
+        if giorno:
+            frase += ", l'ultimo giorno del mese" if int(giorno) == -1 else f", il {'giorno ' if not mese else ''}{int(giorno)}"
+        if mese:
+            nome = _MESI[int(mese) - 1]
+            frase += (" di " if giorno == "-1" else " ") + nome if giorno else f", a {nome}"
+        return frase.replace("del mese di", "di")
+    except (KeyError, ValueError, IndexError):
+        return generica
 
 
 class CalcolatoreDate:
@@ -58,6 +89,8 @@ class CalcolatoreDate:
         if s.tipo == TipoScadenza.ASSOLUTA:
             return s.data
         if s.tipo == TipoScadenza.RICORRENTE:
+            if senza_giorno(s.regola_ricorrenza) and not s.data and not (s.ancora and s.ancora.data):
+                return None  # il testo dice «ogni mese» ma non quando: la data di oggi sarebbe inventata
             prossime = self.occorrenze(s, oggi or date.today(), quante=1)
             return prossime[0] if prossime else None
         if s.ancora is None or s.ancora.data is None:
@@ -98,7 +131,7 @@ class CalcolatoreDate:
         if s.tipo == TipoScadenza.ASSOLUTA:
             return "Data scritta nel documento"
         if s.tipo == TipoScadenza.RICORRENTE:
-            return f"Regola {s.regola_ricorrenza}" if s.regola_ricorrenza else "Regola non riconosciuta"
+            return regola_in_parole(s.regola_ricorrenza)
         if not s.ancora:
             return "Manca la data di partenza"
         if not s.offset:

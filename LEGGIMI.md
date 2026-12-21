@@ -12,14 +12,14 @@ Servono circa 10 GB liberi e 16 GB di RAM. Internet serve solo durante l'install
 - **macOS e Linux:** `./installa.sh`, poi `./avvia.sh`
 - **Windows:** tasto destro su `installa.ps1` > Esegui con PowerShell, poi doppio clic su `avvia.bat`
 
-Si apre il browser su `http://127.0.0.1:8765`. Al primo avvio scegli una passphrase: **se la dimentichi i dati non si recuperano**.
+Si apre il browser su `http://127.0.0.1:8765`. Al primo avvio scegli una password: **se la dimentichi i dati non si recuperano**.
 
 ## Uso
 
 1. Trascina uno o più PDF nella colonna di sinistra. Vanno bene anche scansioni e foto salvate in PDF.
-2. Apri **Da rivedere**: ogni scadenza trovata mostra data, calcolo e testo di origine. Confermala, modificala o scartala.
+2. Apri **Da rivedere**, in basso a destra: le scadenze trovate si vedono una alla volta, con data, calcolo e testo di origine. Confermala, modificala o scartala.
 3. Nella **Chat** fai domande sui documenti, oppure scrivi «Ricordami di pagare la rata il 5 marzo 2027».
-4. In **Impostazioni** attiva gli avvisi ad app chiusa. macOS chiede di autorizzare le notifiche: compaiono a nome di Python.
+4. In **Impostazioni**, nel menu in alto a destra, attiva gli avvisi ad app chiusa. macOS chiede di autorizzare le notifiche: compaiono a nome di Python.
 
 **Limite da conoscere:** se il computer non viene mai acceso, nessuna notifica può essere mostrata. Per questo puoi esportare le scadenze nel calendario del telefono.
 

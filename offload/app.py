@@ -19,10 +19,10 @@ from pydantic import BaseModel, Field, ValidationError
 
 from . import __version__, avvio_automatico
 from .archivio import ArchivioBloccato, FileManomesso, GestoreArchivio, PassphraseErrata
-from .domande import SottoGrafoDomande
+from .domande import Scambio, SottoGrafoDomande
 from .gestore_scadenze import GestoreScadenze, OperazioneNonValida
 from .llm import ModelloLocale, ModelloNonDisponibile
-from .modelli import Scadenza, StatoDocumento, StatoScadenza, TipoScadenza
+from .modelli import Risposta, Scadenza, StatoDocumento, StatoScadenza, TipoScadenza
 from .percorsi import cartella_dati, cartella_sincronizzata, disco_cifrato
 from .pipeline import PDFNonValido, PipelineIngestione, controlla_pdf
 from .rete import connessioni_esterne
@@ -136,9 +136,9 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
         percorso = request.url.path
         if percorso.startswith("/api/") and percorso not in PUBBLICHE:
             if not archivio.sbloccato:
-                return JSONResponse({"detail": "L'archivio è bloccato. Inserisci la passphrase."}, 423)
+                return JSONResponse({"detail": "L'archivio è bloccato. Inserisci la password."}, 423)
             if not hmac.compare_digest(request.cookies.get("offload_sessione", ""), sessione["token"] or "-"):
-                return JSONResponse({"detail": "Sessione non riconosciuta. Inserisci la passphrase."}, 423)
+                return JSONResponse({"detail": "Sessione non riconosciuta. Inserisci la password."}, 423)
             if not request.headers.get("x-sfondo"):
                 sessione["attivita"] = time.monotonic()
         risposta = await successivo(request)
@@ -184,7 +184,7 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
     @app.post("/api/crea")
     def crea(dati: NuovoAccesso, risposta: Response):
         if archivio.esiste:
-            raise HTTPException(409, "L'archivio esiste già: inserisci la passphrase scelta la prima volta.")
+            raise HTTPException(409, "L'archivio esiste già: inserisci la password scelta la prima volta.")
         chiave = archivio.crea(dati.passphrase)
         if dati.ricorda:
             ricorda(chiave)
@@ -193,10 +193,10 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
     @app.post("/api/sblocca")
     def sblocca(dati: Accesso, risposta: Response):
         if not archivio.esiste:
-            raise HTTPException(409, "Non c'è ancora un archivio: scegli prima una passphrase.")
+            raise HTTPException(409, "Non c'è ancora un archivio: scegli prima una password.")
         if archivio.sbloccato:
             if not archivio.verifica(dati.passphrase):
-                raise PassphraseErrata("La passphrase non è corretta")
+                raise PassphraseErrata("La password non è corretta")
         else:
             chiave = archivio.sblocca(dati.passphrase)
             if dati.ricorda:
@@ -207,7 +207,7 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
     def sblocca_portachiavi(risposta: Response):
         chiave = portachiavi.leggi()
         if chiave is None:
-            raise HTTPException(404, "Nessuna chiave nel portachiavi: usa la passphrase.")
+            raise HTTPException(404, "Nessuna chiave nel portachiavi: usa la password.")
         if not archivio.sbloccato:
             archivio.sblocca_con_chiave(chiave)
         return apri_sessione(risposta)
@@ -326,6 +326,10 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
     def ancora(id: str, dati: Giorno):
         return scheda(gestore.fornisci_ancora(id, dati.data))
 
+    @app.post("/api/scadenze/{id}/annulla-fatto")
+    def annulla_fatto(id: str, dati: Giorno):
+        return scheda(gestore.annulla_fatto(id, dati.data))
+
     @app.post("/api/scadenze/{id}/{azione}")
     def azione_scadenza(id: str, azione: str):
         azioni = {"conferma": gestore.conferma, "scarta": gestore.scarta, "annulla": gestore.annulla, "completa": gestore.completa}
@@ -342,9 +346,25 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
     def cronologia():
         return archivio.messaggi()
 
+    fase_chat = {"fase": ""}
+    assistente.domande.segnala = lambda fase: fase_chat.update(fase=fase)
+
+    def ultimo_scambio() -> Scambio | None:
+        """L'ultima risposta data davvero: se l'ultima era «non trovo», vale quella prima."""
+        recenti = archivio.messaggi()[-4:]
+        for domanda, risposta in reversed(list(zip(recenti, recenti[1:]))):
+            if domanda["ruolo"] == "utente" and risposta["ruolo"] == "offload" and (risposta["dati"] or {}).get("trovata"):
+                return Scambio(domanda=domanda["testo"], risposta=Risposta.model_validate(risposta["dati"]))
+        return None
+
+    @app.get("/api/chat/fase")
+    def fase():
+        return fase_chat
+
     @app.post("/api/chat")
     def chat(dati: Testo):
-        risposta = assistente.rispondi(dati.testo.strip())
+        fase_chat["fase"] = ""
+        risposta = assistente.rispondi(dati.testo.strip(), ultimo_scambio())
         for s in risposta.scadenze:
             if s.documento_id is None and s.stato in DA_RIVEDERE:
                 archivio.salva_scadenza(s)  # solo una bozza da rivedere, mai un evento

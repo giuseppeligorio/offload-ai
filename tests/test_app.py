@@ -235,3 +235,18 @@ s = socket.create_server(("127.0.0.1", 0)); socket.create_connection(s.getsockna
 """
     r = subprocess.run([sys.executable, "-c", codice], capture_output=True, text=True, timeout=30)
     assert r.stdout.split("\n")[:5] == ["bloccata"] * 4 + ["locale ok"], r.stderr
+
+
+def test_domanda_che_si_riferisce_alla_risposta_di_prima(client, app, monkeypatch):
+    """Lo scambio precedente arriva al modello solo se la domanda vi si riferisce, con gli stessi paragrafi."""
+    carica(client, app, "Luce.pdf", pdf(BOLLETTA))
+    visti = []
+
+    def modello(self, classe, messaggi, **_):
+        visti.append(messaggi)
+        return RispostaModello(trovata=True, fonti=[1], risposta="Sì, è scritto nella bolletta")
+    monkeypatch.setattr(ModelloFinto, "strutturato", modello)
+    for testo in ("Chi manda la bolletta?", "Quanto consumo?", "ma questo è sicuro?"):
+        assert client.post("/api/chat", json={"testo": testo}).json()["trovata"]
+    assert "<scambio>" not in visti[0][-1]["content"] and "<scambio>" not in visti[1][-1]["content"]
+    assert "Domanda: Quanto consumo?" in visti[2][-1]["content"] and "scambio precedente" in visti[2][0]["content"]

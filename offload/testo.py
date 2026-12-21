@@ -81,13 +81,13 @@ def regola_da_testo(testo: str) -> str | None:
         regola = f"FREQ={frequenza}" + (f";INTERVAL={intervallo}" if intervallo > 1 else "")
         if frequenza == "MONTHLY":
             m = _RE_GIORNO_MESE.search(minuscolo)
-            if m:
+            if re.search(r"ultimo\s+giorno|fine\s+(?:del\s+)?mese|fine\s+di\s+ogni\s+mese", minuscolo):
+                regola += ";BYMONTHDAY=-1"
+            elif m:
                 g = m["a"] or m["b"]
                 n = int(g) if g.isdigit() else 1 if g == "primo" else NUMERI.get(g, 0)
                 if 1 <= n <= 31:
                     regola += f";BYMONTHDAY={n}"
-            elif "ultimo giorno" in minuscolo or "fine mese" in minuscolo:
-                regola += ";BYMONTHDAY=-1"
         elif frequenza == "YEARLY":
             m = re.search(rf"(\d{{1,2}}|primo)\s*[°º]?\s+({'|'.join(MESI)})", minuscolo)
             if m:
@@ -95,3 +95,47 @@ def regola_da_testo(testo: str) -> str | None:
                 regola += f";BYMONTH={MESI.index(m[2]) + 1};BYMONTHDAY={g}"
         return regola
     return None
+
+
+_PERIODICO = re.compile(r"\bogni\b|\bciascun|mensil|bimestr|trimestr|quadrimestr|semestr|\bannu|settiman|periodic"
+                        r"|\bal mese\b|\ball['’]anno\b|\brate\b", re.IGNORECASE)
+_VARIAZIONE = re.compile(r"\bpass(?:a|erà|ano|eranno)\s+da\b|\baument\w+\s+(?:da|a|di)\b", re.IGNORECASE)
+
+
+def parla_di_ripetizione(testo: str) -> bool:
+    """Vero se il testo dice che qualcosa si ripete, e non solo che un prezzo cambia."""
+    return bool(_PERIODICO.search(testo)) and not _VARIAZIONE.search(testo)
+
+
+def senza_giorno(regola: str | None) -> bool:
+    """«Ogni mese» non basta per sapere quando: manca il giorno."""
+    return not re.search(r"BYMONTHDAY|BYDAY|BYYEARDAY", regola or "")
+
+
+_CIFRA = r"(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{2}))?(?!\d)"
+_IMPORTO = re.compile(rf"(?:euro|€)\s*{_CIFRA}|(?<![\d.,]){_CIFRA}\s*(?:euro\b|€)", re.IGNORECASE)
+_RATA = re.compile(rf"\brat[ae]\b[^.;\d]{{0,30}}?(?:euro|€)\s*{_CIFRA}", re.IGNORECASE)
+_NON_SPESA = re.compile(r"\bmora\b|penal|sanzion|interess|cauzion|franchigi|massimal|acconto", re.IGNORECASE)
+
+
+def _centesimi(m: re.Match) -> int:
+    intero, decimali = [g for g in m.groups() if g is not None][0], next((g for g in m.groups()[1::2] if g), "00")
+    return int(intero.replace(".", "")) * 100 + int(decimali)
+
+
+def importo_della_scadenza(testo: str, giorno: date | None) -> int | None:
+    """Importo in centesimi scritto nella frase della scadenza. Se non è uno solo non si indovina: None."""
+    frasi = [f for f in re.split(r"(?<=[.;])\s+(?=[A-ZÈÀ])", re.sub(r"\s+", " ", testo)) if not _NON_SPESA.search(f)]
+    sue = [f for f in frasi if (giorno and giorno in trova_date(f)) or (not giorno and regola_da_testo(f))]
+    for gruppo in (sue, frasi):  # prima la frase con la data, poi tutto il paragrafo
+        for schema in (_RATA, _IMPORTO):
+            valori = {_centesimi(m) for f in gruppo for m in schema.finditer(f)}
+            if len(valori) == 1:
+                return valori.pop()
+            if len(valori) > 1 and schema is _IMPORTO:
+                return None
+    return None
+
+
+def in_euro(centesimi: int) -> str:
+    return f"{centesimi / 100:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")

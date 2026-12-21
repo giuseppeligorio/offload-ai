@@ -12,10 +12,10 @@
   <form id="modulo-accesso">
     <h1>Offload</h1>
     <p id="testo-accesso"></p>
-    <label for="passphrase">Passphrase</label>
-    <input id="passphrase" type="password" autocomplete="off" required>
+    <label for="passphrase">Password</label>
+    <div class="segreta"><input id="passphrase" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required><button id="mostra" type="button" class="occhio" aria-label="Mostra la password" aria-pressed="false" title="Mostra la password"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="barra" d="M4 4l16 16"/></svg></button></div>
     <div id="solo-creazione" hidden>
-      <label for="ripeti">Ripeti la passphrase</label>
+      <label for="ripeti">Ripeti la password</label>
       <input id="ripeti" type="password" autocomplete="off">
       <p class="attenzione"><strong>Conservala bene.</strong> Se la dimentichi, i tuoi dati non si possono recuperare: nessuno, nemmeno noi, può aprire l'archivio.</p>
     </div>
@@ -32,59 +32,76 @@
     <strong class="marchio">Offload</strong>
     <form id="modulo-ricerca" role="search">
       <label for="ricerca" class="nascosto">Cerca</label>
-      <input id="ricerca" type="search" placeholder="Cerca in documenti, scadenze, chat" autocomplete="off">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+      <input id="ricerca" type="search" placeholder="Cerca" title="Cerca in documenti, scadenze e chat" autocomplete="off">
       <div id="risultati" hidden></div>
     </form>
-    <span id="locale" role="status"></span>
-    <button id="apri-impostazioni">Impostazioni</button>
-    <button id="blocca">Blocca</button>
+    <div class="menu-app">
+      <button id="apri-menu" class="tondo" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg><span id="allarme" hidden>Connessione esterna</span></button>
+      <div id="menu" hidden>
+        <p id="locale" role="status"></p>
+        <button id="apri-impostazioni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Impostazioni</button>
+        <button id="blocca"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="arco" d="M8 11V7.5a4 4 0 0 1 8 0V11"/><rect x="5.5" y="11" width="13" height="9" rx="2.5"/></svg>Blocca</button>
+      </div>
+    </div>
   </header>
-  <p id="avviso-modello" class="fascia" role="status" hidden></p>
   <div class="colonne">
     <section id="colonna-documenti" aria-labelledby="t-documenti">
-      <h2 id="t-documenti">Documenti</h2>
-      <div class="filtri">
-        <label class="nascosto" for="filtro-tipo">Tipo</label>
-        <select id="filtro-tipo"><option value="">Ogni tipo</option></select>
-        <label class="nascosto" for="filtro-anno">Anno</label>
-        <select id="filtro-anno"><option value="">Ogni anno</option></select>
+      <div class="scorre">
+        <div class="testa"><h2 id="t-documenti">Documenti</h2>
+          <select id="ordine" class="discreta" aria-label="Ordina i documenti" title="Ordina i documenti" hidden>
+            <option value="recenti">Caricamento</option><option value="nome">Nome</option><option value="tipo">Tipo</option><option value="anno">Anno</option></select>
+          <button id="verso" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+        <ul id="documenti"></ul>
+        <div class="filtri">
+          <label class="nascosto" for="filtro-tipo">Tipo</label>
+          <select id="filtro-tipo"><option value="">Ogni tipo</option></select>
+          <label class="nascosto" for="filtro-anno">Anno</label>
+          <select id="filtro-anno"><option value="">Ogni anno</option></select>
+        </div>
       </div>
-      <ul id="documenti"></ul>
-      <button id="aggiungi" class="zona"><strong>Aggiungi PDF</strong><span>oppure trascinali qui</span></button>
+      <button id="aggiungi" class="zona"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Aggiungi PDF<small>o trascinali qui</small></span></button>
       <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
     </section>
 
     <section id="centro">
-      <div class="schede" role="tablist">
-        <button role="tab" id="scheda-chat" aria-controls="chat" aria-selected="true">Chat</button>
-        <button role="tab" id="scheda-inbox" aria-controls="inbox" aria-selected="false">Da rivedere <span id="conteggio">0</span></button>
-      </div>
-      <div id="chat" role="tabpanel" aria-labelledby="scheda-chat">
+      <p id="avviso-modello" class="fascia" role="status" hidden></p>
+      <div id="chat">
         <div id="messaggi" aria-live="polite"></div>
-        <div id="suggerite"></div>
-        <form id="modulo-chat">
-          <label class="nascosto" for="messaggio">Messaggio</label>
-          <input id="messaggio" placeholder="Scrivi un messaggio" autocomplete="off" maxlength="2000">
-          <button class="primario">Invia</button>
-        </form>
+        <div class="piede">
+          <div id="suggerite"></div>
+          <form id="modulo-chat">
+            <label class="nascosto" for="messaggio">Messaggio</label>
+            <input id="messaggio" placeholder="Scrivi un messaggio" autocomplete="off" maxlength="2000">
+            <button id="invia" aria-label="Invia" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          </form>
+        </div>
       </div>
-      <div id="inbox" role="tabpanel" aria-labelledby="scheda-inbox" hidden>
+      <div id="inbox" hidden>
+        <div class="testa-inbox"><button id="torna-chat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Chat</button><h2>Da rivedere</h2>
+          <div id="sfoglia" hidden><button id="scheda-prima" aria-label="Scheda precedente"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><span id="posizione" aria-live="polite"></span><button id="scheda-dopo" aria-label="Scheda successiva"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
         <div id="proposte"></div>
         <p id="legale"></p>
       </div>
     </section>
 
     <section id="colonna-scadenze" aria-labelledby="t-scadenze">
-      <h2 id="t-scadenze">Prossime scadenze</h2>
-      <ul id="prossime"></ul>
-      <div id="calendario"></div>
-      <button id="esporta-ics">Esporta nel calendario del telefono</button>
+      <div class="scorre fissa">
+        <div class="testa"><h2 id="t-scadenze">Prossime scadenze</h2>
+          <div id="colori" role="group" aria-label="Filtra per urgenza" hidden></div></div>
+        <ul id="prossime"></ul>
+        <div id="calendario"></div>
+        <button id="esporta-ics" class="link">Esporta nel calendario del telefono</button>
+      </div>
+      <button id="apri-inbox"><span>Da rivedere</span><span id="conteggio">0</span></button>
     </section>
   </div>
+  <div id="rilascia" aria-hidden="true"><p>Lascia qui i PDF</p></div>
 </div>
 
 <dialog id="finestra"></dialog>
 <div id="avvisi" role="status" aria-live="polite"></div>
+<script src="moto.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

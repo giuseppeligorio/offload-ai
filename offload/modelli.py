@@ -169,6 +169,16 @@ class Citazione(BaseModel):
     evidenza: Evidenza
 
 
+class Spesa(BaseModel):
+    """Una riga dell'elenco «Spese del mese»."""
+
+    scadenza_id: str
+    descrizione: str
+    data: date
+    importo: str | None = None  # come si legge: "148,00"
+    nota: str = ""
+
+
 class Risposta(BaseModel):
     testo: str
     trovata: bool
@@ -177,3 +187,4 @@ class Risposta(BaseModel):
     interpretazione: str = ""
     alternative: list[str] = Field(default_factory=list)
     scadenze: list[Scadenza] = Field(default_factory=list)
+    spese: list[Spesa] = Field(default_factory=list)

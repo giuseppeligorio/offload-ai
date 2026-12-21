@@ -107,8 +107,7 @@ def documenti() -> list[dict]:
         ("Proroga", "In mancanza di disdetta, da inviarsi almeno tre mesi prima della scadenza, il contratto si rinnova automaticamente per un uguale periodo di dodici mesi."),
         ("Corrispettivo", "Il canone mensile è di euro 420,00 e va corrisposto anticipatamente entro il giorno cinque di ciascun mese."),
         ("Recesso", "La conduttrice può recedere per gravi motivi, dandone avviso al locatore con almeno 30 giorni di anticipo."), SPESE],
-        [rin("2027-08-31", 3, "mesi", "2027-05-31", 1, "si rinnova automaticamente"), ric("FREQ=MONTHLY;BYMONTHDAY=5", 1, "giorno cinque di ciascun mese"),
-         rel("recesso", 30, "giorni", 1, "almeno 30 giorni di anticipo", "CONDIZIONATA", "disdetta", direzione="prima")],
+        [rin("2027-08-31", 3, "mesi", "2027-05-31", 1, "si rinnova automaticamente"), ric("FREQ=MONTHLY;BYMONTHDAY=5", 1, "giorno cinque di ciascun mese")],  # il recesso libero è un'informazione, non una scadenza
         [("Quanto costa al mese la stanza di Bologna?", "420,00 euro"), ("In che via si trova la stanza di Bologna?", "Via Zamboni 40"), ("Con quanto anticipo posso lasciare la stanza di Bologna per gravi motivi?", "30 giorni")]))
     D.append(d("Box auto via Tevere", "Locazione di box auto", [
         "Oggetto della locazione è il box numero 17 al piano interrato di via Tevere 8, di proprietà della società Autorimesse Tevere S.r.l.",

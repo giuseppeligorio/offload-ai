@@ -91,3 +91,17 @@ def test_tempo_di_calcolo(crea_scadenza):
         C.calcola(s)
         tempi.append(time.perf_counter() - inizio)
     assert sorted(tempi)[190] < 0.1
+
+
+@pytest.mark.parametrize("regola, frase", [
+    ("FREQ=MONTHLY;BYMONTHDAY=5", "Si ripete ogni mese, il giorno 5"),
+    ("FREQ=MONTHLY;INTERVAL=2;BYMONTHDAY=20", "Si ripete ogni 2 mesi, il giorno 20"),
+    ("FREQ=MONTHLY;BYMONTHDAY=-1", "Si ripete ogni mese, l'ultimo giorno del mese"),
+    ("FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=16", "Si ripete ogni anno, il 16 giugno"),
+    ("FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1", "Si ripete ogni anno, l'ultimo giorno di febbraio"),
+    ("FREQ=WEEKLY;BYDAY=MO,TH", "Si ripete ogni settimana, di lunedì e giovedì"),
+    ("FREQ=MONTHLY;BYSETPOS=1;BYDAY=MO", "Si ripete, come scritto nel documento"),
+    ("boh", "Si ripete, come scritto nel documento"), (None, "Si ripete, come scritto nel documento")])
+def test_regola_senza_sigle(regola, frase):
+    from offload.calcolatore_date import regola_in_parole
+    assert regola_in_parole(regola) == frase

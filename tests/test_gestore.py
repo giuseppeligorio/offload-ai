@@ -121,3 +121,26 @@ def test_ics_conforme(gestore, archivio, crea_scadenza):
     assert per_uid[b.id]["RRULE"].to_ical() == b"FREQ=MONTHLY;BYMONTHDAY=5"
     assert all(len(r) <= 75 for r in dati.split(b"\r\n")) and b"\n" not in dati.replace(b"\r\n", b"")
     assert b"Disdetta" not in gestore.esporta_ics(titoli_generici=True)
+
+
+@pytest.mark.parametrize("regola, prima, dopo", [("FREQ=MONTHLY;BYMONTHDAY=5", date(2027, 1, 5), date(2027, 2, 5)),
+                                                 ("FREQ=MONTHLY", date(2027, 1, 7), date(2027, 2, 7))])
+def test_annulla_fatto_di_una_ricorrente(gestore, archivio, crea_scadenza, regola, prima, dopo):
+    s = salva(archivio, crea_scadenza(tipo="RICORRENTE", categoria="pagamento", regola_ricorrenza=regola,
+                                      data=None, data_calcolata=prima.isoformat(), stato="confermata"))
+    assert gestore.completa(s.id).data_calcolata == dopo
+    with pytest.raises(OperazioneNonValida):
+        gestore.annulla_fatto(s.id, date(2026, 12, 25))
+    assert gestore.annulla_fatto(s.id, prima).data_calcolata == prima
+    assert archivio.scadenza(s.id).stato == "confermata"
+
+
+def test_ricorrenza_senza_giorno_si_completa_con_la_data(archivio, gestore, crea_scadenza):
+    s = crea_scadenza(tipo="RICORRENTE", categoria="pagamento", regola_ricorrenza="FREQ=MONTHLY")
+    gestore.sottografo.ricalcola(s, date(2026, 12, 21))
+    archivio.salva_scadenza(s)
+    assert s.stato == "in_attesa_ancora" and gestore.anteprima(s) == []
+    giorno = date(2026, 12, 31)
+    s = gestore.fornisci_ancora(s.id, giorno)
+    assert s.stato == "proposta" and s.data_calcolata == giorno
+    assert gestore.conferma(s.id).stato == "confermata" and len(gestore.anteprima(s)) >= 7
