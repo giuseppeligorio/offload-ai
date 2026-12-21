@@ -83,7 +83,7 @@ def test_fatto_dalla_notifica_ad_archivio_bloccato(gestore, archivio, crea_scade
 
 
 def _bolletta(archivio, crea_scadenza, n, scade, fornitore="Energia Chiara S.p.A."):
-    doc = archivio.salva_documento(b"%PDF", f"Luce {n}.pdf")
+    doc = archivio.salva_documento(f"%PDF {fornitore} {n}".encode(), f"Luce {n}.pdf")
     doc.tipo, doc.fornitore = "bolletta", fornitore
     p = Paragrafo(documento_id=doc.id, ordine=0, testo="x", numero_pagina=1)
     s = crea_scadenza(documento_id=doc.id, categoria="pagamento", data=scade, data_calcolata=scade)

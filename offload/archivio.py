@@ -52,6 +52,12 @@ MEMORIA_KIB = 256 * 1024
 SECONDI_KDF = 0.6  # RS-12.7 chiede almeno 0,5 s per tentativo
 
 
+class DocumentoGiaPresente(Exception):
+    def __init__(self, documento: Documento):
+        super().__init__(f"«{documento.nome}» è già nell'archivio")
+        self.documento = documento
+
+
 class ArchivioBloccato(Exception):
     pass
 
@@ -180,6 +186,8 @@ class GestoreArchivio:
     def salva_documento(self, pdf: bytes, nome: str) -> Documento:
         with self._lucchetto:
             db = self._conn()
+            if uguale := self._doppione(pdf):
+                raise DocumentoGiaPresente(uguale)
             doc = Documento(nome=nome)
             chiave = AESGCM.generate_key(256)
             nonce = os.urandom(12)
@@ -192,6 +200,16 @@ class GestoreArchivio:
             with db:
                 db.execute("INSERT INTO documenti VALUES(?,?,?)", (doc.id, doc.model_dump_json(), cifrata))
             return doc
+
+    def _doppione(self, pdf: bytes) -> Documento | None:
+        """Lo stesso file, anche con un altro nome. Si decifrano solo i documenti con la stessa lunghezza."""
+        for doc in self.documenti():
+            try:
+                if self._percorso_file(doc.id).stat().st_size == len(pdf) + 28 and self.leggi_pdf(doc.id) == pdf:  # 12 di nonce, 16 di controllo
+                    return doc
+            except (FileManomesso, FileNotFoundError):
+                continue
+        return None
 
     def _percorso_file(self, documento_id: str) -> Path:
         return self.cartella / "file" / f"{documento_id}.bin"

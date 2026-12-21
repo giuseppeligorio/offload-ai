@@ -272,3 +272,19 @@ def test_ogni_avvio_apre_una_chat_pulita_e_conserva_le_vecchie(client, app, tmp_
         assert vecchia["id"] in [x["conversazione"] for x in c.post("/api/ricerca", json={"testo": "chi manda"}).json()["chat"]]
         c.delete("/api/chat")
         assert c.get("/api/chat/cronologia").json() == []
+
+
+def test_lo_stesso_documento_non_si_aggiunge_due_volte(client, app):
+    dati = pdf(BOLLETTA)
+    primo = carica(client, app, "Luce.pdf", dati)
+    assert primo["accettato"]
+    stesso, copia = carica(client, app, "Luce.pdf", dati), carica(client, app, "Luce (1).pdf", dati)
+    assert not stesso["accettato"] and stesso["doppione"] == copia["doppione"] == primo["id"]
+    assert "Luce.pdf" in copia["motivo"] and len(client.get("/api/documenti").json()) == 1
+    altra = pdf(BOLLETTA.replace("84,20", "91,70"))  # stesso nome, contenuto diverso: è un altro documento
+    assert carica(client, app, "Luce.pdf", altra)["accettato"]
+    insieme = client.post("/api/documenti", files=[("files", (n, pdf("Un testo nuovo."), "application/pdf")) for n in ("a.pdf", "b.pdf")]).json()
+    app.state.pipeline.attendi()
+    client.delete(f"/api/documenti/{primo['id']}")
+    assert carica(client, app, "Luce.pdf", dati)["accettato"]  # eliminato, si può aggiungere di nuovo
+    assert insieme[0]["accettato"]

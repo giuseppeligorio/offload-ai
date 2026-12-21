@@ -57,7 +57,7 @@ function scarica(blob, nome) {
 function apriFinestra(contenuto, larga) {
   const f = $('#finestra'); f.className = larga ? 'larga' : ''; f.replaceChildren(contenuto);
   if (!f.open) { f.tabIndex = -1; f.showModal(); Moto.apri(f, origine); }
-  if (document.activeElement?.tagName === 'BUTTON') f.focus();  // niente contorno sul primo pulsante se nessuno sta usando la tastiera
+  if (document.activeElement?.matches('button,[type=checkbox]')) f.focus();  // niente contorno sul primo pulsante o sulla prima casella; con Tab ci si arriva comunque
 }
 let origine = null;  // il punto toccato per ultimo: le finestre nascono da lì e ci tornano
 addEventListener('click', e => { origine = e.target.closest('button')?.getBoundingClientRect() ?? null; }, true);
@@ -181,8 +181,13 @@ const carica = prova(async file => {
   if (!file.length) return;
   const f = new FormData(); for (const x of file) f.append('files', x);
   const esiti = await api('documenti', { metodo: 'POST', file: f });
-  for (const e of esiti.filter(e => !e.accettato)) avvisa(`${e.nome}: ${e.motivo}`, null, 14000);
   await aggiorna();
+  const doppi = esiti.filter(e => e.doppione);
+  for (const e of esiti.filter(e => !e.accettato && (!e.doppione || doppi.length < 3))) {
+    const pronto = e.doppione && stato.documenti.find(d => d.id === e.doppione)?.stato === 'pronto';
+    avvisa(`${e.nome}: ${e.motivo}`, pronto ? { nome: 'Apri', fai: () => apriDocumento(e.doppione) } : null, 14000);
+  }
+  if (doppi.length > 2) avvisa(`${doppi.length} documenti c'erano già, non li ho aggiunti di nuovo.`, null, 14000);
 });
 $('#aggiungi').onclick = () => $('#file').click();
 $('#file').onchange = e => { carica([...e.target.files]); e.target.value = ''; };
@@ -376,13 +381,18 @@ function disegnaCalendario() {
   $('#calendario').replaceChildren(el('div', { class: 'mese' }, el('button', { onclick: sposta(-1), 'aria-label': 'Mese precedente' }, '‹'), el('strong', {}, m.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })), el('button', { onclick: sposta(1), 'aria-label': 'Mese successivo' }, '›')),
     el('div', { class: 'giorni' }, ['lu', 'ma', 'me', 'gi', 've', 'sa', 'do'].map(g => el('span', { class: 'tenue' }, g)), Array.from({ length: vuoti }, () => el('span')),
       Array.from({ length: quanti }, (_, i) => { const d = isoLocale(new Date(m.getFullYear(), m.getMonth(), i + 1)), l = e.get(d), c = d === ora ? ' oggi' : '';
-        return l ? el('button', { 'data-g': d, class: (d < ora ? 'passato' : 'evento') + c, title: l.map(x => x.t).join('\n'), 'aria-label': `${i + 1}: ${l.map(x => x.t).join(', ')}`, onclick: () => l.length === 1 ? apriScheda(l[0].s.id) : apriFinestra(el('div', { class: 'dentro' }, el('h3', {}, it(d)), l.map(x => el('button', { onclick: () => apriScheda(x.s.id) }, x.t)), el('div', { class: 'azioni' }, el('button', { onclick: chiudi }, 'Chiudi')))) }, String(i + 1)) : el('span', { class: c }, String(i + 1)); })));
+        return l ? el('button', { 'data-g': d, class: (d < ora ? 'passato' : 'evento') + c, title: l.map(x => x.t).join('\n'), 'aria-label': `${i + 1}: ${l.map(x => x.t).join(', ')}`, onclick: () => l.length === 1 ? apriScheda(l[0].s.id) : apriGiorno(d) }, String(i + 1), el('span', { class: 'punti' }, l.slice(0, 3).map(() => el('i')))) : el('span', { class: c }, String(i + 1)); })));
 }
-const apriScheda = prova(async id => {
+// Le scadenze di uno stesso giorno: da ognuna si torna qui.
+function apriGiorno(d) {
+  const l = eventi().get(d); if (!l) return chiudi();
+  apriFinestra(el('div', { class: 'dentro' }, el('h3', {}, it(d)), el('div', { class: 'vecchie' }, l.map(x => el('button', { onclick: () => apriScheda(x.s.id, d) }, x.t))), el('div', { class: 'azioni' }, el('button', { class: 'primario', onclick: chiudi }, 'Chiudi'))));
+}
+const apriScheda = prova(async (id, dalGiorno) => {
   const s = await api('scadenze/' + id);
   if (['proposta', 'in_attesa_ancora'].includes(s.stato)) { chiudi(); revisione.corrente = id; await aggiorna(); disegnaProposte(); return vai('inbox'); }
   const corpo = el('div', { class: 'dentro' }), stati = { confermata: 'Confermata', scartata: 'Scartata', completata: 'Completata' };
-  const disegna = () => corpo.replaceChildren(...[el('h3', {}, s.descrizione), el('p', { class: 'data' }, it(s.data_calcolata)), el('p', { class: 'tenue' }, `${stati[s.stato]}. ${s.documento}`), s.conseguenza && el('p', {}, s.conseguenza), linea(s), el('p', {}, s.calcolo), s.avvisi.map(a => el('p', { class: 'bassa' }, ' ' + a)), el('blockquote', {}, s.evidenza.testo_blocco),
+  const disegna = () => corpo.replaceChildren(...[dalGiorno && el('button', { class: 'link', onclick: () => apriGiorno(dalGiorno) }, `‹ Tutte quelle del ${it(dalGiorno)}`), el('h3', {}, s.descrizione), el('p', { class: 'data' }, it(s.data_calcolata)), el('p', { class: 'tenue' }, `${stati[s.stato]}. ${s.documento}`), s.conseguenza && el('p', {}, s.conseguenza), linea(s), el('p', {}, s.calcolo), s.avvisi.map(a => el('p', { class: 'bassa' }, ' ' + a)), el('blockquote', {}, s.evidenza.testo_blocco),
     s.documento_id && el('button', { class: 'link', onclick: () => apriDocumento(s.documento_id, s.evidenza.pagina, s.evidenza.paragrafo_id) }, `Apri a pagina ${s.evidenza.pagina}`),
     el('div', { class: 'azioni' }, s.stato === 'confermata' ? [el('button', { onclick: () => corpo.replaceChildren(el('h3', {}, 'Modifica'), modulo(s, chiudi)) }, 'Modifica'), el('button', { onclick: prova(async () => { await agisci(s, 'annulla')(); chiudi(); avvisa('Tolta dal calendario: è di nuovo tra quelle da rivedere.'); }) }, 'Togli dal calendario')] : el('button', { onclick: prova(async () => { await agisci(s, 'annulla')(); chiudi(); vai('inbox'); }) }, 'Riporta tra quelle da rivedere'), el('button', { class: 'primario', onclick: chiudi }, 'Chiudi'))].flat().filter(Boolean));
   disegna(); apriFinestra(corpo);

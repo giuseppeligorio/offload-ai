@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ValidationError
 
 from . import __version__, avvio_automatico
-from .archivio import ArchivioBloccato, FileManomesso, GestoreArchivio, PassphraseErrata
+from .archivio import ArchivioBloccato, DocumentoGiaPresente, FileManomesso, GestoreArchivio, PassphraseErrata
 from .domande import Scambio, SottoGrafoDomande
 from .gestore_scadenze import GestoreScadenze, OperazioneNonValida
 from .llm import ModelloLocale, ModelloNonDisponibile
@@ -243,7 +243,14 @@ def crea_app(cartella: Path | None = None, modello: ModelloLocale | None = None,
             except PDFNonValido as errore:
                 esiti.append({"nome": nome, "accettato": False, "motivo": str(errore)})
                 continue
-            doc = archivio.salva_documento(dati, nome)
+            try:
+                doc = archivio.salva_documento(dati, nome)
+            except DocumentoGiaPresente as errore:
+                gia = errore.documento
+                motivo = "c'è già" if gia.nome == nome else f"c'è già con il nome «{gia.nome}»"
+                motivo += ". La lettura non era riuscita: premi «Riprova» nell'elenco." if gia.stato == StatoDocumento.ERRORE else ", non l'ho aggiunto di nuovo."
+                esiti.append({"nome": nome, "accettato": False, "motivo": motivo, "doppione": gia.id})
+                continue
             pipeline.accoda(doc.id)
             esiti.append({"nome": nome, "accettato": True, "id": doc.id})
         return esiti

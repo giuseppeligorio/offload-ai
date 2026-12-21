@@ -153,7 +153,9 @@ body.trascina #rilascia{opacity:1}body.trascina #rilascia p{transform:none}
 .giorni{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:24px repeat(6,32px);justify-items:center;row-gap:2px;font-size:14px;font-variant-numeric:tabular-nums}
 .giorni>*{width:32px;height:32px;display:grid;place-items:center;padding:0;border-radius:50%;background:none;position:relative}.giorni .tenue{height:24px;font-size:12px}
 .giorni .oggi{background:var(--verde);color:var(--su-verde);font-weight:600}
-.giorni .evento,.giorni .passato{font-weight:600}.giorni .evento::after,.giorni .passato::after{content:"";position:absolute;bottom:2px;width:5px;height:5px;border-radius:50%;background:var(--verde)}.giorni .passato::after{background:var(--bassa)}.giorni .oggi::after{background:var(--su-verde)!important}
+.giorni .evento,.giorni .passato{font-weight:600}
+/* Un pallino per ogni scadenza del giorno, al massimo tre */
+.punti{position:absolute;bottom:2px;left:0;right:0;display:flex;justify-content:center;gap:2px;color:var(--verde)}.punti i{width:5px;height:5px;border-radius:50%;background:currentColor}.passato .punti{color:var(--bassa)}.oggi .punti{color:var(--su-verde)}
 #esporta-ics{padding:0;font-size:14px;align-self:flex-start}
 #apri-inbox{display:flex;align-items:center;justify-content:space-between;font-weight:600}
 #conteggio{min-width:24px;padding:0 7px;line-height:24px;border-radius:12px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;background:var(--tocco)}
