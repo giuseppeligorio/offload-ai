@@ -110,9 +110,12 @@ class GestoreScadenze:
         return prossime[0] if prossime else None
 
     def annulla_fatto(self, scadenza_id: str, giorno: date) -> Scadenza:
-        """Una scadenza che si ripete, segnata come fatta per sbaglio, torna alla data di prima (RS-7.8)."""
+        """Una scadenza segnata come fatta per sbaglio torna tra le prossime, già confermata e con i suoi promemoria (RS-7.8).
+        Se si ripete, torna alla data di prima."""
         s = self.archivio.scadenza(scadenza_id)
-        if s.stato != StatoScadenza.CONFERMATA or s.tipo != TipoScadenza.RICORRENTE or self._successiva(s, giorno) != s.data_calcolata:
+        if s.stato == StatoScadenza.COMPLETATA and s.data_calcolata == giorno:
+            s.stato = StatoScadenza.CONFERMATA
+        elif s.stato != StatoScadenza.CONFERMATA or s.tipo != TipoScadenza.RICORRENTE or self._successiva(s, giorno) != s.data_calcolata:
             raise OperazioneNonValida("Non si può più annullare: la scadenza è cambiata nel frattempo.")
         s.data_calcolata = giorno
         self.archivio.salva_scadenza(s)

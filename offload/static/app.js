@@ -271,8 +271,8 @@ const giornoNelMese = iso => $(`#calendario [data-g="${iso}"]`);
 const conferma = s => prova(async () => { const r = await decidi(s, 'conferma', (copia, r) => Moto.vola(copia, giornoNelMese(r.data_calcolata)))(); if (r) annullabile(s, `Nel calendario: ${r.descrizione}, ${it(r.data_calcolata)}. Avvisi: ${quandoAvvisa(r)}.`); });
 const fatta = prova(async s => {
   const r = await agisci(s, 'completa')(); if (!r) return;
-  if (s.tipo !== 'RICORRENTE') return annullabile(s, 'Segnata come fatta.');
-  avvisa(`Fatta quella del ${it(s.data_calcolata)}. La prossima è il ${it(r.data_calcolata)}.`, { nome: 'Annulla', fai: prova(async () => { await api(`scadenze/${s.id}/annulla-fatto`, { metodo: 'POST', dati: { data: s.data_calcolata } }); await aggiorna(); }) }, 14000);
+  const testo = r.stato === 'completata' ? 'Segnata come fatta.' : `Fatta quella del ${it(s.data_calcolata)}. La prossima è il ${it(r.data_calcolata)}.`;
+  avvisa(testo, { nome: 'Annulla', fai: prova(async () => { await api(`scadenze/${s.id}/annulla-fatto`, { metodo: 'POST', dati: { data: s.data_calcolata } }); await aggiorna(); }) }, 14000);
 });
 const scarta = s => prova(async () => { if (await decidi(s, 'scarta', copia => Moto.togli(copia))()) annullabile(s, 'Proposta scartata.'); });
 function modulo(s, fine) {

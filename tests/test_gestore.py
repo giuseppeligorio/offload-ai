@@ -144,3 +144,15 @@ def test_ricorrenza_senza_giorno_si_completa_con_la_data(archivio, gestore, crea
     s = gestore.fornisci_ancora(s.id, giorno)
     assert s.stato == "proposta" and s.data_calcolata == giorno
     assert gestore.conferma(s.id).stato == "confermata" and len(gestore.anteprima(s)) >= 7
+
+
+def test_annullare_fatta_la_riporta_tra_le_prossime(gestore, archivio, crea_scadenza):
+    s = salva(archivio, crea_scadenza(categoria="pagamento", data="2027-03-18", data_calcolata="2027-03-18"))
+    gestore.conferma(s.id)
+    prima = [p.istante for p in archivio.promemoria(s.id)]
+    assert gestore.completa(s.id).stato == "completata" and archivio.promemoria(s.id) == []
+    with pytest.raises(OperazioneNonValida):
+        gestore.annulla_fatto(s.id, date(2027, 3, 19))
+    s = gestore.annulla_fatto(s.id, date(2027, 3, 18))
+    assert (s.stato, s.data_calcolata) == ("confermata", date(2027, 3, 18))
+    assert prima and [p.istante for p in archivio.promemoria(s.id)] == prima
