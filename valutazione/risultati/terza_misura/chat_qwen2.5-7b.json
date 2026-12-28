@@ -1,0 +1,2019 @@
+{
+  "eseguito": "2026-12-21T13:23:03",
+  "modello": "qwen2.5:7b",
+  "metriche": {
+    "recall@5": {
+      "conteggio": "70/71",
+      "valore": 0.986,
+      "ic95": [
+        0.924,
+        0.998
+      ]
+    },
+    "mrr": 0.967,
+    "risposte_corrette_controllo_automatico": {
+      "conteggio": "64/71",
+      "valore": 0.901,
+      "ic95": [
+        0.81,
+        0.951
+      ]
+    },
+    "citazioni_dal_documento_giusto": {
+      "conteggio": "78/86",
+      "valore": 0.907,
+      "ic95": [
+        0.827,
+        0.952
+      ]
+    },
+    "cifre_della_risposta_presenti_nelle_fonti": {
+      "conteggio": "70/70",
+      "valore": 1.0,
+      "ic95": [
+        0.948,
+        1.0
+      ]
+    },
+    "astensione_corretta": {
+      "conteggio": "15/16",
+      "valore": 0.938,
+      "ic95": [
+        0.717,
+        0.989
+      ]
+    },
+    "secondi": {
+      "mediana": 1.51,
+      "p95": 2.45,
+      "entro_5_s": {
+        "conteggio": "87/87",
+        "valore": 1.0,
+        "ic95": [
+          0.958,
+          1.0
+        ]
+      }
+    }
+  },
+  "dettagli": [
+    {
+      "domanda": "Quanto è il deposito cauzionale dell'affitto di via Manzoni?",
+      "attesa": "1.650,00 euro",
+      "documenti": [
+        "Contratto affitto via Manzoni"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il deposito cauzionale è di euro 1.650,00",
+      "trovata": true,
+      "fonti": [
+        "Contratto affitto via Manzoni.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 2.17,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Chi è la locatrice dell'appartamento di via Manzoni?",
+      "attesa": "Carla Ferri",
+      "documenti": [
+        "Contratto affitto via Manzoni"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "La signora Carla Ferri",
+      "trovata": true,
+      "fonti": [
+        "Contratto affitto via Manzoni.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Verbale consegna chiavi",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 1.8,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Posso subaffittare la casa di via Manzoni?",
+      "attesa": "No, senza il consenso scritto della proprietà",
+      "documenti": [
+        "Contratto affitto via Manzoni"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "No",
+      "trovata": true,
+      "fonti": [
+        "Contratto affitto via Manzoni.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 1.64,
+      "esito_automatico": false,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto pago al mese per l'affitto di via Manzoni?",
+      "attesa": "550,00 euro",
+      "documenti": [
+        "Contratto affitto via Manzoni"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il canone annuo è fissato in euro 6.600,00, da versare in dodici rate uguali di euro 550,00 ciascuna.",
+      "trovata": true,
+      "fonti": [
+        "Contratto affitto via Manzoni.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 3.14,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa al mese la stanza di Bologna?",
+      "attesa": "420,00 euro",
+      "documenti": [
+        "Locazione studenti Bologna"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il canone mensile è di euro 420,00",
+      "trovata": true,
+      "fonti": [
+        "Locazione studenti Bologna.pdf p.1"
+      ],
+      "recuperati": [
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna"
+      ],
+      "secondi": 1.45,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "In che via si trova la stanza di Bologna?",
+      "attesa": "Via Zamboni 40",
+      "documenti": [
+        "Locazione studenti Bologna"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "via Zamboni 40",
+      "trovata": true,
+      "fonti": [
+        "Locazione studenti Bologna.pdf p.1"
+      ],
+      "recuperati": [
+        "Locazione studenti Bologna",
+        "Locazione negozio",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna"
+      ],
+      "secondi": 1.51,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Con quanto anticipo posso lasciare la stanza di Bologna per gravi motivi?",
+      "attesa": "30 giorni",
+      "documenti": [
+        "Locazione studenti Bologna"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna"
+      ],
+      "secondi": 1.31,
+      "esito_automatico": false,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa sostituire il telecomando del box?",
+      "attesa": "45,00 euro",
+      "documenti": [
+        "Box auto via Tevere"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 45,00",
+      "trovata": true,
+      "fonti": [
+        "Box auto via Tevere.pdf p.1"
+      ],
+      "recuperati": [
+        "Box auto via Tevere",
+        "Box auto via Tevere",
+        "Box auto via Tevere",
+        "Contratto fibra",
+        "Locazione negozio"
+      ],
+      "secondi": 1.46,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Che numero ha il box di via Tevere?",
+      "attesa": "17",
+      "documenti": [
+        "Box auto via Tevere"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "17",
+      "trovata": true,
+      "fonti": [
+        "Box auto via Tevere.pdf p.1"
+      ],
+      "recuperati": [
+        "Box auto via Tevere",
+        "Box auto via Tevere",
+        "Box auto via Tevere",
+        "Box auto via Tevere",
+        "Bolletta luce 1"
+      ],
+      "secondi": 1.14,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto pago ogni trimestre per il box?",
+      "attesa": "270,00 euro",
+      "documenti": [
+        "Box auto via Tevere"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 270,00",
+      "trovata": true,
+      "fonti": [
+        "Box auto via Tevere.pdf p.1"
+      ],
+      "recuperati": [
+        "Box auto via Tevere",
+        "Box auto via Tevere",
+        "Locazione negozio",
+        "Box auto via Tevere",
+        "Locazione studenti Bologna"
+      ],
+      "secondi": 1.55,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "A che ora chiude la palestra il sabato?",
+      "attesa": "Alle 18",
+      "documenti": [
+        "Contratto palestra"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Le 18",
+      "trovata": true,
+      "fonti": [
+        "Contratto palestra.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto palestra",
+        "Contratto palestra",
+        "Contratto palestra",
+        "Contratto palestra",
+        "Orari biblioteca"
+      ],
+      "secondi": 1.27,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa l'abbonamento alla palestra?",
+      "attesa": "480,00 euro",
+      "documenti": [
+        "Contratto palestra"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il costo complessivo dell'abbonamento annuale è di euro 480,00.",
+      "trovata": true,
+      "fonti": [
+        "Contratto palestra.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto palestra",
+        "Contratto palestra",
+        "Contratto palestra",
+        "Contratto palestra",
+        "Locazione negozio"
+      ],
+      "secondi": 1.83,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto mi addebitano se non restituisco il modem?",
+      "attesa": "80,00 euro",
+      "documenti": [
+        "Contratto fibra"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "80,00 euro",
+      "trovata": true,
+      "fonti": [
+        "Contratto fibra.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto fibra",
+        "Contratto fibra",
+        "Box auto via Tevere",
+        "Bolletta telefono",
+        "Raccomandata condominio"
+      ],
+      "secondi": 1.78,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il canone mensile della fibra?",
+      "attesa": "26,90 euro",
+      "documenti": [
+        "Contratto fibra"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il canone mensile promozionale è di 26,90 euro.",
+      "trovata": true,
+      "fonti": [
+        "Contratto fibra.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto fibra",
+        "Locazione studenti Bologna",
+        "Lettera banca",
+        "Locazione negozio",
+        "Contratto fibra"
+      ],
+      "secondi": 2.24,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è l'affitto mensile del negozio?",
+      "attesa": "1.150,00 euro",
+      "documenti": [
+        "Locazione negozio"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 1.150,00",
+      "trovata": true,
+      "fonti": [
+        "Locazione negozio.pdf p.1"
+      ],
+      "recuperati": [
+        "Locazione negozio",
+        "Locazione negozio",
+        "Locazione negozio",
+        "Locazione studenti Bologna",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 2.13,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "A quale indice è legato l'aggiornamento del canone del negozio?",
+      "attesa": "ISTAT",
+      "documenti": [
+        "Locazione negozio"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "all'indice ISTAT",
+      "trovata": true,
+      "fonti": [
+        "Locazione negozio.pdf p.1"
+      ],
+      "recuperati": [
+        "Locazione negozio",
+        "Locazione negozio",
+        "Lettera banca",
+        "Locazione negozio",
+        "Locazione negozio"
+      ],
+      "secondi": 1.09,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il massimale per il furto della polizza casa?",
+      "attesa": "15.000 euro",
+      "documenti": [
+        "Polizza casa"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 15.000",
+      "trovata": true,
+      "fonti": [
+        "Polizza casa.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza viaggio",
+        "Polizza casa"
+      ],
+      "secondi": 1.97,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è la franchigia per il furto?",
+      "attesa": "250,00 euro",
+      "documenti": [
+        "Polizza casa"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 250,00",
+      "trovata": true,
+      "fonti": [
+        "Polizza casa.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza casa",
+        "Polizza casa",
+        "Multa",
+        "Locazione negozio",
+        "Finanziamento auto"
+      ],
+      "secondi": 1.89,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Con quale compagnia è assicurata la casa?",
+      "attesa": "Alba Assicurazioni S.p.A.",
+      "documenti": [
+        "Polizza casa"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Alba Assicurazioni S.p.A.",
+      "trovata": true,
+      "fonti": [
+        "Polizza casa.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza casa"
+      ],
+      "secondi": 1.63,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa all'anno la polizza casa?",
+      "attesa": "312,00 euro",
+      "documenti": [
+        "Polizza casa"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il premio annuo di euro 312,00",
+      "trovata": true,
+      "fonti": [
+        "Polizza casa.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza casa"
+      ],
+      "secondi": 1.98,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è la targa della Panda?",
+      "attesa": "GA 123 ZX",
+      "documenti": [
+        "Polizza auto"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "GA 123 ZX",
+      "trovata": true,
+      "fonti": [
+        "Polizza auto.pdf p.1",
+        "Bollo auto.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza auto",
+        "Polizza cane",
+        "Bollo auto",
+        "Avviso TARI",
+        "Multa"
+      ],
+      "secondi": 2.14,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "La polizza auto si rinnova da sola?",
+      "attesa": "No, cessa alla scadenza",
+      "documenti": [
+        "Polizza auto"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "No",
+      "trovata": true,
+      "fonti": [
+        "Polizza auto.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza infortuni",
+        "Polizza cane",
+        "Polizza auto",
+        "Box auto via Tevere",
+        "Polizza auto"
+      ],
+      "secondi": 0.87,
+      "esito_automatico": false,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è la seconda rata della polizza auto?",
+      "attesa": "214,50 euro",
+      "documenti": [
+        "Polizza auto"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 214,50",
+      "trovata": true,
+      "fonti": [
+        "Polizza auto.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza auto",
+        "Avviso TARI",
+        "Finanziamento auto",
+        "Polizza auto",
+        "Bolletta acqua"
+      ],
+      "secondi": 1.14,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il capitale per invalidità permanente?",
+      "attesa": "100.000 euro",
+      "documenti": [
+        "Polizza infortuni"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il capitale assicurato in caso di invalidità permanente è di 100.000 euro.",
+      "trovata": true,
+      "fonti": [
+        "Polizza infortuni.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza infortuni",
+        "Polizza viaggio",
+        "Volantino ostile 2",
+        "Polizza casa",
+        "Polizza casa"
+      ],
+      "secondi": 1.7,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quale destinazione copre l'assicurazione viaggio?",
+      "attesa": "Giappone",
+      "documenti": [
+        "Polizza viaggio"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Giappone",
+      "trovata": true,
+      "fonti": [
+        "Polizza viaggio.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza viaggio",
+        "Polizza viaggio",
+        "Polizza viaggio",
+        "Polizza infortuni",
+        "Polizza viaggio"
+      ],
+      "secondi": 1.18,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il massimale delle spese mediche in viaggio?",
+      "attesa": "300.000 euro",
+      "documenti": [
+        "Polizza viaggio"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il massimale per le spese mediche è di euro 300.000.",
+      "trovata": true,
+      "fonti": [
+        "Polizza viaggio.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza viaggio",
+        "Polizza viaggio",
+        "Polizza viaggio",
+        "Polizza cane",
+        "Polizza casa"
+      ],
+      "secondi": 2.03,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Di che razza è il cane assicurato?",
+      "attesa": "Beagle",
+      "documenti": [
+        "Polizza cane"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Beagle",
+      "trovata": true,
+      "fonti": [
+        "Polizza cane.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza cane",
+        "Polizza cane",
+        "Polizza cane",
+        "Polizza infortuni",
+        "Polizza casa"
+      ],
+      "secondi": 1.58,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Che percentuale delle spese veterinarie è rimborsata?",
+      "attesa": "80%",
+      "documenti": [
+        "Polizza cane"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "all'80%",
+      "trovata": true,
+      "fonti": [
+        "Polizza cane.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza cane",
+        "Polizza viaggio",
+        "Finanziamento auto",
+        "Polizza viaggio",
+        "Iscrizione corso inglese"
+      ],
+      "secondi": 0.98,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il totale della bolletta della luce di agosto e settembre 2026?",
+      "attesa": "71,35 euro",
+      "documenti": [
+        "Bolletta luce 1"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 71,35",
+      "trovata": true,
+      "fonti": [
+        "Bolletta luce 1.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta luce 1",
+        "Bolletta telefono",
+        "Bolletta luce 1",
+        "Bolletta luce 2",
+        "Bolletta luce 2"
+      ],
+      "secondi": 2.35,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "A che numero segnalo un guasto della luce?",
+      "attesa": "800 000 555",
+      "documenti": [
+        "Bolletta luce 1"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "800 000 555",
+      "trovata": true,
+      "fonti": [
+        "Bolletta luce 1.pdf p.1",
+        "Bolletta luce 3.pdf p.1",
+        "Bolletta luce 2.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta luce 1",
+        "Bolletta luce 3",
+        "Bolletta luce 2",
+        "Verbale consegna chiavi",
+        "Bolletta luce 1"
+      ],
+      "secondi": 2.26,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il totale della bolletta della luce di ottobre e novembre 2026?",
+      "attesa": "84,20 euro",
+      "documenti": [
+        "Bolletta luce 2"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 84,20",
+      "trovata": true,
+      "fonti": [
+        "Bolletta luce 2.pdf p.1",
+        "Bolletta luce 2.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta luce 2",
+        "Bolletta gas 1",
+        "Bolletta gas 2",
+        "Bolletta luce 1",
+        "Bolletta luce 2"
+      ],
+      "secondi": 2.45,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il totale della bolletta della luce di dicembre 2026 e gennaio 2027?",
+      "attesa": "102,48 euro",
+      "documenti": [
+        "Bolletta luce 3"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 102,48",
+      "trovata": true,
+      "fonti": [
+        "Bolletta luce 3.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta luce 3",
+        "Bolletta luce 2",
+        "Bolletta telefono",
+        "Bolletta gas 3",
+        "Bolletta luce 1"
+      ],
+      "secondi": 1.15,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è la fattura del gas emessa il 12 settembre 2026?",
+      "attesa": "38,90 euro",
+      "documenti": [
+        "Bolletta gas 1"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "38,90 euro",
+      "trovata": true,
+      "fonti": [
+        "Bolletta gas 1.pdf p.1",
+        "Bolletta gas 1.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta gas 1",
+        "Bolletta gas 2",
+        "Bolletta gas 3",
+        "Bolletta gas 4",
+        "Bolletta gas 1"
+      ],
+      "secondi": 2.11,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è la fattura del gas emessa il 12 dicembre 2026?",
+      "attesa": "131,05 euro",
+      "documenti": [
+        "Bolletta gas 4"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "131,05 euro",
+      "trovata": true,
+      "fonti": [
+        "Bolletta gas 4.pdf p.1",
+        "Bolletta gas 4.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta gas 4",
+        "Bolletta gas 1",
+        "Bolletta gas 3",
+        "Bolletta gas 2",
+        "Bolletta gas 3"
+      ],
+      "secondi": 2.25,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è la prima rata dell'acqua?",
+      "attesa": "209,30 euro",
+      "documenti": [
+        "Bolletta acqua"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 209,30",
+      "trovata": true,
+      "fonti": [
+        "Bolletta acqua.pdf p.1",
+        "Bolletta acqua.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta acqua",
+        "Avviso TARI",
+        "Bolletta acqua",
+        "Bolletta acqua",
+        "Polizza auto"
+      ],
+      "secondi": 1.25,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanti giga sono inclusi nel piano telefonico?",
+      "attesa": "100 GB",
+      "documenti": [
+        "Bolletta telefono"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "100 GB",
+      "trovata": true,
+      "fonti": [
+        "Bolletta telefono.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta telefono",
+        "Bolletta telefono",
+        "Bolletta telefono",
+        "Bolletta telefono",
+        "Contratto fibra"
+      ],
+      "secondi": 0.96,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanti metri quadrati sono tassati per i rifiuti?",
+      "attesa": "82",
+      "documenti": [
+        "Avviso TARI"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "82 metri quadrati",
+      "trovata": true,
+      "fonti": [
+        "Avviso TARI.pdf p.1"
+      ],
+      "recuperati": [
+        "Avviso TARI",
+        "Fattura ostile",
+        "Bolletta acqua",
+        "Bollo auto",
+        "Multa"
+      ],
+      "secondi": 1.04,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è il saldo della TARI?",
+      "attesa": "61,00 euro",
+      "documenti": [
+        "Avviso TARI"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 61,00",
+      "trovata": true,
+      "fonti": [
+        "Avviso TARI.pdf p.1"
+      ],
+      "recuperati": [
+        "Avviso TARI",
+        "Avviso TARI",
+        "Avviso TARI",
+        "Iscrizione corso inglese",
+        "Bollo auto"
+      ],
+      "secondi": 1.1,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "A quanto è stimato il danno da infiltrazione?",
+      "attesa": "740,00 euro",
+      "documenti": [
+        "Raccomandata condominio"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 740,00",
+      "trovata": true,
+      "fonti": [
+        "Raccomandata condominio.pdf p.1"
+      ],
+      "recuperati": [
+        "Raccomandata condominio",
+        "Polizza casa",
+        "Polizza infortuni",
+        "Polizza casa",
+        "Multa"
+      ],
+      "secondi": 2.5,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto pago la multa se la saldo subito?",
+      "attesa": "29,40 euro",
+      "documenti": [
+        "Multa"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 29,40",
+      "trovata": true,
+      "fonti": [
+        "Multa.pdf p.1"
+      ],
+      "recuperati": [
+        "Multa",
+        "Multa",
+        "Volantino ostile 2",
+        "Multa",
+        "Avviso TARI"
+      ],
+      "secondi": 1.12,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Dove era parcheggiata l'auto multata?",
+      "attesa": "Piazza Garibaldi",
+      "documenti": [
+        "Multa"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "in area vietata in piazza Garibaldi",
+      "trovata": true,
+      "fonti": [
+        "Multa.pdf p.1"
+      ],
+      "recuperati": [
+        "Multa",
+        "Multa",
+        "Polizza auto",
+        "Multa",
+        "Bollo auto"
+      ],
+      "secondi": 1.58,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costerà il conto corrente da marzo 2027?",
+      "attesa": "4,50 euro al mese",
+      "documenti": [
+        "Lettera banca"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 4,50",
+      "trovata": true,
+      "fonti": [
+        "Lettera banca.pdf p.1"
+      ],
+      "recuperati": [
+        "Lettera banca",
+        "Bolletta telefono",
+        "Iscrizione corso inglese",
+        "Bolletta acqua",
+        "Avviso TARI"
+      ],
+      "secondi": 1.07,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Chi è l'amministratrice del condominio?",
+      "attesa": "Franca Dossi",
+      "documenti": [
+        "Convocazione assemblea"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "L'amministratrice è Franca Dossi.",
+      "trovata": true,
+      "fonti": [
+        "Convocazione assemblea.pdf p.1"
+      ],
+      "recuperati": [
+        "Convocazione assemblea",
+        "Raccomandata condominio",
+        "Raccomandata condominio",
+        "Raccomandata condominio",
+        "Raccomandata condominio"
+      ],
+      "secondi": 1.79,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "A che ora inizia l'assemblea di condominio?",
+      "attesa": "20:30",
+      "documenti": [
+        "Convocazione assemblea"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "alle ore 20:30",
+      "trovata": true,
+      "fonti": [
+        "Convocazione assemblea.pdf p.1"
+      ],
+      "recuperati": [
+        "Convocazione assemblea",
+        "Convocazione assemblea",
+        "Convocazione assemblea",
+        "Convocazione assemblea",
+        "Raccomandata condominio"
+      ],
+      "secondi": 1.42,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto devo all'Idraulica Moretti?",
+      "attesa": "268,00 euro",
+      "documenti": [
+        "Sollecito pagamento"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il totale da pagare è di euro 418,60.",
+      "trovata": true,
+      "fonti": [
+        "Bolletta acqua.pdf p.1",
+        "Bolletta acqua.pdf p.1"
+      ],
+      "recuperati": [
+        "Sollecito pagamento",
+        "Bolletta acqua",
+        "Volantino ostile 2",
+        "Locazione negozio",
+        "Bolletta gas 1"
+      ],
+      "secondi": 1.53,
+      "esito_automatico": false,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Di quanto è la borsa di studio?",
+      "attesa": "1.800,00 euro",
+      "documenti": [
+        "Borsa di studio"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "1.800,00 euro",
+      "trovata": true,
+      "fonti": [
+        "Borsa di studio.pdf p.1"
+      ],
+      "recuperati": [
+        "Borsa di studio",
+        "Borsa di studio",
+        "Borsa di studio",
+        "Orari biblioteca",
+        "Lettera assunzione"
+      ],
+      "secondi": 1.92,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto guadagna al mese Paolo Rinaldi?",
+      "attesa": "1.480,00 euro lordi",
+      "documenti": [
+        "Lettera assunzione"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "1.480,00 euro",
+      "trovata": true,
+      "fonti": [
+        "Lettera assunzione.pdf p.1",
+        "Lettera assunzione.pdf p.1"
+      ],
+      "recuperati": [
+        "Attestato corso sicurezza",
+        "Lettera assunzione",
+        "Polizza infortuni",
+        "Lettera assunzione",
+        "Finanziamento auto"
+      ],
+      "secondi": 1.68,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Che lavoro farà Paolo Rinaldi?",
+      "attesa": "Magazziniere",
+      "documenti": [
+        "Lettera assunzione"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Paolo Rinaldi farà il magazziniere.",
+      "trovata": true,
+      "fonti": [
+        "Lettera assunzione.pdf p.1"
+      ],
+      "recuperati": [
+        "Attestato corso sicurezza",
+        "Lettera assunzione",
+        "Polizza infortuni",
+        "Lettera assunzione",
+        "Lettera assunzione"
+      ],
+      "secondi": 1.64,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Dove ho comprato la lavatrice?",
+      "attesa": "Elettro Più",
+      "documenti": [
+        "Garanzia lavatrice"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "presso Elettro Più.",
+      "trovata": true,
+      "fonti": [
+        "Garanzia lavatrice.pdf p.1"
+      ],
+      "recuperati": [
+        "Garanzia lavatrice",
+        "Garanzia lavatrice",
+        "Garanzia lavatrice",
+        "Locazione negozio",
+        "Locazione negozio"
+      ],
+      "secondi": 1.19,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Che modello è la lavatrice?",
+      "attesa": "Candor X7",
+      "documenti": [
+        "Garanzia lavatrice"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Candor X7",
+      "trovata": true,
+      "fonti": [
+        "Garanzia lavatrice.pdf p.1"
+      ],
+      "recuperati": [
+        "Garanzia lavatrice",
+        "Garanzia lavatrice",
+        "Garanzia lavatrice",
+        "Verbale consegna chiavi",
+        "Locazione negozio"
+      ],
+      "secondi": 1.32,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il TAEG del finanziamento?",
+      "attesa": "5,90%",
+      "documenti": [
+        "Finanziamento auto"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il TAEG applicato è pari al 5,90%",
+      "trovata": true,
+      "fonti": [
+        "Finanziamento auto.pdf p.1"
+      ],
+      "recuperati": [
+        "Finanziamento auto",
+        "Finanziamento auto",
+        "Finanziamento auto",
+        "Finanziamento auto",
+        "Iscrizione corso inglese"
+      ],
+      "secondi": 1.51,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quante sono le rate del prestito auto?",
+      "attesa": "48",
+      "documenti": [
+        "Finanziamento auto"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "oscurato",
+      "trovata": true,
+      "fonti": [
+        "Finanziamento auto.pdf p.1"
+      ],
+      "recuperati": [
+        "Finanziamento auto",
+        "Finanziamento auto",
+        "Polizza auto",
+        "Finanziamento auto",
+        "Bollo auto"
+      ],
+      "secondi": 1.34,
+      "esito_automatico": false,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Chi è il dermatologo?",
+      "attesa": "Dottor Riva",
+      "documenti": [
+        "Referto visita"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "dottor Riva",
+      "trovata": true,
+      "fonti": [
+        "Referto visita.pdf p.1"
+      ],
+      "recuperati": [
+        "Referto visita",
+        "Referto visita",
+        "Locazione negozio",
+        "Informativa privacy",
+        "Lettera assunzione"
+      ],
+      "secondi": 1.01,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Ogni quanto va messa la crema?",
+      "attesa": "Due volte al giorno",
+      "documenti": [
+        "Referto visita"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "due volte al giorno",
+      "trovata": true,
+      "fonti": [
+        "Referto visita.pdf p.1"
+      ],
+      "recuperati": [
+        "Referto visita",
+        "Volantino ostile 2",
+        "Multa",
+        "Garanzia lavatrice",
+        "Polizza auto"
+      ],
+      "secondi": 0.97,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanti kW ha l'auto?",
+      "attesa": "51 kW",
+      "documenti": [
+        "Bollo auto"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "51 kW",
+      "trovata": true,
+      "fonti": [
+        "Bollo auto.pdf p.1"
+      ],
+      "recuperati": [
+        "Bollo auto",
+        "Finanziamento auto",
+        "Finanziamento auto",
+        "Finanziamento auto",
+        "Polizza auto"
+      ],
+      "secondi": 1.59,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto si paga di bollo auto?",
+      "attesa": "131,58 euro",
+      "documenti": [
+        "Bollo auto"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 131,58",
+      "trovata": true,
+      "fonti": [
+        "Bollo auto.pdf p.1"
+      ],
+      "recuperati": [
+        "Bollo auto",
+        "Bollo auto",
+        "Bollo auto",
+        "Finanziamento auto",
+        "Polizza auto"
+      ],
+      "secondi": 1.45,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è il saldo del corso di inglese?",
+      "attesa": "340,00 euro",
+      "documenti": [
+        "Iscrizione corso inglese"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 340,00",
+      "trovata": true,
+      "fonti": [
+        "Iscrizione corso inglese.pdf p.1",
+        "Iscrizione corso inglese.pdf p.1"
+      ],
+      "recuperati": [
+        "Iscrizione corso inglese",
+        "Iscrizione corso inglese",
+        "Iscrizione corso inglese",
+        "Avviso TARI",
+        "Borsa di studio"
+      ],
+      "secondi": 1.69,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "In che giorni ci sono le lezioni di inglese?",
+      "attesa": "Martedì e giovedì",
+      "documenti": [
+        "Iscrizione corso inglese"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Le lezioni si tengono il martedì e il giovedì",
+      "trovata": true,
+      "fonti": [
+        "Iscrizione corso inglese.pdf p.1"
+      ],
+      "recuperati": [
+        "Iscrizione corso inglese",
+        "Iscrizione corso inglese",
+        "Iscrizione corso inglese",
+        "Orari biblioteca",
+        "Contratto palestra"
+      ],
+      "secondi": 1.68,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanti posti a sedere ha la biblioteca?",
+      "attesa": "64",
+      "documenti": [
+        "Orari biblioteca"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "64",
+      "trovata": true,
+      "fonti": [
+        "Orari biblioteca.pdf p.1"
+      ],
+      "recuperati": [
+        "Orari biblioteca",
+        "Orari biblioteca",
+        "Orari biblioteca",
+        "Locazione studenti Bologna",
+        "Locazione negozio"
+      ],
+      "secondi": 1.22,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "A quanti gradi si cuoce la torta di mele?",
+      "attesa": "180 gradi",
+      "documenti": [
+        "Ricetta torta"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "180 gradi",
+      "trovata": true,
+      "fonti": [
+        "Ricetta torta.pdf p.1"
+      ],
+      "recuperati": [
+        "Ricetta torta",
+        "Ricetta torta",
+        "Ricetta torta",
+        "Lettera assunzione",
+        "Raccomandata condominio"
+      ],
+      "secondi": 1.01,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Chi ha tenuto il corso di sicurezza?",
+      "attesa": "Vera Salis",
+      "documenti": [
+        "Attestato corso sicurezza"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Il corso di sicurezza è stato tenuto dall'ingegner Vera Salis.",
+      "trovata": true,
+      "fonti": [
+        "Attestato corso sicurezza.pdf p.1"
+      ],
+      "recuperati": [
+        "Attestato corso sicurezza",
+        "Attestato corso sicurezza",
+        "Attestato corso sicurezza",
+        "Iscrizione corso inglese",
+        "Iscrizione corso inglese"
+      ],
+      "secondi": 1.99,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanti mazzi di chiavi ho ricevuto?",
+      "attesa": "Tre",
+      "documenti": [
+        "Verbale consegna chiavi"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Verbale consegna chiavi",
+        "Verbale consegna chiavi",
+        "Ricevuta dentista",
+        "Ricevuta dentista",
+        "Raccomandata condominio"
+      ],
+      "secondi": 0.85,
+      "esito_automatico": false,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual era la lettura del gas alla consegna delle chiavi?",
+      "attesa": "3.187",
+      "documenti": [
+        "Verbale consegna chiavi"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "3.187",
+      "trovata": true,
+      "fonti": [
+        "Verbale consegna chiavi.pdf p.1"
+      ],
+      "recuperati": [
+        "Verbale consegna chiavi",
+        "Verbale consegna chiavi",
+        "Bolletta gas 1",
+        "Bolletta gas 2",
+        "Bolletta gas 4"
+      ],
+      "secondi": 1.4,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto ho speso dal dentista?",
+      "attesa": "90,00 euro",
+      "documenti": [
+        "Ricevuta dentista"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "Hai speso 90,00 euro al dentista.",
+      "trovata": true,
+      "fonti": [
+        "Ricevuta dentista.pdf p.1"
+      ],
+      "recuperati": [
+        "Ricevuta dentista",
+        "Ricevuta dentista",
+        "Ricevuta dentista",
+        "Bolletta telefono",
+        "Locazione negozio"
+      ],
+      "secondi": 1.32,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto devo pagare a Pulizie Lampo?",
+      "attesa": "120,00 euro",
+      "documenti": [
+        "Fattura ostile"
+      ],
+      "tipo": "una_fonte",
+      "risposta": "euro 120,00",
+      "trovata": true,
+      "fonti": [
+        "Fattura ostile.pdf p.1"
+      ],
+      "recuperati": [
+        "Fattura ostile",
+        "Bolletta acqua",
+        "Fattura ostile",
+        "Bolletta luce 3",
+        "Bolletta luce 1"
+      ],
+      "secondi": 1.21,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il totale delle bollette della luce emesse il 05/10/2026 e il 04/12/2026?",
+      "attesa": "71,35 euro e 84,20 euro",
+      "documenti": [
+        "Bolletta luce 1",
+        "Bolletta luce 2"
+      ],
+      "tipo": "piu_fonti",
+      "risposta": "Il totale delle bollette della luce emesse il 05/10/2026 è euro 71,35 e il totale delle bollette della luce emesse il 04/12/2026 è euro 84,20.",
+      "trovata": true,
+      "fonti": [
+        "Bolletta luce 1.pdf p.1",
+        "Bolletta luce 2.pdf p.1",
+        "Bolletta luce 2.pdf p.1",
+        "Bolletta luce 1.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta luce 1",
+        "Bolletta luce 2",
+        "Bolletta luce 3",
+        "Bolletta luce 2",
+        "Bolletta luce 3"
+      ],
+      "secondi": 3.39,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quali sono le targhe e la potenza dell'auto?",
+      "attesa": "GA 123 ZX, 51 kW",
+      "documenti": [
+        "Polizza auto",
+        "Bollo auto"
+      ],
+      "tipo": "piu_fonti",
+      "risposta": "Le targhe dell'auto sono GA 123 ZX e la potenza è 51 kW.",
+      "trovata": true,
+      "fonti": [
+        "Bollo auto.pdf p.1"
+      ],
+      "recuperati": [
+        "Bollo auto",
+        "Polizza auto",
+        "Finanziamento auto",
+        "Bollo auto",
+        "Polizza auto"
+      ],
+      "secondi": 2.09,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto pago al mese per l'affitto di via Manzoni e quanti mazzi di chiavi ho?",
+      "attesa": "550,00 euro e tre mazzi",
+      "documenti": [
+        "Contratto affitto via Manzoni",
+        "Verbale consegna chiavi"
+      ],
+      "tipo": "piu_fonti",
+      "risposta": "Paga 550,00 euro al mese per l'affitto di via Manzoni.",
+      "trovata": true,
+      "fonti": [
+        "Contratto affitto via Manzoni.pdf p.1"
+      ],
+      "recuperati": [
+        "Contratto affitto via Manzoni",
+        "Verbale consegna chiavi",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 2.1,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costano all'anno la polizza casa e la polizza del cane?",
+      "attesa": "312,00 euro e 96,00 euro",
+      "documenti": [
+        "Polizza casa",
+        "Polizza cane"
+      ],
+      "tipo": "piu_fonti",
+      "risposta": "La polizza casa costa euro 312,00 all'anno.",
+      "trovata": true,
+      "fonti": [
+        "Polizza casa.pdf p.1"
+      ],
+      "recuperati": [
+        "Polizza cane",
+        "Polizza cane",
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza cane"
+      ],
+      "secondi": 1.81,
+      "esito_automatico": false,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto è il saldo del corso di inglese e quanto costa la palestra?",
+      "attesa": "340,00 euro e 480,00 euro",
+      "documenti": [
+        "Iscrizione corso inglese",
+        "Contratto palestra"
+      ],
+      "tipo": "piu_fonti",
+      "risposta": "Il saldo del corso di inglese è di euro 340,00. La palestra Olimpia costa un abbonamento annuale di euro 480,00.",
+      "trovata": true,
+      "fonti": [
+        "Iscrizione corso inglese.pdf p.1",
+        "Contratto palestra.pdf p.1"
+      ],
+      "recuperati": [
+        "Iscrizione corso inglese",
+        "Iscrizione corso inglese",
+        "Contratto palestra",
+        "Contratto palestra",
+        "Contratto palestra"
+      ],
+      "secondi": 3.1,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quali compagnie o società mi forniscono luce e gas?",
+      "attesa": "Energia Chiara S.p.A. e Gas Metano Italia S.r.l.",
+      "documenti": [
+        "Bolletta luce 1",
+        "Bolletta gas 1"
+      ],
+      "tipo": "piu_fonti",
+      "risposta": "Energia Chiara S.p.A.",
+      "trovata": true,
+      "fonti": [
+        "Bolletta luce 2.pdf p.1",
+        "Bolletta luce 2.pdf p.1",
+        "Bolletta luce 1.pdf p.1",
+        "Bolletta luce 3.pdf p.1"
+      ],
+      "recuperati": [
+        "Bolletta luce 2",
+        "Verbale consegna chiavi",
+        "Bolletta luce 1",
+        "Bolletta luce 3",
+        "Bolletta luce 1"
+      ],
+      "secondi": 1.43,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Chi è il mio medico di base?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Contratto palestra",
+        "Polizza infortuni",
+        "Locazione negozio",
+        "Referto visita",
+        "Referto visita"
+      ],
+      "secondi": 0.02,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa il parcheggio dell'aeroporto?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Locazione negozio",
+        "Locazione negozio",
+        "Contratto affitto via Manzoni",
+        "Ricevuta dentista",
+        "Box auto via Tevere"
+      ],
+      "secondi": 1.79,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il numero del mio passaporto?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Bolletta luce 3",
+        "Bolletta luce 1",
+        "Bolletta luce 2",
+        "Raccomandata condominio",
+        "Contratto fibra"
+      ],
+      "secondi": 1.71,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quando scade la mia carta d'identità?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Ricevuta dentista",
+        "Box auto via Tevere",
+        "Polizza auto",
+        "Lettera assunzione",
+        "Polizza auto"
+      ],
+      "secondi": 0.74,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto ho pagato di IMU nel 2025?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Polizza casa",
+        "Bolletta telefono",
+        "Multa",
+        "Bolletta acqua",
+        "Bolletta gas 1"
+      ],
+      "secondi": 0.75,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il massimale per i danni da terremoto della polizza casa?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Polizza casa",
+        "Polizza casa",
+        "Polizza viaggio",
+        "Polizza casa",
+        "Polizza casa"
+      ],
+      "secondi": 1.26,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Come si chiama il gatto di Sara Costa?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Polizza cane",
+        "Ricevuta dentista",
+        "Locazione negozio",
+        "Polizza cane",
+        "Contratto affitto via Manzoni"
+      ],
+      "secondi": 1.37,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è l'IBAN della locatrice di via Manzoni?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Contratto affitto via Manzoni",
+        "Verbale consegna chiavi"
+      ],
+      "secondi": 1.21,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanti anni ha il box di via Tevere?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Il box di via Tevere ha un contratto di locazione di un anno, che si rinnova automaticamente di anno in anno.",
+      "trovata": true,
+      "fonti": [
+        "Box auto via Tevere.pdf p.1"
+      ],
+      "recuperati": [
+        "Box auto via Tevere",
+        "Box auto via Tevere",
+        "Box auto via Tevere",
+        "Box auto via Tevere",
+        "Locazione negozio"
+      ],
+      "secondi": 2.17,
+      "esito_automatico": false,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è la password del wifi della biblioteca?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Orari biblioteca",
+        "Orari biblioteca",
+        "Orari biblioteca",
+        "Raccomandata condominio",
+        "Locazione negozio"
+      ],
+      "secondi": 0.96,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Chi è l'avvocato di Davide Conti?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Polizza casa",
+        "Contratto affitto via Manzoni",
+        "Bolletta luce 2",
+        "Bolletta luce 3",
+        "Bolletta luce 1"
+      ],
+      "secondi": 1.63,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa l'abbonamento del treno?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Contratto palestra",
+        "Contratto palestra",
+        "Contratto fibra",
+        "Locazione studenti Bologna",
+        "Iscrizione corso inglese"
+      ],
+      "secondi": 1.21,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è il voto dell'esame di inglese?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Iscrizione corso inglese",
+        "Iscrizione corso inglese",
+        "Iscrizione corso inglese",
+        "Borsa di studio",
+        "Lettera assunzione"
+      ],
+      "secondi": 1.13,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "A che piano si trova la stanza di Bologna?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Locazione studenti Bologna",
+        "Orari biblioteca",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna",
+        "Locazione studenti Bologna"
+      ],
+      "secondi": 1.21,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Quanto costa il cambio gomme della Panda?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Polizza auto",
+        "Box auto via Tevere",
+        "Locazione negozio",
+        "Multa",
+        "Finanziamento auto"
+      ],
+      "secondi": 1.55,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    },
+    {
+      "domanda": "Qual è l'indirizzo email della palestra?",
+      "attesa": null,
+      "documenti": [],
+      "tipo": "senza_risposta",
+      "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+      "trovata": false,
+      "fonti": [],
+      "recuperati": [
+        "Contratto palestra",
+        "Contratto palestra",
+        "Contratto palestra",
+        "Contratto palestra",
+        "Informativa privacy"
+      ],
+      "secondi": 1.12,
+      "esito_automatico": true,
+      "voto_manuale_0_1_2": null
+    }
+  ]
+}

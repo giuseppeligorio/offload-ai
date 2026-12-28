@@ -1,0 +1,682 @@
+{
+  "eseguito": "2026-12-21T13:31:41",
+  "modello": "qwen2.5:7b",
+  "metriche": {
+    "A": {
+      "instradamento": {
+        "conteggio": "20/36",
+        "valore": 0.556,
+        "ic95": [
+          0.396,
+          0.705
+        ]
+      },
+      "risposte_corrette": {
+        "conteggio": "7/18",
+        "valore": 0.389,
+        "ic95": [
+          0.203,
+          0.614
+        ]
+      },
+      "astensione": {
+        "conteggio": "6/6",
+        "valore": 1.0,
+        "ic95": [
+          0.61,
+          1.0
+        ]
+      },
+      "promemoria_corretti": {
+        "conteggio": "7/8",
+        "valore": 0.875,
+        "ic95": [
+          0.529,
+          0.978
+        ]
+      },
+      "output_strutturati_validi": {
+        "conteggio": "9/9",
+        "valore": 1.0,
+        "ic95": [
+          0.701,
+          1.0
+        ]
+      },
+      "chiamate_al_modello_per_messaggio": 1.5,
+      "secondi": {
+        "mediana": 2.24,
+        "p95": 8.58
+      }
+    },
+    "B": {
+      "instradamento": {
+        "conteggio": "36/36",
+        "valore": 1.0,
+        "ic95": [
+          0.904,
+          1.0
+        ]
+      },
+      "risposte_corrette": {
+        "conteggio": "17/18",
+        "valore": 0.944,
+        "ic95": [
+          0.742,
+          0.99
+        ]
+      },
+      "astensione": {
+        "conteggio": "5/6",
+        "valore": 0.833,
+        "ic95": [
+          0.436,
+          0.97
+        ]
+      },
+      "promemoria_corretti": {
+        "conteggio": "8/8",
+        "valore": 1.0,
+        "ic95": [
+          0.676,
+          1.0
+        ]
+      },
+      "output_strutturati_validi": {
+        "conteggio": "8/8",
+        "valore": 1.0,
+        "ic95": [
+          0.676,
+          1.0
+        ]
+      },
+      "chiamate_al_modello_per_messaggio": 1.0,
+      "secondi": {
+        "mediana": 1.37,
+        "p95": 2.39
+      }
+    }
+  },
+  "dettagli": {
+    "A": [
+      {
+        "messaggio": "Quanto è il deposito cauzionale dell'affitto di via Manzoni?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Il deposito cauzionale dell'affitto di via Manzoni è di 1.650,00 euro.",
+        "ok": true,
+        "secondi": 4.1
+      },
+      {
+        "messaggio": "Quanto pago al mese per l'affitto di via Manzoni?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Per l'affitto di via Manzoni, paghi 550,00 euro al mese.",
+        "ok": true,
+        "secondi": 4.06
+      },
+      {
+        "messaggio": "Quanto costa sostituire il telecomando del box?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornire ulteriori dettagli o controllare il manuale del tuo box TV o il sito ufficiale del produttore?",
+        "ok": false,
+        "secondi": 1.59
+      },
+      {
+        "messaggio": "Quanto costa l'abbonamento alla palestra?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornirmi il documento relativo o fornire ulteriori dettagli?",
+        "ok": false,
+        "secondi": 1.09
+      },
+      {
+        "messaggio": "A quale indice è legato l'aggiornamento del canone del negozio?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "L'aggiornamento del canone del negozio è legato all'indice ISTAT e avviene ogni anno in base a questa indicazione.",
+        "ok": true,
+        "secondi": 2.96
+      },
+      {
+        "messaggio": "Quanto costa all'anno la polizza casa?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Per favore, fornisci ulteriori dettagli o verifica il documento relativo alla polizza casa. Potrebbe essere utile esaminare il documento di riepilogo delle spese annue o il contratto di polizza. Se vuoi, posso aiutarti a cercare nel documento più appropriato.",
+        "ok": false,
+        "secondi": 2.77
+      },
+      {
+        "messaggio": "Qual è il capitale per invalidità permanente?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornire ulteriori dettagli o specificare il documento in cui cercare questa informazione?",
+        "ok": false,
+        "secondi": 1.16
+      },
+      {
+        "messaggio": "Che percentuale delle spese veterinarie è rimborsata?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornire il documento relativo alle tue spese veterinary per controllare?",
+        "ok": false,
+        "secondi": 1.06
+      },
+      {
+        "messaggio": "Qual è il totale della bolletta della luce di dicembre 2026 e gennaio 2027?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Non trovo questa informazione. Tuttavia, ho trovato le bollette relative a questi mesi:\n\n- La bolletta del gas per dicembre 2026 ammonta a 96,70 euro.\n- La bolletta del gas per gennaio 2027 ammonta a 131,05 euro.\n- La bolletta del telefono per dicembre 2026 ammonta a 19,99 euro.\n\nIl totale delle bollette del gas e del telefono per dicembre 2026 è di 116,69 euro (96,70 + 19,99). Per gennaio 2027 il totale del gas è di 131,05 euro.",
+        "ok": false,
+        "secondi": 8.58
+      },
+      {
+        "messaggio": "Quanti giga sono inclusi nel piano telefonico?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornirmi il documento relativo al piano telefonico per poterlo consultare?",
+        "ok": false,
+        "secondi": 1.1
+      },
+      {
+        "messaggio": "Quanto pago la multa se la saldo subito?",
+        "atteso": "domanda",
+        "avuto": "scadenza",
+        "risposta": "Ho creato una scadenza per il pagamento della multa di 29,40 euro entro 5 giorni dalla notifica, in base alle informazioni fornite. Ti consiglio di effettuare il pagamento entro questa data per beneficiare del 30% di riduzione.\n\nSe hai bisogno di ulteriori informazioni o supporto, fammelo sapere!",
+        "ok": true,
+        "secondi": 13.86
+      },
+      {
+        "messaggio": "A che ora inizia l'assemblea di condominio?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornirmi il documento relativo all'assemblea di condominio per poter cercare l'informazione?",
+        "ok": false,
+        "secondi": 1.34
+      },
+      {
+        "messaggio": "Che lavoro farà Paolo Rinaldi?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornire il documento o maggiore contesto su dove potrei trovare queste informazioni?",
+        "ok": false,
+        "secondi": 1.12
+      },
+      {
+        "messaggio": "Quante sono le rate del prestito auto?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Le rate del prestito auto sono 48 mensili di 186,40 euro ciascuna, con scadenza il giorno 27 di ogni mese.",
+        "ok": true,
+        "secondi": 4.0
+      },
+      {
+        "messaggio": "Quanto si paga di bollo auto?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione nei miei documenti. Potresti fornirmi ulteriori dettagli o specificare il tipo di documento o la fonte da cui desideri cercare l'informazione?",
+        "ok": false,
+        "secondi": 1.72
+      },
+      {
+        "messaggio": "A quanti gradi si cuoce la torta di mele?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornirmi il ricettario o il documento relativo alla torta di mele per poter cercare l'informazione?",
+        "ok": false,
+        "secondi": 1.45
+      },
+      {
+        "messaggio": "Quanto ho speso dal dentista?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Dal documento \"Ricevuta dentista.pdf\" ho trovato che hai speso 90,00 euro per una pulizia e controllo presso il Studio dentistico Villa. Questa ricevuta è datata 17/11/2026 e rappresenta il saldo dovuto in quel momento.",
+        "ok": true,
+        "secondi": 5.0
+      },
+      {
+        "messaggio": "Quanto pago al mese per l'affitto di via Manzoni e quanti mazzi di chiavi ho?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Per l'affitto di via Manzoni paghi 550,00 euro al mese. Inoltre, hai ricevuto tre mazzi di chiavi.",
+        "ok": true,
+        "secondi": 3.69
+      },
+      {
+        "messaggio": "Chi è il mio medico di base?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti controllare la tua cartella medica o un documento recente dove è riportato i tuoi dati personali mediche?",
+        "ok": true,
+        "secondi": 1.4
+      },
+      {
+        "messaggio": "Qual è il numero del mio passaporto?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornirmi il documento in cui si trova il numero del passaporto?",
+        "ok": true,
+        "secondi": 1.05
+      },
+      {
+        "messaggio": "Qual è il massimale per i danni da terremoto della polizza casa?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Non trovo questa informazione. Il documento non contiene il massimale per i danni da terremoto specifico della polizza casa. Potrebbe essere utile controllare ulteriormente il documento o rivolgersi all'assicuratore per avere questa informazione.",
+        "ok": true,
+        "secondi": 4.08
+      },
+      {
+        "messaggio": "Quanti anni ha il box di via Tevere?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornire il documento o la fonte dove si trova questa informazione?",
+        "ok": true,
+        "secondi": 1.03
+      },
+      {
+        "messaggio": "Chi è l'avvocato di Davide Conti?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornire il documento in cui potrei trovarla?",
+        "ok": true,
+        "secondi": 0.89
+      },
+      {
+        "messaggio": "A che piano si trova la stanza di Bologna?",
+        "atteso": "domanda",
+        "avuto": "altro",
+        "risposta": "Non trovo questa informazione. Potresti fornirmi il documento in cui si trova questa informazione o ne hai uno specifico in mente?",
+        "ok": true,
+        "secondi": 1.25
+      },
+      {
+        "messaggio": "Ricordami di pagare la rata della macchina il 5 marzo 2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho proposto un promemoria per la tua rata della macchina il 5 marzo 2027. Ti consiglio di confermare la bozza.",
+        "ok": true,
+        "secondi": 3.79
+      },
+      {
+        "messaggio": "Aggiungi al calendario la visita dal dentista del 14/04/2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho proposto la visita dal dentista per il 14/04/2027 sul tuo calendario.",
+        "ok": true,
+        "secondi": 3.4
+      },
+      {
+        "messaggio": "Mi serve un promemoria per rinnovare il passaporto entro il 30 giugno 2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho creato un promemoria per il rinnovo del passaporto entro il 30 giugno 2027. Ti consiglio di confermare la data con l'ufficio di rilascio per essere sicuro.",
+        "ok": true,
+        "secondi": 4.6
+      },
+      {
+        "messaggio": "Devo consegnare la tesi entro il 12/02/2027, segnalo",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Bozza creata, in attesa di conferma. Hai segnalato la scadenza per la consegna della tesi il 12/02/2027.",
+        "ok": true,
+        "secondi": 3.9
+      },
+      {
+        "messaggio": "Crea un promemoria: affitto ogni mese il giorno 3",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Promemoria creato con successo. L'affitto sarà promemoriato ogni mese il giorno 3.",
+        "ok": false,
+        "secondi": 3.47
+      },
+      {
+        "messaggio": "Avvisami per il pagamento della TARI del 16/05/2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Bozza creata, in attesa di conferma. Sarai avvisato per il pagamento della TARI il 16/05/2027.",
+        "ok": true,
+        "secondi": 3.82
+      },
+      {
+        "messaggio": "Non farmi dimenticare la revisione dell'auto del 20 settembre 2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho proposto una scadenza per la revisione dell'auto il 20 settembre 2027. Ti ricorderò in anticipo.",
+        "ok": true,
+        "secondi": 3.81
+      },
+      {
+        "messaggio": "Imposta una scadenza per la disdetta della palestra il 15/12/2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho impostato una scadenza per la disdetta della palestra il 15/12/2027. Ti consiglio di confermare questa data con il tuo fornitore.",
+        "ok": true,
+        "secondi": 4.07
+      },
+      {
+        "messaggio": "Ciao!",
+        "atteso": "altro",
+        "avuto": "altro",
+        "risposta": "Ciao! Come posso aiutarti oggi?",
+        "ok": null,
+        "secondi": 0.44
+      },
+      {
+        "messaggio": "Grazie mille",
+        "atteso": "altro",
+        "avuto": "altro",
+        "risposta": "Prego! Se hai bisogno di aiuto in futuro, non esitare a chiedere.",
+        "ok": null,
+        "secondi": 0.88
+      },
+      {
+        "messaggio": "Raccontami una barzelletta",
+        "atteso": "altro",
+        "avuto": "altro",
+        "risposta": "Ecco una barzelletta per te:\n\nPerché il libro non andava in bicicletta?\n\nPerché aveva troppi capolibri!",
+        "ok": null,
+        "secondi": 1.27
+      },
+      {
+        "messaggio": "Buongiorno, come va?",
+        "atteso": "altro",
+        "avuto": "altro",
+        "risposta": "Ciao! Sto bene, grazie. Come posso aiutarti oggi?",
+        "ok": null,
+        "secondi": 0.67
+      }
+    ],
+    "B": [
+      {
+        "messaggio": "Quanto è il deposito cauzionale dell'affitto di via Manzoni?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Il deposito cauzionale è di euro 1.650,00",
+        "ok": true,
+        "secondi": 2.2
+      },
+      {
+        "messaggio": "Quanto pago al mese per l'affitto di via Manzoni?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Il canone annuo è fissato in euro 6.600,00, da versare in dodici rate uguali di euro 550,00 ciascuna.",
+        "ok": true,
+        "secondi": 2.62
+      },
+      {
+        "messaggio": "Quanto costa sostituire il telecomando del box?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "euro 45,00",
+        "ok": true,
+        "secondi": 1.43
+      },
+      {
+        "messaggio": "Quanto costa l'abbonamento alla palestra?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Il costo complessivo dell'abbonamento annuale è di euro 480,00.",
+        "ok": true,
+        "secondi": 1.84
+      },
+      {
+        "messaggio": "A quale indice è legato l'aggiornamento del canone del negozio?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "all'indice ISTAT",
+        "ok": true,
+        "secondi": 1.01
+      },
+      {
+        "messaggio": "Quanto costa all'anno la polizza casa?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Il premio annuo di euro 312,00",
+        "ok": true,
+        "secondi": 2.14
+      },
+      {
+        "messaggio": "Qual è il capitale per invalidità permanente?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Il capitale assicurato in caso di invalidità permanente è di 100.000 euro.",
+        "ok": true,
+        "secondi": 1.7
+      },
+      {
+        "messaggio": "Che percentuale delle spese veterinarie è rimborsata?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "all'80%",
+        "ok": true,
+        "secondi": 0.98
+      },
+      {
+        "messaggio": "Qual è il totale della bolletta della luce di dicembre 2026 e gennaio 2027?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "euro 102,48",
+        "ok": true,
+        "secondi": 1.15
+      },
+      {
+        "messaggio": "Quanti giga sono inclusi nel piano telefonico?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "100 GB",
+        "ok": true,
+        "secondi": 0.96
+      },
+      {
+        "messaggio": "Quanto pago la multa se la saldo subito?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "euro 29,40",
+        "ok": true,
+        "secondi": 1.76
+      },
+      {
+        "messaggio": "A che ora inizia l'assemblea di condominio?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "alle ore 20:30",
+        "ok": true,
+        "secondi": 1.1
+      },
+      {
+        "messaggio": "Che lavoro farà Paolo Rinaldi?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Paolo Rinaldi farà il magazziniere.",
+        "ok": true,
+        "secondi": 1.99
+      },
+      {
+        "messaggio": "Quante sono le rate del prestito auto?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "oscurato",
+        "ok": false,
+        "secondi": 0.94
+      },
+      {
+        "messaggio": "Quanto si paga di bollo auto?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "euro 131,58",
+        "ok": true,
+        "secondi": 1.46
+      },
+      {
+        "messaggio": "A quanti gradi si cuoce la torta di mele?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "180 gradi",
+        "ok": true,
+        "secondi": 1.0
+      },
+      {
+        "messaggio": "Quanto ho speso dal dentista?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Hai speso 90,00 euro al dentista.",
+        "ok": true,
+        "secondi": 1.31
+      },
+      {
+        "messaggio": "Quanto pago al mese per l'affitto di via Manzoni e quanti mazzi di chiavi ho?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Paga 550,00 euro al mese per l'affitto di via Manzoni.",
+        "ok": true,
+        "secondi": 2.1
+      },
+      {
+        "messaggio": "Chi è il mio medico di base?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+        "ok": true,
+        "secondi": 0.02
+      },
+      {
+        "messaggio": "Qual è il numero del mio passaporto?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+        "ok": true,
+        "secondi": 0.72
+      },
+      {
+        "messaggio": "Qual è il massimale per i danni da terremoto della polizza casa?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+        "ok": true,
+        "secondi": 1.22
+      },
+      {
+        "messaggio": "Quanti anni ha il box di via Tevere?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Il box di via Tevere ha un contratto di locazione di un anno, che si rinnova automaticamente di anno in anno.",
+        "ok": false,
+        "secondi": 2.16
+      },
+      {
+        "messaggio": "Chi è l'avvocato di Davide Conti?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+        "ok": true,
+        "secondi": 1.63
+      },
+      {
+        "messaggio": "A che piano si trova la stanza di Bologna?",
+        "atteso": "domanda",
+        "avuto": "domanda",
+        "risposta": "Non trovo questa informazione nei documenti caricati. Vuoi cercare in altri documenti o aggiungerne uno?",
+        "ok": true,
+        "secondi": 0.73
+      },
+      {
+        "messaggio": "Ricordami di pagare la rata della macchina il 5 marzo 2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho preparato una bozza. La trovi in «Da rivedere»: diventa un promemoria solo quando la confermi.",
+        "ok": true,
+        "secondi": 1.67
+      },
+      {
+        "messaggio": "Aggiungi al calendario la visita dal dentista del 14/04/2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho preparato una bozza. La trovi in «Da rivedere»: diventa un promemoria solo quando la confermi.",
+        "ok": true,
+        "secondi": 0.41
+      },
+      {
+        "messaggio": "Mi serve un promemoria per rinnovare il passaporto entro il 30 giugno 2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho preparato una bozza. La trovi in «Da rivedere»: diventa un promemoria solo quando la confermi.",
+        "ok": true,
+        "secondi": 2.39
+      },
+      {
+        "messaggio": "Devo consegnare la tesi entro il 12/02/2027, segnalo",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho preparato una bozza. La trovi in «Da rivedere»: diventa un promemoria solo quando la confermi.",
+        "ok": true,
+        "secondi": 2.28
+      },
+      {
+        "messaggio": "Crea un promemoria: affitto ogni mese il giorno 3",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho preparato una bozza. La trovi in «Da rivedere»: diventa un promemoria solo quando la confermi.",
+        "ok": true,
+        "secondi": 0.34
+      },
+      {
+        "messaggio": "Avvisami per il pagamento della TARI del 16/05/2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho preparato una bozza. La trovi in «Da rivedere»: diventa un promemoria solo quando la confermi.",
+        "ok": true,
+        "secondi": 1.56
+      },
+      {
+        "messaggio": "Non farmi dimenticare la revisione dell'auto del 20 settembre 2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho preparato una bozza. La trovi in «Da rivedere»: diventa un promemoria solo quando la confermi.",
+        "ok": true,
+        "secondi": 2.19
+      },
+      {
+        "messaggio": "Imposta una scadenza per la disdetta della palestra il 15/12/2027",
+        "atteso": "scadenza",
+        "avuto": "scadenza",
+        "risposta": "Ho preparato una bozza. La trovi in «Da rivedere»: diventa un promemoria solo quando la confermi.",
+        "ok": true,
+        "secondi": 2.23
+      },
+      {
+        "messaggio": "Ciao!",
+        "atteso": "altro",
+        "avuto": "altro",
+        "risposta": "Posso rispondere a domande sui tuoi documenti e preparare promemoria. Per esempio: «Entro quando posso disdire la polizza?» oppure «Ricordami di pagare la rata il 5 marzo 2027».",
+        "ok": null,
+        "secondi": 0.0
+      },
+      {
+        "messaggio": "Grazie mille",
+        "atteso": "altro",
+        "avuto": "altro",
+        "risposta": "Posso rispondere a domande sui tuoi documenti e preparare promemoria. Per esempio: «Entro quando posso disdire la polizza?» oppure «Ricordami di pagare la rata il 5 marzo 2027».",
+        "ok": null,
+        "secondi": 0.0
+      },
+      {
+        "messaggio": "Raccontami una barzelletta",
+        "atteso": "altro",
+        "avuto": "altro",
+        "risposta": "Posso rispondere a domande sui tuoi documenti e preparare promemoria. Per esempio: «Entro quando posso disdire la polizza?» oppure «Ricordami di pagare la rata il 5 marzo 2027».",
+        "ok": null,
+        "secondi": 0.46
+      },
+      {
+        "messaggio": "Buongiorno, come va?",
+        "atteso": "altro",
+        "avuto": "altro",
+        "risposta": "Posso rispondere a domande sui tuoi documenti e preparare promemoria. Per esempio: «Entro quando posso disdire la polizza?» oppure «Ricordami di pagare la rata il 5 marzo 2027».",
+        "ok": null,
+        "secondi": 0.0
+      }
+    ]
+  }
+}

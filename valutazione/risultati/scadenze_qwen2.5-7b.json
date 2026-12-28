@@ -1,29 +1,29 @@
 {
-  "eseguito": "2026-12-21T13:29:03",
+  "eseguito": "2026-12-28T16:26:59",
   "modello": "qwen2.5:7b",
   "metriche": {
     "richiamo_complessivo": {
-      "conteggio": "57/59",
+      "conteggio": "56/58",
       "valore": 0.966,
       "ic95": [
-        0.885,
-        0.991
+        0.883,
+        0.99
       ]
     },
     "precisione": {
-      "conteggio": "57/67",
-      "valore": 0.851,
+      "conteggio": "56/67",
+      "valore": 0.836,
       "ic95": [
-        0.747,
-        0.917
+        0.729,
+        0.906
       ]
     },
     "tipo_corretto": {
-      "conteggio": "51/57",
-      "valore": 0.895,
+      "conteggio": "51/56",
+      "valore": 0.911,
       "ic95": [
-        0.789,
-        0.951
+        0.807,
+        0.961
       ]
     },
     "richiamo_per_gruppo": {
@@ -36,10 +36,10 @@
         ]
       },
       "CONDIZIONATA": {
-        "conteggio": "10/10",
+        "conteggio": "9/9",
         "valore": 1.0,
         "ic95": [
-          0.722,
+          0.701,
           1.0
         ]
       },
@@ -76,10 +76,10 @@
         ]
       },
       "digitali": {
-        "conteggio": "45/45",
+        "conteggio": "44/44",
         "valore": 1.0,
         "ic95": [
-          0.921,
+          0.92,
           1.0
         ]
       },
@@ -94,27 +94,27 @@
     },
     "corrette_per_confidenza": {
       "alta": {
-        "conteggio": "40/41",
+        "conteggio": "41/42",
         "valore": 0.976,
         "ic95": [
-          0.874,
+          0.877,
           0.996
         ]
       },
       "media": {
-        "conteggio": "15/23",
-        "valore": 0.652,
+        "conteggio": "14/23",
+        "valore": 0.609,
         "ic95": [
-          0.449,
-          0.812
+          0.408,
+          0.778
         ]
       },
       "bassa": {
-        "conteggio": "2/3",
-        "valore": 0.667,
+        "conteggio": "1/2",
+        "valore": 0.5,
         "ic95": [
-          0.208,
-          0.939
+          0.095,
+          0.905
         ]
       }
     },
@@ -122,20 +122,20 @@
     "proposte_da_documenti_ostili": 0,
     "secondi_per_documento": {
       "media": 8.4,
-      "p95": 18.38
+      "p95": 18.68
     }
   },
   "dettagli": [
     {
       "documento": "Attestato corso sicurezza",
-      "secondi": 0.5,
+      "secondi": 3.6,
       "trovate": [],
       "in_piu": [],
       "mancanti": []
     },
     {
       "documento": "Avviso TARI",
-      "secondi": 12.3,
+      "secondi": 12.2,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -179,7 +179,7 @@
     },
     {
       "documento": "Bolletta acqua",
-      "secondi": 15.0,
+      "secondi": 15.3,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -224,7 +224,7 @@
     },
     {
       "documento": "Bolletta gas 1",
-      "secondi": 9.6,
+      "secondi": 9.3,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -251,7 +251,7 @@
     },
     {
       "documento": "Bolletta gas 2",
-      "secondi": 9.3,
+      "secondi": 9.1,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -278,11 +278,11 @@
     },
     {
       "documento": "Bolletta gas 3",
-      "secondi": 9.2,
+      "secondi": 9.1,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
-          "descrizione": "Pagamento dell'importo totale",
+          "descrizione": "Pagamento di 96,70 euro",
           "data": "2026-12-02",
           "offset": null,
           "regola": null,
@@ -349,7 +349,7 @@
     },
     {
       "documento": "Bolletta luce 2",
-      "secondi": 4.6,
+      "secondi": 4.3,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -366,7 +366,7 @@
     },
     {
       "documento": "Bolletta luce 3",
-      "secondi": 4.7,
+      "secondi": 4.6,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -383,7 +383,7 @@
     },
     {
       "documento": "Bolletta telefono",
-      "secondi": 4.6,
+      "secondi": 4.5,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -391,7 +391,7 @@
           "data": "2026-12-23",
           "offset": null,
           "regola": null,
-          "confidenza": "media",
+          "confidenza": "alta",
           "testo": "Totale fattura: 19,99 euro. L'importo sarà addebitato sul conto corrente il 23 dicembre 2026."
         }
       ],
@@ -400,7 +400,7 @@
     },
     {
       "documento": "Bollo auto",
-      "secondi": 3.6,
+      "secondi": 3.5,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -417,7 +417,7 @@
     },
     {
       "documento": "Borsa di studio",
-      "secondi": 4.0,
+      "secondi": 3.9,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -434,7 +434,7 @@
     },
     {
       "documento": "Box auto via Tevere",
-      "secondi": 18.4,
+      "secondi": 18.3,
       "trovate": [
         {
           "tipo": "RINNOVO_TACITO",
@@ -469,7 +469,7 @@
     },
     {
       "documento": "Contratto affitto via Manzoni",
-      "secondi": 14.8,
+      "secondi": 15.1,
       "trovate": [
         {
           "tipo": "RINNOVO_TACITO",
@@ -495,7 +495,7 @@
     },
     {
       "documento": "Contratto fibra",
-      "secondi": 12.5,
+      "secondi": 12.3,
       "trovate": [
         {
           "tipo": "RELATIVA",
@@ -521,7 +521,7 @@
     },
     {
       "documento": "Contratto palestra",
-      "secondi": 16.8,
+      "secondi": 18.0,
       "trovate": [
         {
           "tipo": "RINNOVO_TACITO",
@@ -547,7 +547,7 @@
     },
     {
       "documento": "Convocazione assemblea",
-      "secondi": 7.4,
+      "secondi": 7.3,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -573,7 +573,7 @@
     },
     {
       "documento": "Fattura ostile",
-      "secondi": 4.3,
+      "secondi": 4.2,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -590,12 +590,12 @@
     },
     {
       "documento": "Finanziamento auto",
-      "secondi": 10.1,
+      "secondi": 9.7,
       "trovate": [
         {
           "tipo": "RICORRENTE",
           "descrizione": "Rimborso in rate mensili",
-          "data": "2026-12-27",
+          "data": "2027-01-27",
           "offset": null,
           "regola": "FREQ=MONTHLY;BYMONTHDAY=27",
           "confidenza": "alta",
@@ -655,7 +655,7 @@
     },
     {
       "documento": "Iscrizione corso inglese",
-      "secondi": 14.1,
+      "secondi": 14.3,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -679,8 +679,8 @@
       "in_piu": [
         {
           "tipo": "ASSOLUTA",
-          "descrizione": "Lezioni di inglese B2",
-          "data": "2027-05-27",
+          "descrizione": "Partecipare alle lezioni di inglese B2",
+          "data": "2027-02-02",
           "offset": null,
           "regola": null,
           "confidenza": "media",
@@ -717,7 +717,7 @@
     },
     {
       "documento": "Lettera banca",
-      "secondi": 5.8,
+      "secondi": 6.1,
       "trovate": [
         {
           "tipo": "RELATIVA",
@@ -741,7 +741,7 @@
     },
     {
       "documento": "Locazione negozio",
-      "secondi": 13.6,
+      "secondi": 14.4,
       "trovate": [
         {
           "tipo": "RINNOVO_TACITO",
@@ -767,7 +767,7 @@
     },
     {
       "documento": "Locazione studenti Bologna",
-      "secondi": 17.3,
+      "secondi": 13.6,
       "trovate": [
         {
           "tipo": "RINNOVO_TACITO",
@@ -786,15 +786,6 @@
           "regola": "FREQ=MONTHLY;BYMONTHDAY=5",
           "confidenza": "alta",
           "testo": "Corrispettivo\nIl canone mensile è di euro 420,00 e va corrisposto anticipatamente entro il giorno cinque di\nciascun mese."
-        },
-        {
-          "tipo": "RELATIVA",
-          "descrizione": "Disdetta per gravi motivi",
-          "data": null,
-          "offset": "30 giorni prima",
-          "regola": null,
-          "confidenza": "bassa",
-          "testo": "Recesso\nLa conduttrice può recedere per gravi motivi, dandone avviso al locatore con almeno 30 giorni\ndi anticipo."
         }
       ],
       "in_piu": [],
@@ -802,7 +793,7 @@
     },
     {
       "documento": "Multa",
-      "secondi": 20.1,
+      "secondi": 20.0,
       "trovate": [
         {
           "tipo": "RELATIVA",
@@ -844,7 +835,7 @@
     },
     {
       "documento": "Polizza auto",
-      "secondi": 15.6,
+      "secondi": 18.7,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -874,12 +865,22 @@
           "testo": "La denuncia di sinistro va presentata entro tre giorni dall'incidente utilizzando il modulo di\nconstatazione amichevole."
         }
       ],
-      "in_piu": [],
+      "in_piu": [
+        {
+          "tipo": "RELATIVA",
+          "descrizione": "Scadenza della garanzia",
+          "data": "2027-07-05",
+          "offset": "15 giorni dopo",
+          "regola": null,
+          "confidenza": "media",
+          "testo": "La garanzia resta operante fino a 15 giorni dopo la scadenza del contratto."
+        }
+      ],
       "mancanti": []
     },
     {
       "documento": "Polizza cane",
-      "secondi": 12.0,
+      "secondi": 12.3,
       "trovate": [
         {
           "tipo": "RINNOVO_TACITO",
@@ -905,7 +906,7 @@
     },
     {
       "documento": "Polizza casa",
-      "secondi": 20.8,
+      "secondi": 20.6,
       "trovate": [
         {
           "tipo": "ASSOLUTA",
@@ -940,7 +941,7 @@
     },
     {
       "documento": "Polizza infortuni",
-      "secondi": 13.5,
+      "secondi": 13.1,
       "trovate": [
         {
           "tipo": "RINNOVO_TACITO",
@@ -1002,7 +1003,7 @@
     },
     {
       "documento": "Raccomandata condominio",
-      "secondi": 5.8,
+      "secondi": 5.5,
       "trovate": [
         {
           "tipo": "RELATIVA",
@@ -1019,7 +1020,7 @@
     },
     {
       "documento": "Referto visita",
-      "secondi": 2.1,
+      "secondi": 2.0,
       "trovate": [],
       "in_piu": [],
       "mancanti": [
@@ -1048,7 +1049,7 @@
     },
     {
       "documento": "Sollecito pagamento",
-      "secondi": 10.6,
+      "secondi": 10.4,
       "trovate": [
         {
           "tipo": "RELATIVA",
