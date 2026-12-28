@@ -62,8 +62,20 @@ _SEGUITO = re.compile(r"^\s*(?:ma|e|ed|però|quindi|allora|invece|perch[eé]|sic
                       r"|\b(?:di prima|precedente|appena detto|hai detto|stess[oa])\b", re.I)
 
 
+# «Pagarla», «la devo pagare», «l'ho pagata»: il pronome rimanda a prima, a meno che la cosa sia già nominata nella
+# stessa frase («la polizza posso disdirla?»). «La garanzia», «la paga» restano articolo e nome.
+_PRONOME = re.compile(r"\b(?:\w{2,}[aei]r|[fd]ar|\w{2,}ndo)(?:l[aoie]|ne)\b|\bl['’](?:ho|hai|abbiamo|hanno)\b"
+                      r"|\b(?:la|lo|li|le)\s+(?:si\s+\w+|devo|dobbiamo|posso|possiamo|dovr[oò]|potr[oò]|dovrei|potrei|voglio|ho|abbiamo"
+                      r"|pago|paghiamo|disdico|rinnovo|trovo|mando|invio|spedisco|restituisco|ricevo)\b", re.I)
+_NOMINATO = re.compile(r"(?:\b(?:il|lo|la|i|gli|le|un|uno|una|mi[oa]|miei|mie|(?:d|n|s|a|da)[eu]?l(?:l[aoe])?|dei|degli|ai|agli|alle|alla|allo)\s+|\w*l['’]|\bun['’])"
+                       r"(?!(?:termin|mod|giorn|dat|scadenz|limit|temp|cos)\w{0,2}\b)\w{3,}", re.I)
+
+
 def si_riferisce_a_prima(messaggio: str) -> bool:
-    return bool(_SEGUITO.search(messaggio))
+    if _SEGUITO.search(messaggio):
+        return True
+    pronome = _PRONOME.search(messaggio)
+    return bool(pronome) and not _NOMINATO.search(messaggio[:pronome.start()])
 
 
 class Scambio(BaseModel):

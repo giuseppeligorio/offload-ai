@@ -106,7 +106,11 @@ def test_mese_richiesto(testo, mese):
 
 @pytest.mark.parametrize("testo, atteso", [
     ("ma questo pagamento non deve essere fatto a gennaio?", True), ("E chi paga la caldaia?", True), ("Sei sicuro?", True),
-    ("Quanto è il deposito?", False), ("Cosa scade questa settimana?", False), ("Entro quando posso disdire la polizza?", False)])
+    ("Quanto è il deposito?", False), ("Cosa scade questa settimana?", False), ("Entro quando posso disdire la polizza?", False),
+    ("entro quando devo pagarla", True), ("Come posso disdirlo?", True), ("dove la pago?", True), ("Quando la devo pagare?", True),
+    ("come faccio a farlo?", True), ("Qual è il termine per pagarla?", True), ("L'ho già pagata?", True), ("Posso pagarla con la carta?", True),
+    ("La polizza casa posso disdirla prima?", False), ("Se perdo il telecomando devo pagarlo?", False), ("Quando scade la garanzia?", False),
+    ("A quanto ammonta la paga?", False), ("Con chi devo parlare per la caldaia?", False), ("Nell'appartamento posso affittarlo?", False)])
 def test_riferimento_alla_risposta_di_prima(testo, atteso):
     from offload.domande import si_riferisce_a_prima
     assert si_riferisce_a_prima(testo) is atteso
