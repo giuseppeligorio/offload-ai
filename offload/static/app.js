@@ -68,7 +68,7 @@ $('#finestra').addEventListener('click', e => { if (e.target === $('#finestra'))
 async function mostraAccesso() {
   chiudi(); chiudiMenu(); $('#app').hidden = true; $('#accesso').hidden = false;
   for (const id of ['#messaggi', '#documenti', '#proposte', '#prossime', '#calendario', '#risultati']) $(id).replaceChildren();
-  $('#risultati').hidden = true; Object.assign(stato, { documenti: [], scadenze: [], firma: '' });
+  scelti.clear(); segnaScelti(); $('#risultati').hidden = true; Object.assign(stato, { documenti: [], scadenze: [], firma: '' });
   const s = stato.info = await api('stato'); const nuovo = !s.esiste;
   $('#testo-accesso').textContent = nuovo ? `Scegli una password di almeno ${s.minimo_passphrase} caratteri. Protegge i tuoi documenti, che restano solo su questo computer.` : 'I tuoi documenti sono bloccati. Inserisci la password.';
   $('#solo-creazione').hidden = !nuovo; $('#entra').textContent = nuovo ? 'Crea l\'archivio' : 'Sblocca';
@@ -157,6 +157,24 @@ ordina('recenti');
 try { const [quale, verso] = (localStorage.getItem('ordine') ?? '').split(' '); if (Object.hasOwn(ORDINI, quale)) ordina(quale, Number(verso) || undefined); } catch { /* memoria del browser disattivata */ }
 $('#ordine').onchange = e => cambiaOrdine(e.target.value);
 $('#verso').onclick = () => cambiaOrdine($('#ordine').value, -$('#verso').dataset.verso);
+// Selezione per eliminare più documenti insieme. Vale solo per quelli che si vedono: ciò che un filtro nasconde non resta selezionato.
+const scelti = new Set();
+let sceglibili = [];
+function scegli(id) { if (!scelti.delete(id) && sceglibili.includes(id)) scelti.add(id); segnaScelti(); }
+function segnaScelti() {
+  for (const id of scelti) if (!sceglibili.includes(id)) scelti.delete(id);
+  const n = scelti.size;
+  $('#documenti').classList.toggle('sceglie', n > 0); $('#selezione').hidden = !n;
+  for (const li of $('#documenti').children) {
+    const si = scelti.has(li.dataset.k); li.classList.toggle('selezionato', si); li.querySelector('.cerchio')?.setAttribute('aria-checked', si);
+  }
+  if (n) $('#quanti').textContent = n === 1 ? '1 selezionato' : `${n} selezionati`;
+  $('#scegli-tutti').disabled = n === sceglibili.length;
+}
+$('#scegli-tutti').onclick = () => { sceglibili.forEach(id => scelti.add(id)); segnaScelti(); };
+$('#scegli-nessuno').onclick = () => { scelti.clear(); segnaScelti(); };
+$('#elimina-scelti').onclick = () => eliminaScelti();
+addEventListener('keydown', e => { if (e.key === 'Escape' && scelti.size && !$('#finestra').open && !e.target.matches('input,select,textarea')) { scelti.clear(); segnaScelti(); } });
 function disegnaDocumenti() {
   const d = stato.documenti;
   opzioni($('#filtro-tipo'), [...new Set(d.map(x => x.tipo))].sort(), DOCUMENTI);
@@ -166,14 +184,16 @@ function disegnaDocumenti() {
     .sort((a, b) => !!b.avanzamento - !!a.avanzamento || ORDINI[$('#ordine').value].confronta(a, b, Number($('#verso').dataset.verso)));  // quelli in lettura restano in cima
   Moto.elenco($('#documenti'), visti, x => x.id, x => {
     const a = x.avanzamento, nome = x.nome.replace(/\.pdf$/i, '');
-    return el('li', { class: a ? 'lavora' : x.stato }, el('span', { class: 'pallino', 'aria-hidden': 'true' }), el('div', {},
-      el('button', { class: 'nome', disabled: x.stato !== 'pronto', onclick: () => apriDocumento(x.id) }, nome),
+    return el('li', { class: a ? 'lavora' : x.stato, onclick: e => { if (scelti.size && !e.target.closest('button')) scegli(x.id); } }, el('span', { class: 'pallino', 'aria-hidden': 'true' }),
+      !a && el('button', { class: 'cerchio', role: 'checkbox', 'aria-checked': 'false', 'aria-label': `Seleziona ${nome}`, title: 'Seleziona', onclick: () => scegli(x.id) }), el('div', {},
+      el('button', { class: 'nome', disabled: x.stato !== 'pronto', onclick: () => scelti.size ? scegli(x.id) : apriDocumento(x.id) }, nome),
       a ? [el('p', { class: 'tenue' }, `${a.fase[0].toUpperCase()}${a.fase.slice(1)}`), el('div', { class: 'fasi', role: 'img', 'aria-label': `Passo ${a.numero} di ${a.totale}` }, Array.from({ length: a.totale }, (_, i) => el('i', { class: i + 1 < a.numero ? 'fatta' : i + 1 === a.numero ? 'corre' : '' })))]
         : x.stato === 'errore' ? [el('p', { class: 'errore tenue' }, x.errore), el('button', { onclick: prova(async () => { await api(`documenti/${x.id}/riprova`, { metodo: 'POST' }); await aggiorna(); }) }, 'Riprova')]
         : el('p', { class: 'tenue' }, [DOCUMENTI[x.tipo], x.anno].filter(Boolean).join(', ')),
       x.avvisi.map(t => el('p', { class: 'media tenue' }, ' ' + t))),
       el('button', { class: 'menu', title: 'Altre azioni', 'aria-label': `Azioni per ${nome}`, onclick: () => menuDocumento(x) }, '⋯'));
   }, d.length ? 'Nessun documento con questi filtri.' : 'I tuoi PDF compaiono qui.');
+  sceglibili = visti.filter(x => !x.avanzamento).map(x => x.id); segnaScelti();
   $('.filtri').hidden = $('#ordine').hidden = $('#verso').hidden = d.length < 2;
 }
 $('#filtro-tipo').onchange = $('#filtro-anno').onchange = disegnaDocumenti;
@@ -197,6 +217,7 @@ addEventListener('drop', e => { e.preventDefault(); document.body.classList.remo
 function menuDocumento(x) {
   apriFinestra(el('div', { class: 'dentro' }, el('h3', {}, x.nome),
     x.stato === 'pronto' && el('div', { class: 'campo' }, el('button', { onclick: prova(async () => { await api(`documenti/${x.id}/scansione-completa`, { metodo: 'POST' }); chiudi(); avvisa('Rileggo tutto il documento: può servire qualche minuto.'); await aggiorna(); }) }, 'Cerca altre scadenze'), el('span', { class: 'tenue' }, 'Analizza ogni paragrafo, anche quelli senza parole tipiche. È più lento.')),
+    !x.avanzamento && !scelti.has(x.id) && el('button', { onclick: () => { chiudi(); scegli(x.id); } }, 'Seleziona'),
     el('button', { class: 'pericolo', disabled: !!x.avanzamento, onclick: () => eliminaDocumento(x) }, 'Elimina documento'),
     el('div', { class: 'azioni' }, el('button', { onclick: chiudi }, 'Chiudi'))));
 }
@@ -207,6 +228,26 @@ const eliminaDocumento = prova(async x => {
     el('p', {}, 'Non si può annullare.'),
     el('div', { class: 'azioni' }, el('button', { onclick: chiudi }, 'Tieni il documento'), el('button', { class: 'pericolo', onclick: prova(async () => { await api(`documenti/${x.id}`, { metodo: 'DELETE' }); chiudi(); avvisa('Documento eliminato.'); await aggiorna(); }) }, 'Elimina'))));
 });
+
+function eliminaScelti() {
+  const docs = stato.documenti.filter(x => scelti.has(x.id)); if (!docs.length) return;
+  if (docs.length === 1) return eliminaDocumento(docs[0]);
+  const scadenze = stato.scadenze.filter(s => scelti.has(s.documento_id)).length;
+  const si = el('button', { class: 'pericolo', onclick: prova(async () => {
+    si.disabled = no.disabled = true; let fatti = 0; const rimasti = [];
+    for (const x of docs) {
+      si.textContent = `Elimino ${fatti + rimasti.length + 1} di ${docs.length}`;
+      try { await api(`documenti/${x.id}`, { metodo: 'DELETE' }); fatti++; scelti.delete(x.id); } catch (e) { rimasti.push(`${x.nome}: ${e.message}`); }
+    }
+    chiudi(); await aggiorna();
+    if (fatti) avvisa(fatti === 1 ? 'Documento eliminato.' : `${fatti} documenti eliminati.`);
+    if (rimasti.length) avvisa(rimasti.length === 1 ? rimasti[0] : `${rimasti.length} documenti non sono stati eliminati. ${rimasti[0]}`, null, 14000);
+  }) }, `Elimina ${docs.length} documenti`), no = el('button', { onclick: chiudi }, 'Tieni i documenti');
+  apriFinestra(el('div', { class: 'dentro' }, el('h3', {}, `Eliminare ${docs.length} documenti?`),
+    el('ul', { class: 'da-eliminare' }, docs.map(x => el('li', {}, x.nome))),
+    el('p', {}, `Verranno cancellati i file originali${scadenze ? ` e ${scadenze === 1 ? 'una scadenza con i suoi promemoria' : `${scadenze} scadenze con i loro promemoria`}` : ''}. Non si può annullare.`),
+    el('div', { class: 'azioni' }, no, si)));
+}
 
 // --- lettore con fonte evidenziata ---
 const apriDocumento = prova(async (id, pagina = 1, paragrafo = null) => {

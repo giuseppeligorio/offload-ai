@@ -61,6 +61,10 @@
         </div>
         <ul id="documenti"></ul>
       </div>
+      <div id="selezione" role="group" aria-label="Documenti selezionati" hidden>
+        <strong id="quanti" role="status"></strong><button id="elimina-scelti" class="pericolo">Elimina</button>
+        <button id="scegli-tutti" class="link">Seleziona tutto</button><button id="scegli-nessuno" class="link">Deseleziona tutto</button>
+      </div>
       <button id="aggiungi" class="zona"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Aggiungi PDF<small>o trascinali qui</small></span></button>
       <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
     </section>

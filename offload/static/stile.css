@@ -88,6 +88,19 @@ header{position:absolute;inset:0 0 auto;height:var(--barra);z-index:10;display:g
 #documenti li:has(.nome:not(:disabled)){cursor:pointer}
 .nome:not(:disabled)::after{content:"";position:absolute;inset:0 -8px;border-radius:10px;transition:background-color .2s}
 #documenti li button:not(.nome){position:relative;z-index:1}#documenti p+button{margin-top:6px;padding:5px 12px;font-size:14px}
+/* Selezione: il pallino diventa un cerchio da spuntare. Le azioni stanno sotto l'elenco, così le righe non si spostano */
+#documenti li{isolation:isolate}
+#documenti li button.cerchio{position:absolute;left:-10px;top:calc(.675em - 6.5px);width:28px;height:28px;padding:0;background:none;display:grid;place-items:center}
+.cerchio::before{content:"";width:17px;height:17px;border-radius:50%;border:1.5px solid var(--tenue);background:var(--lato);opacity:0;transform:scale(.5);transition:opacity .18s,transform .3s var(--molla),background-color .18s}
+.cerchio::after{content:"";position:absolute;width:4px;height:8px;margin-top:-2px;border:solid var(--su-verde);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .25s var(--molla)}
+.sceglie .cerchio::before,.cerchio:focus-visible::before,.selezionato .cerchio::before{opacity:1;transform:none}
+@media(hover:hover){#documenti li:hover .cerchio::before{opacity:1;transform:none}}@media(hover:none){.cerchio::before{opacity:1;transform:none}}
+.selezionato .cerchio::before{background:var(--verde);border-color:var(--verde)}.selezionato .cerchio::after{transform:rotate(45deg)}
+#documenti .selezionato::before{content:"";position:absolute;inset:0 -8px;border-radius:10px;background:var(--velo-verde);z-index:-1}
+.sceglie li:not(.lavora){cursor:pointer}
+#selezione{flex:none;margin:10px var(--margine) -6px;padding-top:10px;border-top:1px solid var(--linea);display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 8px;font-size:14px}
+#selezione strong{font-weight:600}#selezione .pericolo{padding:5px 12px}#selezione .link{justify-self:start}#selezione .link:last-child{justify-self:end}
+.da-eliminare{max-height:180px;overflow:auto;background:var(--tocco);border-radius:10px;padding:8px 12px;font-size:14px}.da-eliminare li{padding:3px 0;overflow-wrap:anywhere}
 .menu{background:none;padding:0 6px;font-size:18px;line-height:24px;color:var(--tenue);opacity:0}
 #documenti li:hover .menu,#documenti li:focus-within .menu{opacity:1}
 @media(hover:hover){#documenti .nome:not(:disabled):hover::after,.voce:hover{background:var(--tocco)}}@media(hover:none){.menu{opacity:1}}
@@ -214,5 +227,7 @@ dialog.larga{width:min(1200px,95vw);height:90vh}
 @media(prefers-contrast:more){:root{--linea:light-dark(#000000a0,#ffffffa0);--tenue:light-dark(#3a3a3c,#d1d1d6)}}
 /* A metà schermo l'elenco ha pochissimo spazio: i filtri restano sotto, così si vede almeno un documento */
 @media(max-width:940px) and (min-width:621px) and (max-height:820px){.filtri{order:1}}
+/* Colonna bassa: durante la selezione le azioni prendono il posto di «Aggiungi PDF», così l'elenco resta visibile */
+@media(max-width:940px) and (min-width:621px),(max-height:520px){#selezione{margin:0 var(--margine);padding:8px 0;gap:2px 8px}#selezione:not([hidden])+#aggiungi{display:none}}
 /* Finestra bassa: settimane un po' più strette, così sotto il calendario non si taglia nulla */
 @media (max-height:680px),(max-width:940px) and (min-width:621px){.giorni{grid-template-rows:22px repeat(6,28px)}.giorni>*{width:28px;height:28px}.giorni .tenue{height:22px}}
