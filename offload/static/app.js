@@ -43,10 +43,12 @@ async function api(percorso, { metodo = 'GET', dati, sfondo, file } = {}) {
   if (r.status === 423 && percorso !== 'stato') { mostraAccesso(); }
   throw new Error(typeof corpo.detail === 'string' ? corpo.detail : 'Qualcosa non va nei dati inseriti. Controllali e riprova.');
 }
-function avvisa(testo, azione, durata = 9000) {
+function avvisa(testo, azione, durata = 3000) {
   const nodo = el('div', { class: 'avviso' }, el('span', {}, testo));
   if (azione) nodo.append(el('button', { onclick: () => { nodo.remove(); azione.fai(); } }, azione.nome));
-  $('#avvisi').append(nodo); Moto.mostra(nodo);
+  const lista = $('#avvisi');
+  while (lista.children.length >= 3) lista.firstElementChild.remove();  // al massimo tre insieme: esce il più vecchio
+  lista.append(nodo); Moto.mostra(nodo);
   setTimeout(() => { if (nodo.isConnected) { Moto.nascondi(nodo); setTimeout(() => nodo.remove(), 250); } }, durata);
 }
 const prova = f => async (...a) => { try { return await f(...a); } catch (e) { avvisa(e.message); } };
@@ -205,9 +207,9 @@ const carica = prova(async file => {
   const doppi = esiti.filter(e => e.doppione);
   for (const e of esiti.filter(e => !e.accettato && (!e.doppione || doppi.length < 3))) {
     const pronto = e.doppione && stato.documenti.find(d => d.id === e.doppione)?.stato === 'pronto';
-    avvisa(`${e.nome}: ${e.motivo}`, pronto ? { nome: 'Apri', fai: () => apriDocumento(e.doppione) } : null, 14000);
+    avvisa(`${e.nome}: ${e.motivo}`, pronto ? { nome: 'Apri', fai: () => apriDocumento(e.doppione) } : null);
   }
-  if (doppi.length > 2) avvisa(`${doppi.length} documenti c'erano già, non li ho aggiunti di nuovo.`, null, 14000);
+  if (doppi.length > 2) avvisa(`${doppi.length} documenti c'erano già, non li ho aggiunti di nuovo.`);
 });
 $('#aggiungi').onclick = () => $('#file').click();
 $('#file').onchange = e => { carica([...e.target.files]); e.target.value = ''; };
@@ -241,7 +243,7 @@ function eliminaScelti() {
     }
     chiudi(); await aggiorna();
     if (fatti) avvisa(fatti === 1 ? 'Documento eliminato.' : `${fatti} documenti eliminati.`);
-    if (rimasti.length) avvisa(rimasti.length === 1 ? rimasti[0] : `${rimasti.length} documenti non sono stati eliminati. ${rimasti[0]}`, null, 14000);
+    if (rimasti.length) avvisa(rimasti.length === 1 ? rimasti[0] : `${rimasti.length} documenti non sono stati eliminati. ${rimasti[0]}`);
   }) }, `Elimina ${docs.length} documenti`), no = el('button', { onclick: chiudi }, 'Tieni i documenti');
   apriFinestra(el('div', { class: 'dentro' }, el('h3', {}, `Eliminare ${docs.length} documenti?`),
     el('ul', { class: 'da-eliminare' }, docs.map(x => el('li', {}, x.nome))),
@@ -296,7 +298,7 @@ function quandoAvvisa(s) {
   return 'promemoria ' + g.map(n => n === 0 ? 'il giorno stesso' : n === 1 ? '1 giorno prima' : `${n} giorni prima`).join(', ');
 }
 const agisci = (s, azione) => prova(async () => { const r = await api(`scadenze/${s.id}/${azione}`, { metodo: 'POST' }); await aggiorna(); return r; });
-function annullabile(s, testo) { avvisa(testo, { nome: 'Annulla', fai: () => { revisione.corrente = s.id; return agisci(s, 'annulla')(); } }, 14000); }
+function annullabile(s, testo) { avvisa(testo, { nome: 'Annulla', fai: () => { revisione.corrente = s.id; return agisci(s, 'annulla')(); } }); }
 // Conferma e scarto valgono solo per la scheda che si vede: un doppio clic non tocca quella che arriva dopo.
 const revisione = { corrente: null, posto: 0, nata: 0, occupata: false };
 const decidi = (s, azione, dopo) => prova(async () => {
@@ -321,7 +323,7 @@ const fatta = prova(async s => {
   appenaFatte.add(s.id); setTimeout(() => appenaFatte.delete(s.id), 1500);
   const r = await agisci(s, 'completa')(); if (!r) return;
   const testo = r.stato === 'completata' ? 'Segnata come fatta.' : `Fatta quella del ${it(s.data_calcolata)}. La prossima è il ${it(r.data_calcolata)}.`;
-  avvisa(testo, { nome: 'Annulla', fai: prova(async () => { await api(`scadenze/${s.id}/annulla-fatto`, { metodo: 'POST', dati: { data: s.data_calcolata } }); await aggiorna(); }) }, 14000);
+  avvisa(testo, { nome: 'Annulla', fai: prova(async () => { await api(`scadenze/${s.id}/annulla-fatto`, { metodo: 'POST', dati: { data: s.data_calcolata } }); await aggiorna(); }) });
 });
 const scarta = s => prova(async () => { if (await decidi(s, 'scarta', copia => Moto.togli(copia))()) annullabile(s, 'Proposta scartata.'); });
 function modulo(s, fine) {
